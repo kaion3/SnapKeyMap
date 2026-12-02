@@ -67,7 +67,9 @@ import com.heykay.snapkeymap.RingerMode
 import com.heykay.snapkeymap.Section
 import com.heykay.snapkeymap.SnapAction
 import com.heykay.snapkeymap.SnapEngine
+import com.heykay.snapkeymap.shouldOfferUnpause
 import com.heykay.snapkeymap.withAppAction
+import com.heykay.snapkeymap.withoutPausedApp
 import com.heykay.snapkeymap.canUseShizuku
 import com.heykay.snapkeymap.editRingerPreset
 import kotlinx.coroutines.Dispatchers
@@ -102,6 +104,8 @@ fun ActionPickerScreen(gesture: Gesture, onDone: () -> Unit, packageName: String
     var showShortcuts by rememberSaveable { mutableStateOf(false) }
     var showRingerDialog by rememberSaveable { mutableStateOf(false) }
     var showDndDialog by rememberSaveable { mutableStateOf(false) }
+    var showUnpauseDialog by rememberSaveable { mutableStateOf(false) }
+    var pendingDnd by rememberSaveable { mutableStateOf(false) }
 
     val apps by produceState<List<AppEntry>?>(null) {
         value = withContext(Dispatchers.IO) {
@@ -121,9 +125,15 @@ fun ActionPickerScreen(gesture: Gesture, onDone: () -> Unit, packageName: String
         }
         val needsDnd = action is SnapAction.Ringer && RingerMode.SILENT in action.modes && !canUseShizuku() ||
             action == SnapAction.Device(DeviceAction.DO_NOT_DISTURB)
-        if (needsDnd && !context.getSystemService(NotificationManager::class.java).isNotificationPolicyAccessGranted) {
-            showDndDialog = true
-        } else onDone()
+        pendingDnd = needsDnd && !context.getSystemService(NotificationManager::class.java).isNotificationPolicyAccessGranted
+        if (action != SnapAction.NoAction && SnapEngine.store.config.value.shouldOfferUnpause(packageName)) showUnpauseDialog = true
+        else if (pendingDnd) showDndDialog = true
+        else onDone()
+    }
+
+    fun afterUnpauseChoice() {
+        showUnpauseDialog = false
+        if (pendingDnd) showDndDialog = true else onDone()
     }
 
     val shortcutResult = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -360,6 +370,22 @@ fun ActionPickerScreen(gesture: Gesture, onDone: () -> Unit, packageName: String
         )
     }
     if (showDndDialog) DndAccessDialog(onDone, forSilent = current is SnapAction.Ringer)
+    if (showUnpauseDialog && packageName != null) {
+        AlertDialog(
+            onDismissRequest = { afterUnpauseChoice() },
+            title = { Text("一時停止を解除しますか？") },
+            text = {
+                Text("${appLabel ?: packageName} は「アプリ内で一時停止」に入っています。一時停止が優先されるため、解除しないと、このアプリで設定したアクションは実行されません。")
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    SnapEngine.store.update { it.withoutPausedApp(packageName) }
+                    afterUnpauseChoice()
+                }) { Text("解除する") }
+            },
+            dismissButton = { TextButton(onClick = { afterUnpauseChoice() }) { Text("解除しない") } },
+        )
+    }
 }
 
 @Composable

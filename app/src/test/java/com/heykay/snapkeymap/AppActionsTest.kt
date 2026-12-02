@@ -88,4 +88,20 @@ class AppActionsTest {
         assertEquals(base.action(Gesture.SINGLE), config.resolveAction(Gesture.SINGLE, "com.example.other"))
         assertEquals(base.action(Gesture.SINGLE), config.resolveAction(Gesture.SINGLE, null))
     }
+
+    @Test
+    fun offersToUnpauseOnlyWhenTheAppIsPaused() {
+        val config = base.copy(pausedApps = setOf(camera))
+
+        assertTrue(config.shouldOfferUnpause(camera))
+        assertFalse(config.shouldOfferUnpause("com.example.other"))
+        assertFalse(config.shouldOfferUnpause(null))
+    }
+
+    @Test
+    fun unpausingRemovesOnlyThatApp() {
+        val config = base.copy(pausedApps = setOf(camera, "com.example.other")).withoutPausedApp(camera)
+
+        assertEquals(setOf("com.example.other"), config.pausedApps)
+    }
 }

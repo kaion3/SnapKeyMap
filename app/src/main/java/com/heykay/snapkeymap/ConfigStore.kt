@@ -54,6 +54,11 @@ data class Config(
 fun Config.actionFor(gesture: Gesture, packageName: String?): SnapAction =
     packageName?.let { appActions[it]?.get(gesture) } ?: action(gesture)
 
+/** アプリ別の上書きを設定するとき、そのアプリが一時停止中なら、解除するかを聞く。 */
+fun Config.shouldOfferUnpause(packageName: String?): Boolean = packageName != null && packageName in pausedApps
+
+fun Config.withoutPausedApp(packageName: String): Config = copy(pausedApps = pausedApps - packageName)
+
 /** 一時停止中のアプリなら null（何もしない）。そうでなければ [actionFor]。 */
 internal fun Config.resolveAction(gesture: Gesture, foregroundApp: String?): SnapAction? =
     if (foregroundApp in pausedApps) null else actionFor(gesture, foregroundApp)
