@@ -23,6 +23,10 @@ class SettingsBackupTest {
             Gesture.TAP_HOLD to SnapAction.OpenLink("https://example.com/path?q=backup"),
         ),
         ringerPresets = listOf(vibrateRing, ringSilent),
+        appActions = mapOf("com.example.camera" to mapOf(
+            Gesture.SINGLE to SnapAction.Device(DeviceAction.FLASHLIGHT),
+            Gesture.LONG to SnapAction.NoAction,
+        )),
         keyEvent = LearnedKey(317, 759),
         inputKey = InputKey("KEY_F24"),
         logSignature = KeySignature("ExampleKey", "keyCode=# down", "1000"),
@@ -84,6 +88,21 @@ class SettingsBackupTest {
             setupSkipped = defaults.setupSkipped,
             unlockHintShown = defaults.unlockHintShown,
         ))
+    }
+
+    @Test
+    fun aBackupWithoutAppActionsRestoresAnEmptyMap() {
+        val withoutAppActions = json().apply { remove("appActions") }.toString()
+
+        assertEquals(emptyMap<String, Map<Gesture, SnapAction>>(), parsed(withoutAppActions).appActions)
+    }
+
+    @Test
+    fun rejectsInvalidAppActions() {
+        assertRejected(json().put("appActions", JSONObject().put("com.example.camera",
+            JSONObject().put("SINGLE", JSONObject().put("type", "unknown")))).toString())
+        assertRejected(json().put("appActions", JSONObject().put("com.example.camera",
+            JSONObject().put("TRIPLE", JSONObject(SnapAction.NoAction.toJson())))).toString())
     }
 
     @Test

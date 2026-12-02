@@ -9,6 +9,7 @@ const val BACKUP_FORMAT = 1
 
 data class SettingsBackup(
     val actions: Map<Gesture, SnapAction>,
+    val appActions: Map<String, Map<Gesture, SnapAction>>,
     val ringerPresets: List<List<RingerMode>>,
     val unlockedOnly: Set<Gesture>,
     val pausedApps: Set<String>,
@@ -25,6 +26,7 @@ data class SettingsBackup(
 ) {
     fun applyTo(current: Config): Config = current.copy(
         actions = actions,
+        appActions = appActions,
         ringerPresets = ringerPresets,
         unlockedOnly = unlockedOnly,
         pausedApps = pausedApps,
@@ -51,6 +53,7 @@ fun backupToJson(config: Config): String = JSONObject().apply {
     put("actions", JSONObject().apply {
         config.actions.forEach { (gesture, action) -> put(gesture.name, JSONObject(action.toJson())) }
     })
+    put("appActions", JSONObject(appActionsToJson(config.appActions)))
     put("ringerPresets", JSONArray(ringerPresetsToJson(config.ringerPresets)))
     put("unlockedOnly", JSONArray(config.unlockedOnly.map { it.name }))
     put("pausedApps", JSONArray(config.pausedApps.toList()))
@@ -89,6 +92,16 @@ fun parseBackup(text: String): BackupResult = try {
         val action = actionJson.getJSONObject(name)
         gesture to requireNotNull(SnapAction.fromJson(action.toString())) { "$name のアクションが正しくありません。" }
     }
+    val appActions = json.optJSONObject("appActions")?.let { appJson ->
+        appJson.keys().asSequence().associateWith { packageName ->
+            val perApp = appJson.getJSONObject(packageName)
+            perApp.keys().asSequence().associate { name ->
+                backupEnum<Gesture>(name, "操作") to requireNotNull(SnapAction.fromJson(perApp.getJSONObject(name).toString())) {
+                    "$packageName の $name のアクションが正しくありません。"
+                }
+            }
+        }.filterValues { it.isNotEmpty() }
+    }.orEmpty()
     val presetsJson = json.getJSONArray("ringerPresets")
     val presets = List(presetsJson.length()) { backupRingerModes(presetsJson.getJSONArray(it)) }
     val key = json.getJSONObject("key")
@@ -104,7 +117,11 @@ fun parseBackup(text: String): BackupResult = try {
     }
     BackupResult.Ok(SettingsBackup(
         actions = actions,
-        ringerPresets = loadRingerPresets(ringerPresetsToJson(presets), actions.values),
+        appActions = appActions,
+        ringerPresets = loadRingerPresets(
+            ringerPresetsToJson(presets),
+            actions.values + appActions.values.flatMap { it.values },
+        ),
         unlockedOnly = json.getJSONArray("unlockedOnly").backupStrings().map { backupEnum<Gesture>(it, "操作") }.toSet(),
         pausedApps = json.getJSONArray("pausedApps").backupStrings().toSet(),
         doublePressWindowMs = json.backupLong("doublePressWindowMs"),

@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import org.json.JSONArray
+import org.json.JSONObject
 
 enum class ThemeMode { SYSTEM, LIGHT, DARK }
 enum class GrantMethod { SHIZUKU, ADB }
@@ -21,6 +22,8 @@ data class Config(
     val unlockedOnly: Set<Gesture> = emptySet(),
     val unlockHintShown: Boolean = false,
     val actions: Map<Gesture, SnapAction> = mapOf(Gesture.SINGLE to SnapAction.Device(DeviceAction.FLASHLIGHT)),
+    /** アプリごとの上書き。パッケージ名 → ジェスチャー → アクション。ないジェスチャーはデフォルトに従う。 */
+    val appActions: Map<String, Map<Gesture, SnapAction>> = emptyMap(),
     val ringerPresets: List<List<RingerMode>> = DEFAULT_RINGER_PRESETS,
     /** Set when Android hands the Snap Key to apps as a normal key. Then no log access is needed. */
     val keyEvent: LearnedKey? = null,
@@ -45,6 +48,43 @@ data class Config(
     val canDetectHold get() = keyEvent != null || inputKey != null || logSignature?.hasExplicitKeyEdges == true || holdRepeats
 
     fun action(gesture: Gesture): SnapAction = actions[gesture] ?: SnapAction.NoAction
+}
+
+/** 前面アプリの上書きがあればそれを、なければデフォルトのアクションを返す。上書きが NoAction なら何もしない。 */
+fun Config.actionFor(gesture: Gesture, packageName: String?): SnapAction =
+    packageName?.let { appActions[it]?.get(gesture) } ?: action(gesture)
+
+/** デフォルト、またはいずれかのアプリの上書きで、このジェスチャーに実行するアクションがあるか。 */
+fun Config.wantsGesture(gesture: Gesture): Boolean =
+    action(gesture) != SnapAction.NoAction ||
+        appActions.values.any { (it[gesture] ?: SnapAction.NoAction) != SnapAction.NoAction }
+
+/** [action] が null なら、そのアプリのそのジェスチャーの上書きを外す。空になったアプリの項目は消す。 */
+fun Config.withAppAction(packageName: String, gesture: Gesture, action: SnapAction?): Config {
+    val updated = (appActions[packageName].orEmpty().let { if (action == null) it - gesture else it + (gesture to action) })
+    return copy(appActions = if (updated.isEmpty()) appActions - packageName else appActions + (packageName to updated))
+}
+
+internal fun appActionsToJson(appActions: Map<String, Map<Gesture, SnapAction>>): String =
+    JSONObject().apply {
+        appActions.forEach { (packageName, actions) ->
+            put(packageName, JSONObject().apply {
+                actions.forEach { (gesture, action) -> put(gesture.name, JSONObject(action.toJson())) }
+            })
+        }
+    }.toString()
+
+/** 保存された文字列を読む。壊れた項目と、空になったアプリの項目は捨てる。 */
+internal fun appActionsFromJson(text: String?): Map<String, Map<Gesture, SnapAction>> {
+    val root = runCatching { JSONObject(text ?: "{}") }.getOrNull() ?: return emptyMap()
+    return root.keys().asSequence().mapNotNull { packageName ->
+        val perApp = root.optJSONObject(packageName) ?: return@mapNotNull null
+        val actions = Gesture.entries.mapNotNull { gesture ->
+            val json = perApp.optJSONObject(gesture.name) ?: return@mapNotNull null
+            SnapAction.fromJson(json.toString())?.let { gesture to it }
+        }.toMap()
+        if (actions.isEmpty()) null else packageName to actions
+    }.toMap()
 }
 
 internal val DEFAULT_RINGER_PRESETS = listOf(RingerMode.entries.toList())
@@ -134,6 +174,7 @@ class ConfigStore internal constructor(
         val actions = Gesture.entries.associateWith { gesture ->
             SnapAction.fromJson(prefs.getString("action_${gesture.name}", null)) ?: defaults.action(gesture)
         }
+        val appActions = appActionsFromJson(prefs.getString("app_actions", null))
         val keyCode = prefs.getInt("key_code", -1)
         val tag = prefs.getString("log_tag", null)
         val message = prefs.getString("log_message", null)
@@ -147,7 +188,11 @@ class ConfigStore internal constructor(
             }.toSet(),
             unlockHintShown = prefs.getBoolean("unlock_hint_shown", false),
             actions = actions,
-            ringerPresets = loadRingerPresets(prefs.getString("ringer_presets", null), actions.values),
+            appActions = appActions,
+            ringerPresets = loadRingerPresets(
+                prefs.getString("ringer_presets", null),
+                actions.values + appActions.values.flatMap { it.values },
+            ),
             keyEvent = if (keyCode >= 0) LearnedKey(keyCode, prefs.getInt("scan_code", 0)) else null,
             inputKey = prefs.getString("input_code", null)?.let(::InputKey),
             logKeyCode = prefs.getString("log_key_code", null),
@@ -198,6 +243,7 @@ class ConfigStore internal constructor(
             putString("grant_method", config.grantMethod?.name)
             putStringSet("setup_skipped", config.setupSkipped.map { it.name }.toSet())
             Gesture.entries.forEach { putString("action_${it.name}", config.action(it).toJson()) }
+            putString("app_actions", appActionsToJson(config.appActions))
             putString("ringer_presets", ringerPresetsToJson(config.ringerPresets))
             putInt("key_code", config.keyEvent?.keyCode ?: -1)
             putInt("scan_code", config.keyEvent?.scanCode ?: 0)
