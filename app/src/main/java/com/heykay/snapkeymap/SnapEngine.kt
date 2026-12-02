@@ -513,8 +513,11 @@ object SnapEngine {
         return foregroundApp !in config.pausedApps
     }
 
+    fun foregroundPackage(): String? = foregroundApp
+
     fun onForegroundApp(packageName: String) {
         foregroundApp = packageName
+        ScreenRotation.onForegroundApp(app, packageName)
     }
 
     private fun onGesture(gesture: Gesture, source: DetectionSource) {

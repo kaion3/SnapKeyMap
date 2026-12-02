@@ -44,6 +44,7 @@ import androidx.compose.material.icons.rounded.PhotoCamera
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.PowerSettingsNew
 import androidx.compose.material.icons.rounded.Repeat
+import androidx.compose.material.icons.rounded.ScreenRotation
 import androidx.compose.material.icons.rounded.Screenshot
 import androidx.compose.material.icons.rounded.SkipNext
 import androidx.compose.material.icons.rounded.SkipPrevious
@@ -138,6 +139,7 @@ fun actionIcon(action: SnapAction): ImageVector = when (action) {
         DeviceAction.DO_NOT_DISTURB -> Icons.Rounded.DoNotDisturbOn
         DeviceAction.SHUTTER -> Icons.Rounded.PhotoCamera
         DeviceAction.SCREENSHOT -> Icons.Rounded.Screenshot
+        DeviceAction.ROTATE_SCREEN -> Icons.Rounded.ScreenRotation
         DeviceAction.CIRCLE_TO_SEARCH -> Icons.Rounded.ImageSearch
         DeviceAction.LOCK_SCREEN -> Icons.Rounded.Lock
         DeviceAction.NOTIFICATIONS -> Icons.Rounded.Notifications

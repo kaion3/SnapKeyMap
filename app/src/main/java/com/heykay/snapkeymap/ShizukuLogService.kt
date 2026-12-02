@@ -41,9 +41,15 @@ class ShizukuLogService : Binder() {
             processes.values.forEach { it.destroy() }
             exitProcess(0)
         }
-        if (code == GRANT_DND_TRANSACTION || code == SET_RINGER_TRANSACTION || code == SEND_KEY_TRANSACTION) {
+        if (code == GRANT_DND_TRANSACTION || code == SET_RINGER_TRANSACTION || code == SEND_KEY_TRANSACTION ||
+            code == SET_ROTATION_TRANSACTION) {
             data.enforceInterface(DESCRIPTOR)
-            val command = if (code == SEND_KEY_TRANSACTION) {
+            val command = if (code == SET_ROTATION_TRANSACTION) {
+                val rotation = data.readInt()
+                require(isAllowedRotation(rotation)) { "Rotation not allowed" }
+                if (rotation == ROTATION_FREE) listOf("cmd", "window", "user-rotation", "free")
+                else listOf("cmd", "window", "user-rotation", "lock", rotation.toString())
+            } else if (code == SEND_KEY_TRANSACTION) {
                 val keyCode = data.readInt()
                 require(isAllowedInjectedKey(keyCode)) { "Key not allowed" }
                 listOf("input", "keyevent", keyCode.toString())
@@ -117,6 +123,7 @@ class ShizukuLogService : Binder() {
         const val GRANT_DND_TRANSACTION = IBinder.FIRST_CALL_TRANSACTION + 2
         const val SET_RINGER_TRANSACTION = IBinder.FIRST_CALL_TRANSACTION + 3
         const val SEND_KEY_TRANSACTION = IBinder.FIRST_CALL_TRANSACTION + 4
+        const val SET_ROTATION_TRANSACTION = IBinder.FIRST_CALL_TRANSACTION + 5
     }
 }
 
@@ -137,6 +144,9 @@ internal const val SHUTTER_KEY_CODE = KeyEvent.KEYCODE_VOLUME_DOWN
 internal fun isAllowedInjectedKey(keyCode: Int): Boolean =
     keyCode == KeyEvent.KEYCODE_VOLUME_DOWN || keyCode == KeyEvent.KEYCODE_CAMERA
 
+internal suspend fun setRotationWithShizuku(context: Context, rotation: Int): ShizukuGrantResult =
+    ShizukuCommands.run(context, ShizukuLogService.SET_ROTATION_TRANSACTION, rotation)
+
 internal suspend fun sendKeyWithShizuku(context: Context, keyCode: Int): ShizukuGrantResult =
     ShizukuCommands.run(context, ShizukuLogService.SEND_KEY_TRANSACTION, keyCode)
 
@@ -153,7 +163,7 @@ private object ShizukuCommands {
         val args = Shizuku.UserServiceArgs(ComponentName(context, ShizukuLogService::class.java))
             .tag("commands")
             .processNameSuffix("commands")
-            .version(4)
+            .version(5)
             .daemon(false)
         val connected = CompletableDeferred<IBinder>()
         var binder: IBinder? = null

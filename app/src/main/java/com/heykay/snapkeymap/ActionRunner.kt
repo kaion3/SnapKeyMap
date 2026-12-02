@@ -86,6 +86,7 @@ object ActionRunner {
             DeviceAction.FLASHLIGHT -> toggleTorch(context, alwaysConfirm)
             DeviceAction.DO_NOT_DISTURB -> toggleDoNotDisturb(context, alwaysConfirm)
             DeviceAction.SHUTTER -> sendShutter(context)
+            DeviceAction.ROTATE_SCREEN -> ScreenRotation.toggle(context, SnapEngine.foregroundPackage()) { toast(context, it) }
             DeviceAction.SCREENSHOT -> global(context, AccessibilityService.GLOBAL_ACTION_TAKE_SCREENSHOT)
             DeviceAction.CIRCLE_TO_SEARCH -> if (!CircleToSearch.start()) {
                 toast(context, "かこって検索を利用できません。Google をデジタルアシスタントアプリに設定してください。")

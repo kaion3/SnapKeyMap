@@ -244,7 +244,11 @@ fun ActionPickerScreen(gesture: Gesture, onDone: () -> Unit, packageName: String
                         PickRow(
                             icon = { VectorIcon(actionIcon(action)) },
                             title = device.label,
-                            subtitle = if (device == DeviceAction.SHUTTER) "実験的です。Shizuku が必要です" else null,
+                            subtitle = when (device) {
+                                DeviceAction.SHUTTER -> "実験的です。Shizuku が必要です"
+                                DeviceAction.ROTATE_SCREEN -> "押したアプリの中だけ向きを固定し、アプリを離れると元に戻ります。Shizuku が必要です"
+                                else -> null
+                            },
                             selected = current == action,
                         ) { choose(action) }
                     }

@@ -24,6 +24,8 @@ enum class DeviceAction(val label: String, val section: Section, val needsServic
     /** 実験的。Shizuku で音量キーを送り、カメラのシャッターとして使う。 */
     SHUTTER("シャッター（音量キーを送る）", Section.PHONE),
     SCREENSHOT("スクリーンショットを撮る", Section.SCREEN, needsService = true),
+    /** 押したアプリの中だけ向きを固定し、アプリを離れたら元に戻す。Shizuku が必要。 */
+    ROTATE_SCREEN("画面の向きを切り替える（縦 / 横）", Section.SCREEN, needsService = true),
     CIRCLE_TO_SEARCH("かこって検索", Section.SCREEN),
     LOCK_SCREEN("画面をロックする", Section.SCREEN, needsService = true),
     NOTIFICATIONS("通知を表示する", Section.SCREEN, needsService = true),
