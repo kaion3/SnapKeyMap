@@ -109,6 +109,8 @@ object SnapEngine {
     private var consentVisible = false
     private val uiVisible get() = mainUiVisible || consentVisible
     private var consentAttempted = false
+    private var waitingForShizuku = false
+    private val retryBackgroundLogs = Runnable { startBackgroundLogs() }
     private var wantsLog = false
     private var watchingShizuku = false
     private val binderReceived = Shizuku.OnBinderReceivedListener { main.post { connectShizukuIfNeeded() } }
@@ -241,6 +243,8 @@ object SnapEngine {
         logGeneration++
         main.removeCallbacks(reconnect)
         main.removeCallbacks(reconnectInput)
+        main.removeCallbacks(retryBackgroundLogs)
+        waitingForShizuku = false
         inputReader.stop()
         reader.stop()
         onAccessChanged(LogAccess.OFF)
@@ -290,9 +294,18 @@ object SnapEngine {
             accessState.value == LogAccess.FULL || uiVisible) return
         wantLogs()
         if (!reader.needsForegroundConsent()) {
+            waitingForShizuku = false
             connect()
             return
         }
+        // 再起動の直後は、Shizuku が自動で起動するのを待つ。先に自分で読むと、システムの確認画面が出る。
+        if (shouldWaitForShizuku(config.grantMethod, canUseShizuku(), SystemClock.elapsedRealtime())) {
+            waitingForShizuku = true
+            main.removeCallbacks(retryBackgroundLogs)
+            main.postDelayed(retryBackgroundLogs, 5_000L)
+            return
+        }
+        waitingForShizuku = false
         val service = SnapAccessibilityService.instance ?: return
         if (consentAttempted) return
         consentAttempted = true
@@ -414,6 +427,7 @@ object SnapEngine {
     }
 
     private fun notifyIfPaused() {
+        if (waitingForShizuku) return
         val config = store.config.value
         val paused = config.enabled && config.isTaught && config.needsLogAccess &&
             hasLogPermission() && !preciseState.value && accessState.value != LogAccess.FULL
