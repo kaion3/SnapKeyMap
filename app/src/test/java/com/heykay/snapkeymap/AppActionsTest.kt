@@ -2,6 +2,7 @@ package com.heykay.snapkeymap
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -70,5 +71,21 @@ class AppActionsTest {
             .withAppAction(camera, Gesture.SINGLE, null)
 
         assertEquals(mapOf(Gesture.LONG to SnapAction.Device(DeviceAction.HOME)), config.appActions[camera])
+    }
+
+    @Test
+    fun resolveActionIsNullForAPausedAppEvenWithAnOverride() {
+        val config = base.copy(pausedApps = setOf(camera)).withAppAction(camera, Gesture.SINGLE, shutter)
+
+        assertNull(config.resolveAction(Gesture.SINGLE, camera))
+    }
+
+    @Test
+    fun resolveActionUsesTheOverrideThenTheDefault() {
+        val config = base.withAppAction(camera, Gesture.SINGLE, shutter)
+
+        assertEquals(shutter, config.resolveAction(Gesture.SINGLE, camera))
+        assertEquals(base.action(Gesture.SINGLE), config.resolveAction(Gesture.SINGLE, "com.example.other"))
+        assertEquals(base.action(Gesture.SINGLE), config.resolveAction(Gesture.SINGLE, null))
     }
 }

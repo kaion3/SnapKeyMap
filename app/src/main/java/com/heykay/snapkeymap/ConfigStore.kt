@@ -54,6 +54,10 @@ data class Config(
 fun Config.actionFor(gesture: Gesture, packageName: String?): SnapAction =
     packageName?.let { appActions[it]?.get(gesture) } ?: action(gesture)
 
+/** 一時停止中のアプリなら null（何もしない）。そうでなければ [actionFor]。 */
+internal fun Config.resolveAction(gesture: Gesture, foregroundApp: String?): SnapAction? =
+    if (foregroundApp in pausedApps) null else actionFor(gesture, foregroundApp)
+
 /** デフォルト、またはいずれかのアプリの上書きで、このジェスチャーに実行するアクションがあるか。 */
 fun Config.wantsGesture(gesture: Gesture): Boolean =
     action(gesture) != SnapAction.NoAction ||
