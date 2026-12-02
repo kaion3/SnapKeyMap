@@ -26,7 +26,10 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -52,6 +55,7 @@ internal fun PausedAppsSheet(onDismiss: () -> Unit) {
     }
     val config by SnapEngine.store.config.collectAsStateWithLifecycle()
     val initiallyPaused = remember { config.pausedApps }
+    var query by rememberSaveable { mutableStateOf("") }
     val sortedApps = remember(apps, initiallyPaused) {
         apps?.sortedWith(compareBy<AppEntry> { it.packageName !in initiallyPaused }.thenBy { it.label.lowercase() })
     }
@@ -92,7 +96,8 @@ internal fun PausedAppsSheet(onDismiss: () -> Unit) {
                     }
                 }
             }
-            val appList = sortedApps
+            item { AppSearchField(query, { query = it }) }
+            val appList = sortedApps?.filter { matchesAppQuery(it.label, it.packageName, query) }
             if (appList == null) {
                 item {
                     Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
@@ -100,7 +105,7 @@ internal fun PausedAppsSheet(onDismiss: () -> Unit) {
                     }
                 }
             } else if (appList.isEmpty()) {
-                item { Text("ランチャーに表示されるアプリが見つかりません。") }
+                item { Text(if (query.isBlank()) "ランチャーに表示されるアプリが見つかりません。" else "一致するアプリがありません。") }
             } else {
                 items(appList, key = { it.packageName }) { entry ->
                     val selected = entry.packageName in config.pausedApps

@@ -16,6 +16,8 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.TextButton
 import androidx.compose.foundation.layout.offset
 import androidx.compose.material.icons.Icons
@@ -230,4 +232,22 @@ fun Context.copyText(text: String) {
 fun Context.shareText(text: String) {
     val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
     openSafely(Intent.createChooser(send, null))
+}
+
+/** アプリ名またはパッケージ名に、検索語（前後の空白と大文字小文字は無視）が含まれるか。空の検索語はすべて一致。 */
+internal fun matchesAppQuery(label: String, packageName: String, query: String): Boolean {
+    val search = query.trim()
+    return search.isEmpty() || label.contains(search, ignoreCase = true) || packageName.contains(search, ignoreCase = true)
+}
+
+@Composable
+internal fun AppSearchField(query: String, onQueryChange: (String) -> Unit, modifier: Modifier = Modifier) {
+    OutlinedTextField(
+        value = query,
+        onValueChange = onQueryChange,
+        placeholder = { Text("アプリを検索") },
+        leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
+        singleLine = true,
+        modifier = modifier.fillMaxWidth(),
+    )
 }

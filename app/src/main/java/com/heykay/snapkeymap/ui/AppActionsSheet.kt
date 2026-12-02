@@ -57,6 +57,7 @@ internal fun AppActionsSheet(onDismiss: () -> Unit, onPick: (packageName: String
     }
     val config by SnapEngine.store.config.collectAsStateWithLifecycle()
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
+    var query by rememberSaveable { mutableStateOf("") }
     val initiallyOverridden = remember { config.appActions.keys }
     val sortedApps = remember(apps, initiallyOverridden) {
         apps?.sortedWith(compareBy<AppEntry> { it.packageName !in initiallyOverridden }.thenBy { it.label.lowercase() })
@@ -78,7 +79,8 @@ internal fun AppActionsSheet(onDismiss: () -> Unit, onPick: (packageName: String
                         "選んだアプリを開いている間だけ、ジェスチャーのアクションを変えます。設定していないジェスチャーは、デフォルトのままです。",
                     )
                 }
-                val appList = sortedApps
+                item { AppSearchField(query, { query = it }) }
+                val appList = sortedApps?.filter { matchesAppQuery(it.label, it.packageName, query) }
                 if (appList == null) {
                     item {
                         Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
@@ -86,7 +88,7 @@ internal fun AppActionsSheet(onDismiss: () -> Unit, onPick: (packageName: String
                         }
                     }
                 } else if (appList.isEmpty()) {
-                    item { Text("ランチャーに表示されるアプリが見つかりません。") }
+                    item { Text(if (query.isBlank()) "ランチャーに表示されるアプリが見つかりません。" else "一致するアプリがありません。") }
                 } else {
                     items(appList, key = { it.packageName }) { entry ->
                         val overrides = config.appActions[entry.packageName].orEmpty()
