@@ -85,6 +85,7 @@ object ActionRunner {
         when (action) {
             DeviceAction.FLASHLIGHT -> toggleTorch(context, alwaysConfirm)
             DeviceAction.DO_NOT_DISTURB -> toggleDoNotDisturb(context, alwaysConfirm)
+            DeviceAction.SHUTTER -> sendShutter(context)
             DeviceAction.SCREENSHOT -> global(context, AccessibilityService.GLOBAL_ACTION_TAKE_SCREENSHOT)
             DeviceAction.CIRCLE_TO_SEARCH -> if (!CircleToSearch.start()) {
                 toast(context, "かこって検索を利用できません。Google をデジタルアシスタントアプリに設定してください。")
@@ -127,6 +128,24 @@ object ActionRunner {
             DeviceAction.BLUETOOTH_SETTINGS -> start(context, Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
             DeviceAction.NFC_PANEL -> start(context, Intent(Settings.Panel.ACTION_NFC))
             DeviceAction.INTERNET_PANEL -> start(context, Intent(Settings.Panel.ACTION_INTERNET_CONNECTIVITY))
+        }
+    }
+
+    private fun sendShutter(context: Context) {
+        if (!canUseShizuku()) {
+            toast(context, "シャッターには Shizuku が必要です。Shizuku を起動して、SnapKey Map を許可してください。")
+            return
+        }
+        val app = context.applicationContext
+        scope.launch {
+            try {
+                val result = sendKeyWithShizuku(app, SHUTTER_KEY_CODE)
+                if (result.exitCode != 0) toast(app, "シャッターを実行できませんでした（終了コード ${result.exitCode}）")
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                toast(app, "シャッターを実行できませんでした: ${e.message ?: e.javaClass.simpleName}")
+            }
         }
     }
 

@@ -11,6 +11,7 @@ import android.os.IBinder
 import android.os.Looper
 import android.os.Parcel
 import android.os.ParcelFileDescriptor
+import android.view.KeyEvent
 import java.io.Closeable
 import java.io.IOException
 import java.io.InputStream
@@ -40,9 +41,13 @@ class ShizukuLogService : Binder() {
             processes.values.forEach { it.destroy() }
             exitProcess(0)
         }
-        if (code == GRANT_DND_TRANSACTION || code == SET_RINGER_TRANSACTION) {
+        if (code == GRANT_DND_TRANSACTION || code == SET_RINGER_TRANSACTION || code == SEND_KEY_TRANSACTION) {
             data.enforceInterface(DESCRIPTOR)
-            val command = if (code == SET_RINGER_TRANSACTION) {
+            val command = if (code == SEND_KEY_TRANSACTION) {
+                val keyCode = data.readInt()
+                require(isAllowedInjectedKey(keyCode)) { "Key not allowed" }
+                listOf("input", "keyevent", keyCode.toString())
+            } else if (code == SET_RINGER_TRANSACTION) {
                 val mode = when (data.readInt()) {
                     AudioManager.RINGER_MODE_NORMAL -> "NORMAL"
                     AudioManager.RINGER_MODE_SILENT -> "SILENT"
@@ -111,6 +116,7 @@ class ShizukuLogService : Binder() {
         const val INPUT = IBinder.FIRST_CALL_TRANSACTION + 1
         const val GRANT_DND_TRANSACTION = IBinder.FIRST_CALL_TRANSACTION + 2
         const val SET_RINGER_TRANSACTION = IBinder.FIRST_CALL_TRANSACTION + 3
+        const val SEND_KEY_TRANSACTION = IBinder.FIRST_CALL_TRANSACTION + 4
     }
 }
 
@@ -123,6 +129,16 @@ internal data class ShizukuGrantResult(val exitCode: Int, val output: String)
 
 internal suspend fun grantDndAccessWithShizuku(context: Context): ShizukuGrantResult =
     ShizukuCommands.run(context, ShizukuLogService.GRANT_DND_TRANSACTION)
+
+/** シャッターとして送るキー。カメラが反応しなければ KEYCODE_CAMERA に変えて試す。 */
+internal const val SHUTTER_KEY_CODE = KeyEvent.KEYCODE_VOLUME_DOWN
+
+/** Shizuku のシェルで注入してよいキー。それ以外は実行しない。 */
+internal fun isAllowedInjectedKey(keyCode: Int): Boolean =
+    keyCode == KeyEvent.KEYCODE_VOLUME_DOWN || keyCode == KeyEvent.KEYCODE_CAMERA
+
+internal suspend fun sendKeyWithShizuku(context: Context, keyCode: Int): ShizukuGrantResult =
+    ShizukuCommands.run(context, ShizukuLogService.SEND_KEY_TRANSACTION, keyCode)
 
 internal suspend fun setRingerWithShizuku(context: Context, mode: Int): ShizukuGrantResult =
     ShizukuCommands.run(context, ShizukuLogService.SET_RINGER_TRANSACTION, mode)
@@ -137,6 +153,7 @@ private object ShizukuCommands {
         val args = Shizuku.UserServiceArgs(ComponentName(context, ShizukuLogService::class.java))
             .tag("commands")
             .processNameSuffix("commands")
+            .version(4)
             .daemon(false)
         val connected = CompletableDeferred<IBinder>()
         var binder: IBinder? = null

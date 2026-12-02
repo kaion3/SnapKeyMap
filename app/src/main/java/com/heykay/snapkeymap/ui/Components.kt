@@ -134,6 +134,7 @@ fun actionIcon(action: SnapAction): ImageVector = when (action) {
     is SnapAction.Device -> when (action.action) {
         DeviceAction.FLASHLIGHT -> Icons.Rounded.FlashlightOn
         DeviceAction.DO_NOT_DISTURB -> Icons.Rounded.DoNotDisturbOn
+        DeviceAction.SHUTTER -> Icons.Rounded.PhotoCamera
         DeviceAction.SCREENSHOT -> Icons.Rounded.Screenshot
         DeviceAction.CIRCLE_TO_SEARCH -> Icons.Rounded.ImageSearch
         DeviceAction.LOCK_SCREEN -> Icons.Rounded.Lock

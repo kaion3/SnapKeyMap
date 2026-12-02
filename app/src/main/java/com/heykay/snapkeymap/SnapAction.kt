@@ -21,6 +21,8 @@ enum class Section(val title: String) {
 enum class DeviceAction(val label: String, val section: Section, val needsService: Boolean = false) {
     FLASHLIGHT("ライトのオン / オフ", Section.PHONE),
     DO_NOT_DISTURB("サイレントモード（Do Not Disturb）のオン / オフ", Section.PHONE),
+    /** 実験的。Shizuku で音量キーを送り、カメラのシャッターとして使う。 */
+    SHUTTER("シャッター（音量キーを送る）", Section.PHONE),
     SCREENSHOT("スクリーンショットを撮る", Section.SCREEN, needsService = true),
     CIRCLE_TO_SEARCH("かこって検索", Section.SCREEN),
     LOCK_SCREEN("画面をロックする", Section.SCREEN, needsService = true),

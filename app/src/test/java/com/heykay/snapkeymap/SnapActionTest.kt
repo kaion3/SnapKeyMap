@@ -1,5 +1,6 @@
 package com.heykay.snapkeymap
 
+import android.view.KeyEvent
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -81,5 +82,20 @@ class SnapActionTest {
         (RingerMode.entries - first).flatMap { second ->
             listOf(listOf(first, second), listOf(first, second) + (RingerMode.entries - setOf(first, second)))
         }
+    }
+
+    @Test
+    fun shutterActionRoundTripsAndHasItsLabel() {
+        val action = SnapAction.Device(DeviceAction.SHUTTER)
+
+        assertEquals(action, SnapAction.fromJson(action.toJson()))
+        assertEquals("シャッター（音量キーを送る）", action.label)
+    }
+
+    @Test
+    fun onlyTheShutterKeysMayBeInjected() {
+        assertEquals(true, isAllowedInjectedKey(KeyEvent.KEYCODE_VOLUME_DOWN))
+        assertEquals(true, isAllowedInjectedKey(KeyEvent.KEYCODE_CAMERA))
+        assertEquals(false, isAllowedInjectedKey(KeyEvent.KEYCODE_POWER))
     }
 }
