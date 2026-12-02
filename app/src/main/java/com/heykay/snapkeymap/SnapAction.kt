@@ -4,49 +4,49 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 enum class Gesture(val title: String) {
-    SINGLE("Press"),
-    DOUBLE("Double press"),
-    LONG("Press & hold"),
-    TAP_HOLD("Tap, then hold"),
+    SINGLE("1回押す"),
+    DOUBLE("2回押す"),
+    LONG("長押し"),
+    TAP_HOLD("タップして長押し"),
 }
 
 enum class Section(val title: String) {
-    PHONE("Phone"),
-    SCREEN("Screen & navigation"),
-    MEDIA("Music & video"),
-    OPEN("Open"),
+    PHONE("端末"),
+    SCREEN("画面とナビゲーション"),
+    MEDIA("音楽と動画"),
+    OPEN("開く"),
 }
 
 /** Built-in things the key can do. [needsService] actions go through the accessibility service. */
 enum class DeviceAction(val label: String, val section: Section, val needsService: Boolean = false) {
-    FLASHLIGHT("Flashlight on / off", Section.PHONE),
-    DO_NOT_DISTURB("Do Not Disturb on / off", Section.PHONE),
-    SCREENSHOT("Take a screenshot", Section.SCREEN, needsService = true),
-    CIRCLE_TO_SEARCH("Circle to Search", Section.SCREEN),
-    LOCK_SCREEN("Lock the screen", Section.SCREEN, needsService = true),
-    NOTIFICATIONS("Show notifications", Section.SCREEN, needsService = true),
-    QUICK_SETTINGS("Show quick settings", Section.SCREEN, needsService = true),
-    RECENT_APPS("Recent apps", Section.SCREEN, needsService = true),
-    HOME("Go to home screen", Section.SCREEN, needsService = true),
-    BACK("Go back", Section.SCREEN, needsService = true),
-    POWER_MENU("Power menu", Section.SCREEN, needsService = true),
-    PLAY_PAUSE("Play / pause", Section.MEDIA),
-    NEXT_TRACK("Next track", Section.MEDIA),
-    PREVIOUS_TRACK("Previous track", Section.MEDIA),
-    MEDIA_VOLUME_UP("Media volume up", Section.MEDIA),
-    MEDIA_VOLUME_DOWN("Media volume down", Section.MEDIA),
-    MEDIA_MUTE("Mute / unmute media", Section.MEDIA),
-    VOLUME_PANEL("Show volume slider", Section.MEDIA),
-    CAMERA("Camera", Section.OPEN),
-    VIDEO_CAMERA("Video camera", Section.OPEN),
-    ASSISTANT("Voice assistant", Section.OPEN),
-    WIFI_PANEL("Wi-Fi panel", Section.OPEN),
-    BLUETOOTH_SETTINGS("Bluetooth settings", Section.OPEN),
-    NFC_PANEL("NFC panel", Section.OPEN),
-    INTERNET_PANEL("Internet / mobile data panel", Section.OPEN),
+    FLASHLIGHT("ライトのオン / オフ", Section.PHONE),
+    DO_NOT_DISTURB("サイレントモード（Do Not Disturb）のオン / オフ", Section.PHONE),
+    SCREENSHOT("スクリーンショットを撮る", Section.SCREEN, needsService = true),
+    CIRCLE_TO_SEARCH("かこって検索", Section.SCREEN),
+    LOCK_SCREEN("画面をロックする", Section.SCREEN, needsService = true),
+    NOTIFICATIONS("通知を表示する", Section.SCREEN, needsService = true),
+    QUICK_SETTINGS("クイック設定を表示する", Section.SCREEN, needsService = true),
+    RECENT_APPS("最近使ったアプリ", Section.SCREEN, needsService = true),
+    HOME("ホーム画面に戻る", Section.SCREEN, needsService = true),
+    BACK("戻る", Section.SCREEN, needsService = true),
+    POWER_MENU("電源メニュー", Section.SCREEN, needsService = true),
+    PLAY_PAUSE("再生 / 一時停止", Section.MEDIA),
+    NEXT_TRACK("次の曲", Section.MEDIA),
+    PREVIOUS_TRACK("前の曲", Section.MEDIA),
+    MEDIA_VOLUME_UP("メディア音量を上げる", Section.MEDIA),
+    MEDIA_VOLUME_DOWN("メディア音量を下げる", Section.MEDIA),
+    MEDIA_MUTE("メディアのミュート / 解除", Section.MEDIA),
+    VOLUME_PANEL("音量スライダーを表示する", Section.MEDIA),
+    CAMERA("カメラ", Section.OPEN),
+    VIDEO_CAMERA("ビデオカメラ", Section.OPEN),
+    ASSISTANT("音声アシスタント", Section.OPEN),
+    WIFI_PANEL("Wi-Fi パネル", Section.OPEN),
+    BLUETOOTH_SETTINGS("Bluetooth 設定", Section.OPEN),
+    NFC_PANEL("NFC パネル", Section.OPEN),
+    INTERNET_PANEL("インターネット / モバイルデータ パネル", Section.OPEN),
 }
 
-enum class RingerMode(val label: String) { RING("Ring"), VIBRATE("Vibrate"), SILENT("Silent") }
+enum class RingerMode(val label: String) { RING("着信音"), VIBRATE("バイブ"), SILENT("サイレント") }
 
 sealed interface SnapAction {
     data object NoAction : SnapAction
@@ -70,11 +70,11 @@ sealed interface SnapAction {
 
     val label: String
         get() = when (this) {
-            NoAction -> "Do nothing"
-            is OpenApp -> "Open $appName"
+            NoAction -> "何もしない"
+            is OpenApp -> "$appName を開く"
             is OpenShortcut -> name
-            is OpenLink -> "Open $url"
-            is CallContact -> "Call $name"
+            is OpenLink -> "$url を開く"
+            is CallContact -> "$name に発信"
             is Device -> action.label
             is Ringer -> modes.joinToString(" → ") { it.label }
         }

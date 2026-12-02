@@ -1,71 +1,71 @@
-# Setup guide
+# セットアップガイド
 
-This guide covers installing and updating SnapKey Map, the setup wizard, log access, and the accessibility permission. For problems, see [Troubleshooting](troubleshooting.md).
+このガイドでは、SnapKey Map のインストールと更新、セットアップウィザード、ログアクセス、ユーザー補助の権限を説明します。問題が起きた場合は[トラブルシューティング](troubleshooting.md)を参照してください。
 
-## Installation
+## インストール
 
-1. Open the [latest release](https://github.com/heykay-47/SnapKeyMap/releases/latest) on your phone.
-2. Download `SnapKeyMap-*.apk` and open it.
-3. Allow your browser or file manager to install apps when Android asks.
+1. 端末で[最新リリース](https://github.com/heykay-47/SnapKeyMap/releases/latest)を開きます。
+2. `SnapKeyMap-*.apk` をダウンロードして開きます。
+3. Android から求められたら、ブラウザーやファイルマネージャーにアプリのインストールを許可します。
 
-You do not need a GitHub account to download the APK.
+APK のダウンロードに GitHub アカウントは必要ありません。
 
-To update, install the new APK over the existing app. Do not uninstall first. An update signed with the same key keeps your mappings and the granted log permission.
+更新するときは、既存のアプリに新しい APK を上書きインストールしてください。先にアンインストールしないでください。同じ鍵で署名された更新なら、割り当てと許可済みのログ権限は保たれます。
 
-With Shizuku running and allowed, run **Teach the Snap Key again** after updating to enable precise press and release detection. Your mappings stay unchanged. Without Shizuku, the app keeps using the system log.
+Shizuku が動作していて許可されている場合は、更新後に **Snap Key をもう一度教える** を実行すると、押下と解放を正確に検出できるようになります。割り当ては変わりません。Shizuku がない場合、アプリは引き続きシステムログを使います。
 
 > [!IMPORTANT]
-> After updating from v1.0.3 or earlier, run **Teach the Snap Key again** once before you test your mappings. Older calibration can pick a log line that matches only key-down events and merges double presses. Your action assignments stay unchanged.
+> v1.0.3 以前から更新した場合は、割り当てを試す前に、**Snap Key をもう一度教える** を一度実行してください。古い補正では、キーを押したイベントだけに一致するログ行が選ばれ、2 回押しが 1 回にまとまってしまうことがあります。アクションの割り当ては変わりません。
 
-## Setup wizard
+## セットアップウィザード
 
-On a new installation, the introduction appears before setup. Tap **Get started** or **Skip** to continue. Existing installations go straight to their current screen.
+新規インストールでは、セットアップの前に紹介画面が表示されます。**はじめる** または **スキップ** をタップして進みます。既存のインストールでは、現在の画面にそのまま移ります。
 
-Open SnapKey Map. The wizard has seven steps. It saves your progress and resumes at the first unfinished step.
+SnapKey Map を開きます。ウィザードは 7 つのステップで、進行状況を保存し、未完了の最初のステップから再開します。
 
-1. **Choose a method.** Shizuku works without a computer. Computer (ADB) uses a USB cable.
-2. **Give log access.** Follow the [steps for your method](#log-access-shizuku--adb).
-3. **Turn on accessibility.** See [below](#how-to-grant-the-accessibility-permission).
-4. **Background operation (optional).** Allow the battery-optimisation exemption to reduce ColorOS interruptions, or tap **Skip**. Background reliability is not guaranteed.
-5. **Notifications (optional).** Allow alerts for paused detection, or tap **Skip**. Actions run without notifications.
-6. **Teach the key.** Set Oppo's own Snap Key action to **None** in phone Settings. Then follow the prompts: press three times and hold once.
-7. **Choose actions.** Tap **Press**, **Double press**, **Press & hold**, or **Tap, then hold**. Assign at least one action, then tap **Finish**.
+1. **方法を選ぶ。** Shizuku ならコンピューターは不要です。コンピューター（ADB）は USB ケーブルを使います。
+2. **ログアクセスを許可する。** [選んだ方法の手順](#ログアクセス-shizuku--adb)に従います。
+3. **ユーザー補助をオンにする。** [下記](#ユーザー補助の権限を許可する方法)を参照してください。
+4. **バックグラウンド動作（任意）。** バッテリー最適化の除外を許可すると ColorOS による中断を減らせます。許可しない場合は **スキップ** をタップします。バックグラウンドでの安定動作は保証されません。
+5. **通知（任意）。** 検出が一時停止したときの通知を許可します。許可しない場合は **スキップ** をタップします。通知がなくてもアクションは実行されます。
+6. **キーを教える。** 端末の設定で、Oppo 標準の Snap Key のアクションを **なし** にします。そのあと、案内に従って 3 回押し、1 回長押しします。
+7. **アクションを選ぶ。** **1回押す**、**2回押す**、**長押し**、**タップして長押し** をタップします。少なくとも 1 つのアクションを割り当てて、**完了** をタップします。
 
-Test each gesture and check **Last:** in the Ready card. You can change actions on the home screen at any time. To repeat setup without clearing your mappings, choose **Run setup again** in Help.
+各操作を試して、準備完了カードの **前回:** を確認してください。アクションはいつでもホーム画面で変更できます。割り当てを消さずにセットアップをやり直すには、ヘルプの **セットアップをやり直す** を選びます。
 
-## Log access (Shizuku & ADB)
+## ログアクセス (Shizuku / ADB)
 
-ColorOS does not pass the Snap Key to apps. SnapKey Map detects it from the system log, so it needs the `READ_LOGS` permission once.
+ColorOS は Snap Key をアプリに渡しません。SnapKey Map はシステムログからキーを検出するため、`READ_LOGS` 権限が一度だけ必要です。
 
-### Shizuku (no computer)
+### Shizuku（コンピューター不要）
 
-1. Install and start [Shizuku](https://shizuku.rikka.app/guide/setup/) with wireless debugging (Android 11+).
-2. In the wizard's log-access step, tap **Grant with Shizuku** and allow the permission request. The button is enabled while Shizuku is running.
+1. [Shizuku](https://shizuku.rikka.app/guide/setup/) をインストールし、ワイヤレスデバッグで起動します（Android 11 以降）。
+2. ウィザードのログアクセスのステップで **Shizuku で許可** をタップし、権限の要求を許可します。このボタンは Shizuku が動作している間だけ有効です。
 
-Keep Shizuku running. The app then reads logs through Shizuku and Android's device-logs prompt never appears. Shizuku may need starting again after a phone restart. If Shizuku stops, the app pauses until you allow Android's one-time device-log prompt or start Shizuku again. True Silent in ringer presets also needs Shizuku.
+Shizuku を起動したままにしてください。アプリは Shizuku 経由でログを読み取るため、Android のデバイスログの確認は表示されません。端末の再起動後は、Shizuku をもう一度起動する必要がある場合があります。Shizuku が止まると、Android の一度きりのデバイスログの確認を許可するか Shizuku をもう一度起動するまで、アプリは一時停止します。着信モードのプリセットで本当のサイレントを使うにも、Shizuku が必要です。
 
-If ColorOS blocks the grant, see [ADB or Shizuku refuses to grant log access](troubleshooting.md#adb-or-shizuku-refuses-to-grant-log-access). You can also go back and choose Computer (ADB).
+ColorOS が許可をブロックする場合は、[ADB または Shizuku がログアクセスの許可を拒否する](troubleshooting.md#adb-または-shizuku-がログアクセスの許可を拒否する)を参照してください。前の画面に戻って、コンピューター（ADB）を選ぶこともできます。
 
-### ADB (with a computer)
+### ADB（コンピューターを使う）
 
-1. Download Google's free [SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools) and unzip them.
-2. On the phone, open **Settings → About device → Version**. Tap the build or version number seven times to enable Developer options.
-3. In Developer options, turn on **USB debugging**.
-4. Connect the phone with a USB cable and accept the USB debugging prompt.
-5. Open a terminal in the unzipped `platform-tools` folder and run:
+1. Google の無料の [SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools) をダウンロードして展開します。
+2. 端末で **設定 → デバイス情報 → バージョン** を開き、ビルド番号（またはバージョン番号）を 7 回タップして開発者向けオプションを有効にします。
+3. 開発者向けオプションで **USB デバッグ** をオンにします。
+4. 端末を USB ケーブルで接続し、USB デバッグの確認を許可します。
+5. 展開した `platform-tools` フォルダーでターミナルを開き、次のコマンドを実行します。
 
 ```shell
 adb shell pm grant com.heykay.snapkeymap android.permission.READ_LOGS
 ```
 
-In Windows PowerShell, use `.\adb` in place of `adb` if the command is not on your PATH. Success returns to the prompt without a message.
+Windows PowerShell で `adb` が PATH にない場合は、`adb` の代わりに `.\adb` を使います。成功すると、何もメッセージを出さずにプロンプトに戻ります。
 
-The ADB grant survives restarts and app updates. Without Shizuku, Android asks for one-time device-log access after each app or phone restart, and may ask again when the reader reconnects. The accessibility service tries to show that prompt for you. If ColorOS blocks it, reopen SnapKey Map and choose **Allow**.
+ADB での許可は、再起動やアプリの更新後も維持されます。Shizuku がない場合、Android はアプリや端末を再起動するたびに一度だけデバイスログへのアクセスを確認し、リーダーの再接続時にも確認することがあります。ユーザー補助サービスがその確認画面を表示しようとします。ColorOS がブロックする場合は、SnapKey Map を開き直して **許可** を選んでください。
 
-## How to grant the accessibility permission
+## ユーザー補助の権限を許可する方法
 
-1. In the wizard, tap **Open accessibility settings**.
-2. Find **SnapKey Map** and turn it on.
-3. If Android blocks the switch, open **App info** for SnapKey Map, tap the three-dot menu, choose **Allow restricted settings**, and try again.
+1. ウィザードで **ユーザー補助の設定を開く** をタップします。
+2. **SnapKey Map** を見つけてオンにします。
+3. Android がスイッチをブロックする場合は、SnapKey Map の **アプリ情報** を開き、3 点メニューをタップして **制限付き設定を許可** を選び、もう一度試します。
 
-The service runs accessibility actions such as screenshot and lock, opens apps and the device-logs prompt from the background, receives supported key events, and helps keep the app running. It also sees which app is in front by package name only. The latest package name stays in memory and is used only to pause in the apps you choose. It cannot read screen content.
+このサービスは、スクリーンショットやロックなどのユーザー補助によるアクションを実行し、バックグラウンドからアプリやデバイスログの確認画面を開き、対応するキーイベントを受け取り、アプリの動作維持を助けます。また、前面にあるアプリをパッケージ名だけで把握します。最新のパッケージ名はメモリ上にだけ保持され、選んだアプリで一時停止するためだけに使われます。画面の内容は読み取れません。

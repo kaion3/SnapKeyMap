@@ -54,7 +54,7 @@ private data class LearnPrompt(val prompt: String, val detail: String, val progr
 @Composable
 fun LearnScreen(onDone: () -> Unit) {
     var handle by remember { mutableStateOf<TeachingHandle?>(null) }
-    var prompt by remember { mutableStateOf(LearnPrompt("Hands off", "Don't touch the phone for a moment…", 0f)) }
+    var prompt by remember { mutableStateOf(LearnPrompt("手を離してください", "しばらく端末に触れないでください…", 0f)) }
     val teaching by SnapEngine.teaching.collectAsStateWithLifecycle()
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val cancel = {
@@ -67,7 +67,7 @@ fun LearnScreen(onDone: () -> Unit) {
         onDone()
     }
     val retry = {
-        prompt = LearnPrompt("Hands off", "Don't touch the phone for a moment…", 0f)
+        prompt = LearnPrompt("手を離してください", "しばらく端末に触れないでください…", 0f)
         handle = SnapEngine.beginTeaching()
     }
 
@@ -85,14 +85,14 @@ fun LearnScreen(onDone: () -> Unit) {
             return start..SnapEngine.now()
         }
 
-        val baseline = phase("Hands off", "Don't touch the phone for a moment…", 5000)
+        val baseline = phase("手を離してください", "しばらく端末に触れないでください…", 5000)
         SnapEngine.markKeyReleased(owner)
         val taps = (1..3).map { round ->
-            val window = phase("Press the Snap Key once", "Press $round of 3", 3000)
-            phase("Let go", "Get ready for the next one…", 1000)
+            val window = phase("Snap Key を 1 回押してください", "$round / 3 回目", 3000)
+            phase("手を離してください", "次の準備をしてください…", 1000)
             window
         }
-        val hold = phase("Now press and hold it", "Keep holding until the bar is full", 3500)
+        val hold = phase("次は長押ししてください", "バーがいっぱいになるまで押し続けてください", 3500)
         SnapEngine.captureTeaching(owner, baseline, taps, hold)
     }
     val checking = teaching as? TeachingState.Checking
@@ -103,9 +103,9 @@ fun LearnScreen(onDone: () -> Unit) {
         while (SnapEngine.now() - start < duration) {
             val elapsed = SnapEngine.now() - start
             prompt = LearnPrompt(
-                if (elapsed < TeachingSession.CHECK_MS) "Press a different key once, then release it" else "Hands off",
-                if (elapsed < TeachingSession.CHECK_MS) "A volume key is recommended. Do not touch the Snap Key."
-                else "Checking the last events…",
+                if (elapsed < TeachingSession.CHECK_MS) "別のキーを 1 回押して離してください" else "手を離してください",
+                if (elapsed < TeachingSession.CHECK_MS) "音量キーがおすすめです。Snap Key には触れないでください。"
+                else "直前のイベントを確認しています…",
                 (elapsed / duration.toFloat()).coerceIn(0f, 1f),
             )
             delay(50)
@@ -128,7 +128,7 @@ fun LearnScreen(onDone: () -> Unit) {
     }
     BackHandler(onBack = leave)
 
-    SnapScaffold(title = "Teach your Snap Key", onBack = leave) { padding ->
+    SnapScaffold(title = "Snap Key を教える", onBack = leave) { padding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -144,8 +144,8 @@ fun LearnScreen(onDone: () -> Unit) {
                     state = current,
                     onCheck = {
                         prompt = LearnPrompt(
-                            "Press a different key once, then release it",
-                            "A volume key is recommended. Do not touch the Snap Key.", 0f,
+                            "別のキーを 1 回押して離してください",
+                            "音量キーがおすすめです。Snap Key には触れないでください。", 0f,
                         )
                         handle?.let(SnapEngine::checkDifferentKey)
                     },
@@ -169,46 +169,46 @@ private fun Intro(onStart: () -> Unit) {
     val logReady = !hasLogPermission || access == LogAccess.FULL
 
     Text(
-        "You'll press the key 3 times, hold it once, then check a different key before saving. It takes about 30 seconds.",
+        "キーを 3 回押し、1 回長押しし、保存する前に別のキーを確認します。所要時間は約 30 秒です。",
         style = MaterialTheme.typography.bodyLarge,
     )
     NoteCard(
         icon = Icons.Rounded.Settings,
-        title = "First: set Oppo's Snap Key action to None",
-        body = "Open Settings › Snap Key and choose None. Then come back here.",
+        title = "まず、Oppo の Snap Key のアクションを「なし」にします",
+        body = "設定 › Snap Key を開いて「なし」を選び、ここに戻ってください。",
     ) {
-        CardTextButton("Open phone settings") { context.openPhoneSettings() }
+        CardTextButton("端末の設定を開く") { context.openPhoneSettings() }
     }
     if (!serviceOn) {
         NoteCard(
             icon = Icons.Rounded.Warning,
-            title = "Turn on the SnapKey Map service first",
-            body = "Open accessibility settings and turn on SnapKey Map, then return here.",
+            title = "先に SnapKey Map のサービスをオンにしてください",
+            body = "ユーザー補助の設定を開いて SnapKey Map をオンにし、ここに戻ってください。",
             container = MaterialTheme.colorScheme.errorContainer,
         ) {
-            CardTextButton("Open settings") { context.openAccessibilitySettings() }
+            CardTextButton("設定を開く") { context.openAccessibilitySettings() }
         }
     }
     if (config.needsLogAccess && !hasLogPermission) {
         NoteCard(
             icon = Icons.Rounded.Info,
-            title = "No log access yet",
-            body = "The app can only find the key if Android shares it directly. On Oppo phones it usually " +
-                "doesn't, so you'll probably need the log access step.",
+            title = "ログへのアクセスがまだありません",
+            body = "アプリは、Android がキーを直接通知する場合にしかキーを見つけられません。Oppo の端末では通常そうならないため、" +
+                "ログアクセスの手順が必要になる可能性が高いです。",
         )
     }
     if (hasLogPermission && access != LogAccess.FULL) {
         NoteCard(
             icon = Icons.Rounded.Info,
-            title = "Connect to the system log",
+            title = "システムログに接続",
             body = when (access) {
-                LogAccess.WAITING -> "Tap \"Allow\" on the pop-up."
-                LogAccess.LIMITED -> "Access was declined. Wait a minute, then tap Connect and choose Allow."
-                else -> "Tap Connect, then choose Allow on the pop-up."
+                LogAccess.WAITING -> "ポップアップで「許可」をタップしてください。"
+                LogAccess.LIMITED -> "アクセスが拒否されました。1 分ほど待ってから「接続」をタップし、「許可」を選んでください。"
+                else -> "「接続」をタップし、ポップアップで「許可」を選んでください。"
             },
         ) {
             if (access != LogAccess.WAITING) {
-                CardTextButton("Connect") { SnapEngine.prepareTeachingLogs() }
+                CardTextButton("接続") { SnapEngine.prepareTeachingLogs() }
             }
         }
     }
@@ -216,7 +216,7 @@ private fun Intro(onStart: () -> Unit) {
         onClick = onStart,
         enabled = serviceOn && logReady,
         modifier = Modifier.fillMaxWidth(),
-    ) { Text("Start") }
+    ) { Text("開始") }
 }
 
 @Composable
@@ -234,7 +234,7 @@ private fun Running(state: LearnPrompt, onCancel: () -> Unit) {
         )
         Text(state.detail, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
         LinearProgressIndicator(progress = { state.progress }, modifier = Modifier.fillMaxWidth())
-        OutlinedButton(onClick = onCancel) { Text("Cancel") }
+        OutlinedButton(onClick = onCancel) { Text("キャンセル") }
     }
 }
 
@@ -249,35 +249,35 @@ private fun TeachingResult(
     if (state is TeachingState.SaveFailed) {
         NoteCard(
             icon = Icons.Rounded.Warning,
-            title = "Couldn't save your key",
-            body = "The save was not confirmed. Your previous key is unchanged. Try saving again or cancel.",
+            title = "キーを保存できませんでした",
+            body = "保存を確認できませんでした。以前のキーは変更されていません。もう一度保存するか、キャンセルしてください。",
             container = MaterialTheme.colorScheme.errorContainer,
         )
-        Button(onClick = onSave, modifier = Modifier.fillMaxWidth()) { Text("Retry save") }
-        OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("Cancel") }
+        Button(onClick = onSave, modifier = Modifier.fillMaxWidth()) { Text("保存をやり直す") }
+        OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("キャンセル") }
         return
     }
     if (state is TeachingState.Failed) {
         val title = when (state.reason) {
-            TeachingFailure.NOT_FOUND -> "Couldn't find your Snap Key"
-            TeachingFailure.COLLISION -> "Another key matched"
-            TeachingFailure.NO_DIFFERENT_KEY -> "Couldn't observe a different key"
-            TeachingFailure.ACCESS_LOST -> "The check was interrupted"
+            TeachingFailure.NOT_FOUND -> "Snap Key を見つけられませんでした"
+            TeachingFailure.COLLISION -> "別のキーと一致しました"
+            TeachingFailure.NO_DIFFERENT_KEY -> "別のキーを観測できませんでした"
+            TeachingFailure.ACCESS_LOST -> "確認が中断されました"
         }
         val guidance = when (state.reason) {
-            TeachingFailure.NOT_FOUND -> "Make sure access is connected. Press the Snap Key only when asked, then hold it at the end."
-            TeachingFailure.COLLISION -> "This candidate also matched during the different-key check. Try teaching again."
-            TeachingFailure.NO_DIFFERENT_KEY -> "Try again and press and release a volume key during the check. A complete press and release must be observable."
-            TeachingFailure.ACCESS_LOST -> "Restore the service, full system logs and any required Shizuku input, then try again. Reconnecting alone cannot complete this check."
+            TeachingFailure.NOT_FOUND -> "アクセスが接続されていることを確認してください。Snap Key は指示されたときだけ押し、最後に長押ししてください。"
+            TeachingFailure.COLLISION -> "この候補は、別のキーの確認中にも一致しました。もう一度教えてください。"
+            TeachingFailure.NO_DIFFERENT_KEY -> "もう一度やり直し、確認中に音量キーを押して離してください。押す操作と離す操作の両方が観測できる必要があります。"
+            TeachingFailure.ACCESS_LOST -> "サービス、システムログ全体、必要な Shizuku の入力を復旧してからやり直してください。再接続だけではこの確認を完了できません。"
         }
         NoteCard(
             icon = Icons.Rounded.Warning,
             title = title,
-            body = "Nothing was saved. Your previous key is unchanged.\n\n$guidance",
+            body = "何も保存されていません。以前のキーは変更されていません。\n\n$guidance",
             container = MaterialTheme.colorScheme.errorContainer,
         )
-        Button(onClick = onRetry, modifier = Modifier.fillMaxWidth()) { Text("Try again") }
-        OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("Back") }
+        Button(onClick = onRetry, modifier = Modifier.fillMaxWidth()) { Text("もう一度試す") }
+        OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("戻る") }
         return
     }
 
@@ -287,43 +287,43 @@ private fun TeachingResult(
         else -> return
     }
     val body = when (result) {
-        is LearnResult.KeyEventFound -> "Your Snap Key talks to apps directly, so no log access is needed."
+        is LearnResult.KeyEventFound -> "お使いの Snap Key はアプリに直接キーを通知するため、ログへのアクセスは不要です。"
         is LearnResult.LogLineFound -> if (result.inputKey != null) {
-            "The app will use precise key input while Shizuku runs, with the system log as a fallback."
+            "Shizuku が動作している間は正確なキー入力を使い、代替としてシステムログを使います。"
         } else if (result.canDetectHold) {
-            "The app will spot your Snap Key in the system log."
+            "アプリはシステムログから Snap Key を検出します。"
         } else {
-            "The app will spot your Snap Key in the system log. Your phone doesn't report holding the " +
-                "key, so press and double press work, but press & hold and tap then hold don't."
+            "アプリはシステムログから Snap Key を検出します。この端末はキーの長押しを通知しないため、" +
+                "「1回押す」と「2回押す」は使えますが、「長押し」と「タップして長押し」は使えません。"
         }
         LearnResult.NothingFound -> ""
     }
     NoteCard(
         icon = Icons.Rounded.CheckCircle,
-        title = if (state is TeachingState.Ready) "Different-key check passed" else "Key found. Not saved yet.",
+        title = if (state is TeachingState.Ready) "別のキーの確認に成功しました" else "キーを見つけました。まだ保存していません。",
         body = body + if (state is TeachingState.Ready) {
-            "\n\nThis check covers the key you pressed, not every possible key. Save this key?"
+            "\n\nこの確認は、押したキーについてのものです。すべてのキーを確認したわけではありません。このキーを保存しますか？"
         } else {
-            "\n\nCheck a different key before saving. Your previous key is still unchanged."
+            "\n\n保存する前に、別のキーを確認してください。以前のキーはまだ変更されていません。"
         },
         container = MaterialTheme.colorScheme.primaryContainer,
     )
     if (result is LearnResult.LogLineFound) {
         result.inputKey?.let { key ->
-            Text("Matched input key: ${key.code}", style = MaterialTheme.typography.bodySmall)
+            Text("一致した入力キー: ${key.code}", style = MaterialTheme.typography.bodySmall)
         }
         Text(
-            "Matched log line: ${result.signature.tag}: ${result.signature.message}",
+            "一致したログ行: ${result.signature.tag}: ${result.signature.message}",
             style = MaterialTheme.typography.bodySmall,
             fontFamily = FontFamily.Monospace,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
     if (state is TeachingState.Ready) {
-        Button(onClick = onSave, modifier = Modifier.fillMaxWidth()) { Text("Save key") }
+        Button(onClick = onSave, modifier = Modifier.fillMaxWidth()) { Text("キーを保存") }
     } else {
-        Button(onClick = onCheck, modifier = Modifier.fillMaxWidth()) { Text("Check a different key") }
+        Button(onClick = onCheck, modifier = Modifier.fillMaxWidth()) { Text("別のキーを確認") }
     }
-    TextButton(onClick = onRetry, modifier = Modifier.fillMaxWidth()) { Text("Teach it again") }
-    OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("Cancel") }
+    TextButton(onClick = onRetry, modifier = Modifier.fillMaxWidth()) { Text("もう一度教える") }
+    OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("キャンセル") }
 }

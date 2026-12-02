@@ -124,10 +124,10 @@ fun ActionPickerScreen(gesture: Gesture, onDone: () -> Unit) {
         @Suppress("DEPRECATION")
         val shortcut = IntentCompat.getParcelableExtra(data, Intent.EXTRA_SHORTCUT_INTENT, Intent::class.java)
         if (shortcut == null) {
-            Toast.makeText(context, "That app's shortcuts can't be used here", Toast.LENGTH_LONG).show()
+            Toast.makeText(context, "そのアプリのショートカットはここでは使えません", Toast.LENGTH_LONG).show()
         } else {
             @Suppress("DEPRECATION")
-            val name = data.getStringExtra(Intent.EXTRA_SHORTCUT_NAME) ?: "Shortcut"
+            val name = data.getStringExtra(Intent.EXTRA_SHORTCUT_NAME) ?: "ショートカット"
             choose(SnapAction.OpenShortcut(shortcut.toUri(Intent.URI_INTENT_SCHEME), name))
         }
     }
@@ -146,7 +146,7 @@ fun ActionPickerScreen(gesture: Gesture, onDone: () -> Unit) {
             }
         }.getOrNull()
         if (contact == null) {
-            Toast.makeText(context, "Couldn't read that contact's phone number", Toast.LENGTH_LONG).show()
+            Toast.makeText(context, "その連絡先の電話番号を読み取れませんでした", Toast.LENGTH_LONG).show()
         } else {
             choose(contact)
         }
@@ -170,7 +170,7 @@ fun ActionPickerScreen(gesture: Gesture, onDone: () -> Unit) {
                 item(key = "current") {
                     PickRow(
                         icon = { VectorIcon(actionIcon(current)) },
-                        title = "Current",
+                        title = "現在の設定",
                         subtitle = current.label,
                         selected = true,
                     ) { onDone() }
@@ -180,31 +180,31 @@ fun ActionPickerScreen(gesture: Gesture, onDone: () -> Unit) {
                 OutlinedTextField(
                     value = query,
                     onValueChange = { query = it },
-                    placeholder = { Text("Search actions and apps") },
+                    placeholder = { Text("アクションとアプリを検索") },
                     leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
                 )
             }
-            if (matches("Do nothing")) {
+            if (matches("Do nothing 何もしない")) {
                 item {
                     PickRow(
                         icon = { Icon(Icons.Rounded.Block, contentDescription = null) },
-                        title = "Do nothing",
+                        title = "何もしない",
                         selected = current == SnapAction.NoAction,
                     ) { choose(SnapAction.NoAction) }
                 }
             }
             Section.entries.forEach { section ->
                 val actions = actionsBySection.getValue(section)
-                val showRinger = section == Section.PHONE && matches("Ringer mode, Ring, Vibrate, Silent")
+                val showRinger = section == Section.PHONE && matches("Ringer mode, Ring, Vibrate, Silent 着信モード 着信音 バイブ サイレント マナー")
                 if (actions.isNotEmpty() || showRinger) {
                     item { SectionHeader(section.title, Modifier.padding(horizontal = 16.dp)) }
                     if (showRinger) item {
                         PickRow(
                             icon = { VectorIcon(actionIcon(SnapAction.Ringer(RingerMode.entries.toList()))) },
-                            title = "Ringer mode",
-                            subtitle = (current as? SnapAction.Ringer)?.label ?: "Choose which modes to cycle through",
+                            title = "着信モード",
+                            subtitle = (current as? SnapAction.Ringer)?.label ?: "切り替えるモードを選びます",
                             selected = current is SnapAction.Ringer,
                         ) { showRingerDialog = true }
                     }
@@ -219,42 +219,42 @@ fun ActionPickerScreen(gesture: Gesture, onDone: () -> Unit) {
                 }
             }
 
-            val showCall = matches("Call a contact, dialer, phone number")
-            val showLink = matches("Open a link, website, URL, deep link")
-            val showShortcut = matches("App shortcut, direct dial, Tasker")
+            val showCall = matches("Call a contact, dialer, phone number 連絡先に発信 電話 電話番号")
+            val showLink = matches("Open a link, website, URL, deep link リンクを開く ウェブサイト")
+            val showShortcut = matches("App shortcut, direct dial, Tasker アプリのショートカット ダイレクト発信")
             if (showCall || showLink || showShortcut) {
-                item { SectionHeader("More", Modifier.padding(horizontal = 16.dp)) }
+                item { SectionHeader("その他", Modifier.padding(horizontal = 16.dp)) }
                 if (showCall) item {
                     PickRow(
                         icon = { VectorIcon(Icons.Rounded.Call) },
-                        title = "Call a contact…",
-                        subtitle = (current as? SnapAction.CallContact)?.label ?: "Open the dialer with their number filled in",
+                        title = "連絡先に発信…",
+                        subtitle = (current as? SnapAction.CallContact)?.label ?: "相手の番号を入力した状態で電話アプリを開きます",
                         selected = current is SnapAction.CallContact,
                     ) {
                         try {
                             contactResult.launch(Intent(Intent.ACTION_PICK, Phone.CONTENT_URI))
                         } catch (e: ActivityNotFoundException) {
-                            Toast.makeText(context, "No contact picker is available", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, "連絡先ピッカーを利用できません", Toast.LENGTH_SHORT).show()
                         } catch (e: SecurityException) {
-                            Toast.makeText(context, "Couldn't open the contact picker", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, "連絡先ピッカーを開けませんでした", Toast.LENGTH_SHORT).show()
                         }
                     }
                 }
                 if (showLink) item {
                     PickRow(
                         icon = { VectorIcon(Icons.Rounded.Link) },
-                        title = "Open a link…",
+                        title = "リンクを開く…",
                         subtitle = (current as? SnapAction.OpenLink)?.url
-                            ?: "A website, or a deep link like a WhatsApp chat or Spotify playlist",
+                            ?: "ウェブサイト、または WhatsApp のチャットや Spotify のプレイリストなどのディープリンク",
                         selected = current is SnapAction.OpenLink,
                     ) { showLinkDialog = true }
                 }
                 if (showShortcut) item {
                     PickRow(
                         icon = { VectorIcon(Icons.Rounded.Bolt) },
-                        title = "App shortcut…",
+                        title = "アプリのショートカット…",
                         subtitle = (current as? SnapAction.OpenShortcut)?.name
-                            ?: "Direct dial, a Tasker task, directions home, and more",
+                            ?: "ダイレクト発信、Tasker のタスク、自宅への経路案内など",
                         selected = current is SnapAction.OpenShortcut,
                     ) { showShortcuts = !showShortcuts }
                 }
@@ -266,7 +266,7 @@ fun ActionPickerScreen(gesture: Gesture, onDone: () -> Unit) {
                         if (list.isEmpty()) {
                             item {
                                 Text(
-                                    "None of your apps offer shortcuts.",
+                                    "ショートカットを提供しているアプリがありません。",
                                     modifier = Modifier.padding(horizontal = 72.dp, vertical = 8.dp),
                                 )
                             }
@@ -281,9 +281,9 @@ fun ActionPickerScreen(gesture: Gesture, onDone: () -> Unit) {
                                 try {
                                     shortcutResult.launch(Intent(Intent.ACTION_CREATE_SHORTCUT).setComponent(entry.component))
                                 } catch (e: ActivityNotFoundException) {
-                                    Toast.makeText(context, "Couldn't open ${entry.label}", Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(context, "${entry.label} を開けませんでした", Toast.LENGTH_SHORT).show()
                                 } catch (e: SecurityException) {
-                                    Toast.makeText(context, "Couldn't open ${entry.label}", Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(context, "${entry.label} を開けませんでした", Toast.LENGTH_SHORT).show()
                                 }
                             }
                         }
@@ -291,7 +291,7 @@ fun ActionPickerScreen(gesture: Gesture, onDone: () -> Unit) {
                 }
             }
 
-            item { SectionHeader("Open an app", Modifier.padding(horizontal = 16.dp)) }
+            item { SectionHeader("アプリを開く", Modifier.padding(horizontal = 16.dp)) }
             val appList = filteredApps
             if (appList == null) {
                 item { Loading() }
@@ -360,7 +360,7 @@ private fun PickRow(
             null
         },
         trailingContent = if (selected) {
-            { Icon(Icons.Rounded.Check, contentDescription = "Selected", tint = MaterialTheme.colorScheme.primary) }
+            { Icon(Icons.Rounded.Check, contentDescription = "選択中", tint = MaterialTheme.colorScheme.primary) }
         } else {
             null
         },
@@ -405,22 +405,22 @@ private fun LinkDialog(initial: String, onDismiss: () -> Unit, onConfirm: (Strin
     val valid = Regex("""^[a-zA-Z][a-zA-Z0-9+.-]*:.+""").matches(text.trim())
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Open a link") },
+        title = { Text("リンクを開く") },
         text = {
             Box(Modifier.verticalScroll(rememberScrollState())) {
                 OutlinedTextField(
                     value = text,
                     onValueChange = { text = it },
-                    label = { Text("Link") },
-                    supportingText = { Text("For example spotify: or\nsms:+15551234567?body=On my way") },
+                    label = { Text("リンク") },
+                    supportingText = { Text("例: spotify: または\nsms:+15551234567?body=今から向かいます") },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
                 )
             }
         },
         confirmButton = {
-            TextButton(onClick = { onConfirm(text.trim()) }, enabled = valid) { Text("Save") }
+            TextButton(onClick = { onConfirm(text.trim()) }, enabled = valid) { Text("保存") }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("キャンセル") } },
     )
 }

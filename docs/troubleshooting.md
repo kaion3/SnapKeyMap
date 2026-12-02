@@ -1,30 +1,30 @@
-# Troubleshooting
+# トラブルシューティング
 
-## ADB or Shizuku refuses to grant log access
+## ADB または Shizuku がログアクセスの許可を拒否する
 
-An error containing `Neither user 2000` and `GRANT_RUNTIME_PERMISSIONS` means ColorOS is blocking the shell from granting permissions.
+`Neither user 2000` と `GRANT_RUNTIME_PERMISSIONS` を含むエラーは、ColorOS がシェルによる権限の付与をブロックしていることを意味します。
 
-1. Open Developer options on the phone.
-2. Turn on **Disable permission monitoring**. Newer firmware may call it **Disable system optimization**.
-3. If neither setting appears, switch the system language to English (United States) for a moment and reopen Developer options.
-4. Read the warning before you accept. This setting relaxes manufacturer restrictions and may increase background power use.
-5. Restart the phone. On ColorOS 16 the setting takes effect only after a restart. Then grant again.
+1. 端末で開発者向けオプションを開きます。
+2. **権限の監視を無効にする**（Disable permission monitoring）をオンにします。新しいファームウェアでは **システム最適化を無効にする**（Disable system optimization）と表示されることがあります。
+3. どちらの項目も表示されない場合は、システムの言語を一時的に英語（米国）に切り替えてから、開発者向けオプションを開き直します。
+4. 承諾する前に警告を読んでください。この設定はメーカーによる制限を緩めるため、バックグラウンドでの電力消費が増えることがあります。
+5. 端末を再起動します。ColorOS 16 では、再起動後に初めて設定が有効になります。そのあと、もう一度許可を行います。
 
-If the setting is still missing, include your ColorOS version when you [report the problem](https://github.com/heykay-47/SnapKeyMap/issues/new?template=bug_report.yml).
+それでも項目が表示されない場合は、[問題を報告](https://github.com/heykay-47/SnapKeyMap/issues/new?template=bug_report.yml)するときに、ColorOS のバージョンを添えてください。
 
-## The key stops working after a restart
+## 再起動後にキーが効かなくなる
 
-Open SnapKey Map and allow device-log access again. If the app shows **Paused**, tap **Connect**. You do not need to repeat the ADB grant unless you uninstalled the app or revoked the permission.
+SnapKey Map を開き、デバイスログへのアクセスをもう一度許可してください。アプリに **一時停止中** と表示されている場合は、**接続** をタップします。アプリをアンインストールした場合や権限を取り消した場合を除き、ADB での許可を繰り返す必要はありません。
 
-If you declined the log-access prompt, wait a minute before you try again. Check that the accessibility service is still on and that ColorOS allows background activity.
+ログアクセスの確認を拒否した場合は、1 分ほど待ってからもう一度試してください。ユーザー補助サービスがオンのままであることと、ColorOS がバックグラウンド動作を許可していることも確認してください。
 
-## A double press runs the single-press action
+## 2 回押しが 1 回押しのアクションになる
 
-Set Oppo's own Snap Key action to None. Keep SnapKey Map open, double-press the key, and read the **Last:** text.
+Oppo 標準の Snap Key のアクションを「なし」にします。SnapKey Map を開いたままキーを 2 回押し、**前回:** の表示を読みます。
 
-- `press` means the app did not recognise the double press. Update to v1.0.3 or later.
-- `double press` means detection worked. Check the assigned action and that the selected app is still installed.
+- `1回押す` の場合は、アプリが 2 回押しを認識できていません。v1.0.3 以降に更新してください。
+- `2回押す` の場合は、検出は動作しています。割り当てたアクションと、選んだアプリがまだインストールされているかを確認してください。
 
-When you report a detection problem, include your app version, ColorOS version, assigned actions, and the text under **Last:**. Do not share an unfiltered system log. Device logs can contain sensitive information.
+検出の問題を報告するときは、アプリのバージョン、ColorOS のバージョン、割り当てたアクション、**前回:** の下の文言を含めてください。フィルターしていないシステムログは共有しないでください。デバイスログには機密情報が含まれることがあります。
 
-For setup steps, see the [setup guide](setup.md).
+セットアップの手順は[セットアップガイド](setup.md)を参照してください。

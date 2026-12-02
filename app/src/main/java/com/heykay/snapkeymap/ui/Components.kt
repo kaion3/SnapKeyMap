@@ -206,9 +206,9 @@ fun Context.openSafely(intent: Intent) {
     try {
         startActivity(intent)
     } catch (e: ActivityNotFoundException) {
-        Toast.makeText(this, "Couldn't open that screen on this phone", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, "この端末ではその画面を開けませんでした", Toast.LENGTH_SHORT).show()
     } catch (e: SecurityException) {
-        Toast.makeText(this, "Couldn't open that screen on this phone", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, "この端末ではその画面を開けませんでした", Toast.LENGTH_SHORT).show()
     }
 }
 
@@ -223,7 +223,7 @@ fun Context.openAppInfo() =
 
 fun Context.copyText(text: String) {
     getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("SnapKey Map", text))
-    Toast.makeText(this, "Copied", Toast.LENGTH_SHORT).show()
+    Toast.makeText(this, "コピーしました", Toast.LENGTH_SHORT).show()
 }
 
 fun Context.shareText(text: String) {

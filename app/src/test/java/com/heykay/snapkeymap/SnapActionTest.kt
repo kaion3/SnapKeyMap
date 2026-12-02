@@ -51,8 +51,8 @@ class SnapActionTest {
 
     @Test
     fun labelsUseTheChosenModes() {
-        assertEquals("Ring → Vibrate", SnapAction.Ringer(listOf(RingerMode.RING, RingerMode.VIBRATE)).label)
-        assertEquals("Ring → Silent → Vibrate", SnapAction.Ringer(
+        assertEquals("着信音 → バイブ", SnapAction.Ringer(listOf(RingerMode.RING, RingerMode.VIBRATE)).label)
+        assertEquals("着信音 → サイレント → バイブ", SnapAction.Ringer(
             listOf(RingerMode.RING, RingerMode.SILENT, RingerMode.VIBRATE),
         ).label)
     }

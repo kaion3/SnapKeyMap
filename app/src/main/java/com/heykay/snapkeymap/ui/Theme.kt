@@ -18,9 +18,9 @@ import com.heykay.snapkeymap.ThemeMode
 
 val ThemeMode.label: String
     get() = when (this) {
-        ThemeMode.SYSTEM -> "System default"
-        ThemeMode.LIGHT -> "Light"
-        ThemeMode.DARK -> "Dark"
+        ThemeMode.SYSTEM -> "システムの設定に合わせる"
+        ThemeMode.LIGHT -> "ライト"
+        ThemeMode.DARK -> "ダーク"
     }
 
 val ThemeMode.icon: ImageVector

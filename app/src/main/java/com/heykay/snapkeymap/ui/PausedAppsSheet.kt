@@ -67,15 +67,15 @@ internal fun PausedAppsSheet(onDismiss: () -> Unit) {
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     SheetTitle(
-                        "Pause in apps",
-                        "SnapKey Map does nothing while these apps are open, so the key keeps its normal behaviour there.",
+                        "アプリ内で一時停止",
+                        "これらのアプリを開いている間、SnapKey Map は何もしません。そのため、キーは通常どおりに動作します。",
                     )
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         Text(
                             when (val count = config.pausedApps.size) {
-                                0 -> "No apps paused"
-                                1 -> "1 app paused"
-                                else -> "$count apps paused"
+                                0 -> "一時停止中のアプリはありません"
+                                1 -> "1 個のアプリを一時停止中"
+                                else -> "$count 個のアプリを一時停止中"
                             },
                             modifier = Modifier.weight(1f),
                             style = MaterialTheme.typography.labelLarge,
@@ -87,7 +87,7 @@ internal fun PausedAppsSheet(onDismiss: () -> Unit) {
                         ) {
                             Icon(Icons.Rounded.ClearAll, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(8.dp))
-                            Text("Clear all")
+                            Text("すべて解除")
                         }
                     }
                 }
@@ -100,7 +100,7 @@ internal fun PausedAppsSheet(onDismiss: () -> Unit) {
                     }
                 }
             } else if (appList.isEmpty()) {
-                item { Text("No launcher apps found.") }
+                item { Text("ランチャーに表示されるアプリが見つかりません。") }
             } else {
                 items(appList, key = { it.packageName }) { entry ->
                     val selected = entry.packageName in config.pausedApps
@@ -115,7 +115,7 @@ internal fun PausedAppsSheet(onDismiss: () -> Unit) {
                         },
                         modifier = Modifier.semantics {
                             role = Role.Checkbox
-                            stateDescription = if (selected) "Paused" else "Not paused"
+                            stateDescription = if (selected) "一時停止中" else "一時停止していない"
                             toggleableState = ToggleableState(selected)
                         },
                         contentPadding = PaddingValues(16.dp),

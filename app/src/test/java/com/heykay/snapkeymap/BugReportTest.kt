@@ -51,7 +51,7 @@ class BugReportTest {
                 assertTrue("Missing $expected", text.contains(expected))
             }
         }
-        assertTrue(decodedUrl.contains("Last: Press"))
+        assertTrue(decodedUrl.contains("Last: 1回押す"))
     }
 
     @Test
@@ -85,8 +85,8 @@ class BugReportTest {
         listOf("1.2.0 (10200)", "Find X9", "ColorOS: 16.0", "Android: 16 (SDK 36)",
             "Grant method: Shizuku", "Running and allowed", "Precise input via Shizuku",
             "keyEvent: code=42, scan=24", "inputKey: 02ab", "logSignature: not set", "logKeyCode: 999",
-            "Double-press window: 350 ms", "Hold threshold: 650 ms", "Take a screenshot",
-            "Ringer: Ring → Vibrate", "Do nothing", "unlocked-only: off", "time-24 [SYSTEM_LOG]").forEach {
+            "Double-press window: 350 ms", "Hold threshold: 650 ms", "スクリーンショットを撮る",
+            "Ringer: 着信音 → バイブ", "Do nothing", "unlocked-only: off", "time-24 [SYSTEM_LOG]").forEach {
             assertTrue("Missing $it", report.contains(it))
         }
         assertEquals(20, report.lines().count { it.contains("[SYSTEM_LOG]") })

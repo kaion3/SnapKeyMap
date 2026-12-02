@@ -16,8 +16,8 @@ object Notifications {
     private const val PAUSED_ID = 1
 
     fun createChannel(context: Context) {
-        val channel = NotificationChannel(CHANNEL, "Snap Key status", NotificationManager.IMPORTANCE_DEFAULT).apply {
-            description = "Tells you when the Snap Key needs to be turned back on, for example after a restart."
+        val channel = NotificationChannel(CHANNEL, "Snap Key の状態", NotificationManager.IMPORTANCE_DEFAULT).apply {
+            description = "再起動後など、Snap Key を再びオンにする必要があるときにお知らせします。"
         }
         context.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
     }
@@ -36,8 +36,8 @@ object Notifications {
         )
         val notification = NotificationCompat.Builder(context, CHANNEL)
             .setSmallIcon(R.drawable.ic_stat_snap)
-            .setContentTitle("Snap Key is paused")
-            .setContentText("Tap to turn it back on.")
+            .setContentTitle("Snap Key は一時停止中です")
+            .setContentText("タップして再びオンにします。")
             .setContentIntent(open)
             .setAutoCancel(true)
             .build()

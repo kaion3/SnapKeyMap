@@ -57,10 +57,10 @@ fun IntroScreen(onContinue: () -> Unit) {
             IntroLogo()
             Text("SnapKey Map", style = MaterialTheme.typography.headlineLarge,
                 modifier = Modifier.semantics { heading() })
-            Text("Give your Snap Key a new job.", style = MaterialTheme.typography.bodyLarge,
+            Text("Snap Key に新しい役割を。", style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
-            Button(onClick = onContinue, modifier = Modifier.fillMaxWidth()) { Text("Get started") }
-            TextButton(onClick = onContinue) { Text("Skip") }
+            Button(onClick = onContinue, modifier = Modifier.fillMaxWidth()) { Text("はじめる") }
+            TextButton(onClick = onContinue) { Text("スキップ") }
         }
     }
 }

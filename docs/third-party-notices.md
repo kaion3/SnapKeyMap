@@ -1,24 +1,24 @@
-# Third-party notice sources
+# サードパーティの表示のソース
 
-`app/src/main/assets/licenses/notices.json` is the production dependency-group registry.
-`LicensesScreen.kt` reads that registry, `attributions.txt`, and both full licence texts offline.
-The registry records pinned versions, inspected source URLs, and text hashes. No internet permission or licence dependency is added.
+`app/src/main/assets/licenses/notices.json` は、本番の依存グループの登録簿です。
+`LicensesScreen.kt` は、この登録簿、`attributions.txt`、2 つのライセンス全文をオフラインで読み込みます。
+登録簿には、固定したバージョン、確認したソース URL、テキストのハッシュが記録されています。インターネット権限やライセンスへの依存は追加されません。
 
-## Evidence reviewed on 2026-10-24
+## 2026-10-24 に確認した証拠
 
-- Shizuku API and provider 13.1.5 POMs declare MIT. API requests aidl and shared 13.1.5, whose POMs also declare MIT. Their other dependency is AndroidX annotation 1.3.0. The MIT text comes from Shizuku-API commit `aaba9928f50f9df62c5e429318de14a0ed473480`, the last commit before publication on 2023-09-21. Its `manifest.gradle` confirms version 13.1.5. There is no 13.1.5 repository tag. The published API source JAR has no separate licence file.
-- HiddenApiBypass 6.1 POM declares Apache-2.0 and has no POM runtime dependencies. The full Apache text is copied from its `v6.1/LICENSE`. Its published source JAR supplies the LSPosed copyright and permission notice.
-- Compose BOM 2025.10.01 pins UI 1.9.4, Material3 1.4.0, and extended icons 1.7.8. Core KTX 1.17.0, Activity Compose 1.11.0, and Lifecycle Runtime Compose 2.9.4 are direct pins. Their compile/runtime POM dependency traversal and BOM-constrained Compose requests were inspected. AndroidX POMs declare Apache-2.0. Core 1.17.0 and UI Android 1.9.4 source JARs contain the complete Apache terms in `META-INF/androidx/.../LICENSE.txt`.
-- The traversal includes AndroidX activity, annotation, arch.core, autofill, collection, compose.animation, compose.foundation, compose.material, compose.material3, compose.runtime, compose.ui, concurrent, core, customview, emoji2, graphics, interpolator, lifecycle, profileinstaller, savedstate, startup, tracing, and versionedparcelable.
-- Non-AndroidX transitive POM groups are `org.jetbrains.kotlin`, `org.jetbrains.kotlinx`, `org.jetbrains`, `org.jspecify`, and `com.google.guava`. Their registry entries record version requests. Kotlin 2.2.21 is the app's toolchain standard-library version. Coroutines, atomicfu, serialization, annotations, and JSpecify declare Apache-2.0. ListenableFuture 1.0's POM omits a licence, so its published source JAR's full Apache copyright and permission header supplies that evidence.
-- The bundled Apache text matches HiddenApiBypass's licence, including the appendix. The bundled MIT text matches the Shizuku source licence. Attribution blocks preserve the inspected upstream wording. The coroutines copyright and permission block is from its 1.8.1 licence appendix. Other attribution blocks identify their source file in `attributions.txt`.
+- Shizuku API と provider 13.1.5 の POM は MIT を宣言しています。API は aidl と shared 13.1.5 を要求し、それらの POM も MIT を宣言しています。それ以外の依存は AndroidX annotation 1.3.0 です。MIT のテキストは、2023-09-21 の公開前の最後のコミットである Shizuku-API のコミット `aaba9928f50f9df62c5e429318de14a0ed473480` のものです。その `manifest.gradle` でバージョン 13.1.5 を確認できます。13.1.5 のリポジトリタグはありません。公開されている API のソース JAR には、独立したライセンスファイルがありません。
+- HiddenApiBypass 6.1 の POM は Apache-2.0 を宣言しており、POM 上のランタイム依存はありません。Apache のテキスト全文は、その `v6.1/LICENSE` からコピーしています。公開されているソース JAR に、LSPosed の著作権表示と許諾表示があります。
+- Compose BOM 2025.10.01 は、UI 1.9.4、Material3 1.4.0、extended icons 1.7.8 を固定します。Core KTX 1.17.0、Activity Compose 1.11.0、Lifecycle Runtime Compose 2.9.4 は直接固定しています。これらのコンパイル / ランタイムの POM 依存の走査と、BOM で制約された Compose の要求を確認しました。AndroidX の POM は Apache-2.0 を宣言しています。Core 1.17.0 と UI Android 1.9.4 のソース JAR には、`META-INF/androidx/.../LICENSE.txt` に Apache の条文全体が含まれています。
+- 走査の対象は、AndroidX の activity、annotation、arch.core、autofill、collection、compose.animation、compose.foundation、compose.material、compose.material3、compose.runtime、compose.ui、concurrent、core、customview、emoji2、graphics、interpolator、lifecycle、profileinstaller、savedstate、startup、tracing、versionedparcelable です。
+- AndroidX 以外の推移的な POM のグループは、`org.jetbrains.kotlin`、`org.jetbrains.kotlinx`、`org.jetbrains`、`org.jspecify`、`com.google.guava` です。これらの登録簿のエントリには、バージョンの要求が記録されています。Kotlin 2.2.21 は、アプリのツールチェーンの標準ライブラリのバージョンです。Coroutines、atomicfu、serialization、annotations、JSpecify は Apache-2.0 を宣言しています。ListenableFuture 1.0 の POM にはライセンスの記載がないため、公開されているソース JAR の Apache の著作権表示と許諾のヘッダー全文を証拠にしています。
+- 同梱している Apache のテキストは、HiddenApiBypass のライセンス（付録を含む）と一致します。同梱している MIT のテキストは、Shizuku のソースのライセンスと一致します。帰属表示のブロックは、確認した上流の文言をそのまま残しています。coroutines の著作権表示と許諾表示のブロックは、1.8.1 のライセンスの付録からのものです。そのほかの帰属表示のブロックは、`attributions.txt` に元のソースファイルを記載しています。
 
-## Verification and remaining gaps
+## 検証と残っている課題
 
-Run `python3 scripts/check-license-notices.py` to check the actual production registry, source references, attribution file, and full text hashes. It checks every direct implementation group and the identified runtime-transitive groups. An optional POM inventory JSON argument checks every inventory entry's group. `artifacts` entries must contain a `coordinate` string.
+`python3 scripts/check-license-notices.py` を実行すると、実際の本番の登録簿、ソースの参照、帰属表示ファイル、ライセンス全文のハッシュを確認できます。直接の implementation のグループすべてと、特定したランタイムの推移的なグループを確認します。任意の POM インベントリ JSON を引数に渡すと、インベントリの各エントリのグループも確認します。`artifacts` のエントリには、`coordinate` の文字列が必要です。
 
-This is a conservative POM traversal, not Gradle dependency resolution. It includes older superseded requests and may include variants that the APK does not use. POMs defer to richer Gradle module metadata. Final Android variant selection, version conflict resolution, R8 removal, and the APK's complete embedded NOTICE inventory have not been verified because this worker must not run Gradle or build an APK.
+これは保守的な POM の走査であり、Gradle の依存解決ではありません。古い要求が上書きされたものも含み、APK が使わないバリアントを含むことがあります。POM は、より詳細な Gradle のモジュールメタデータに従います。最終的な Android のバリアントの選択、バージョンの競合解決、R8 による削除、APK に埋め込まれた NOTICE の完全なインベントリは、この作業では Gradle の実行や APK のビルドをしてはならないため、検証していません。
 
-Some old Kotlin POM dependencies omit inherited versions. Four older AndroidX POM fetches failed during traversal: collection 1.5.0, lifecycle-runtime 2.3.1, annotation-experimental 1.1.0, and core-ktx 1.9.0. Their groups are covered, but their missing transitive edges are not asserted complete. Attribution blocks are verified source notices, not an exhaustive per-file copyright inventory of all AndroidX artifacts.
+古い Kotlin の POM の依存の一部は、継承されるバージョンを省略しています。走査中に、古い AndroidX の POM のうち 4 件（collection 1.5.0、lifecycle-runtime 2.3.1、annotation-experimental 1.1.0、core-ktx 1.9.0）の取得に失敗しました。これらのグループは対象に含まれていますが、欠けている推移的な依存の辺が完全であるとは断言しません。帰属表示のブロックは、検証済みのソースの表示であり、すべての AndroidX の成果物のファイルごとの著作権の完全な一覧ではありません。
 
-The v1.1.0 release build's resolved runtime dependency report mapped every group to this registry, and its packaged licence assets matched the source. Repeat that check for each release. No claim of complete legal compliance is made for uninspected transitives or embedded third-party code.
+v1.1.0 のリリースビルドで解決されたランタイム依存のレポートでは、すべてのグループがこの登録簿に対応し、パッケージされたライセンスのアセットはソースと一致していました。リリースごとに、この確認を繰り返してください。確認していない推移的な依存や、埋め込まれたサードパーティのコードについて、法的な遵守が完全であるとは主張しません。

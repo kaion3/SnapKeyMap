@@ -123,7 +123,7 @@ fun AboutScreen(onDone: () -> Unit, onLicenses: () -> Unit) {
                 }
             }
             TextButton(onClick = onLicenses, modifier = Modifier.align(Alignment.CenterHorizontally)) {
-                Text("Open-source licences")
+                Text("オープンソースライセンス")
             }
         }
     }

@@ -173,7 +173,7 @@ fun HomeScreen(
                     output.bufferedWriter(Charsets.UTF_8).use { it.write(text) }
                 }
             }
-            Toast.makeText(context, if (result.isSuccess) "Settings backed up" else "Couldn't write the backup file.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, if (result.isSuccess) "設定をバックアップしました" else "バックアップファイルを書き込めませんでした。", Toast.LENGTH_SHORT).show()
         }
     }
     val restoreFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -190,7 +190,7 @@ fun HomeScreen(
                             if (count < 0) break
                             size += count
                         }
-                        require(size <= MAX_BACKUP_BYTES) { "The backup file is too large. Choose a file smaller than 1 MB." }
+                        require(size <= MAX_BACKUP_BYTES) { "バックアップファイルが大きすぎます。1 MB 未満のファイルを選んでください。" }
                         String(bytes, 0, size, Charsets.UTF_8)
                     }
                     parseBackup(text)
@@ -204,21 +204,21 @@ fun HomeScreen(
                     }
                 },
                 onFailure = { error ->
-                    val message = if (error is IllegalArgumentException) error.message else "Couldn't read the backup file."
+                    val message = if (error is IllegalArgumentException) error.message else "バックアップファイルを読み込めませんでした。"
                     Toast.makeText(context, message, Toast.LENGTH_LONG).show()
                 },
             )
         }
     }
-    val pausedSummary by produceState("None", config.pausedApps, resumes, lifecycle) {
+    val pausedSummary by produceState("なし", config.pausedApps, resumes, lifecycle) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             value = withContext(Dispatchers.Default) {
-                if (config.pausedApps.isEmpty()) "None" else {
+                if (config.pausedApps.isEmpty()) "なし" else {
                     val pm = context.packageManager
                     config.pausedApps.mapNotNull { packageName ->
                         runCatching { pm.getApplicationLabel(pm.getApplicationInfo(packageName, 0)).toString() }.getOrNull()
                     }.sortedBy { it.lowercase() }.joinToString(", ")
-                        .takeIf { it.isNotEmpty() } ?: "${config.pausedApps.size} apps"
+                        .takeIf { it.isNotEmpty() } ?: "${config.pausedApps.size} 個のアプリ"
                 }
             }
         }
@@ -241,9 +241,9 @@ fun HomeScreen(
         }
     }
     val warning = when {
-        !serviceOn -> "Accessibility is off. Turn it on to run your actions."
-        config.needsLogAccess && !checks.hasLogPermission -> "Log access is missing. Grant it again to detect the key."
-        !config.isTaught -> "Teach the Snap Key again so it can be detected."
+        !serviceOn -> "ユーザー補助がオフです。アクションを実行するにはオンにしてください。"
+        config.needsLogAccess && !checks.hasLogPermission -> "ログへのアクセスがありません。キーを検出するには、もう一度許可してください。"
+        !config.isTaught -> "検出できるように、Snap Key をもう一度教えてください。"
         else -> null
     }
 
@@ -260,7 +260,7 @@ fun HomeScreen(
         actions = {
             Box {
                 IconButton(onClick = { showThemeMenu = true }) {
-                    Icon(config.theme.icon, contentDescription = "Theme")
+                    Icon(config.theme.icon, contentDescription = "テーマ")
                 }
                 DropdownMenu(expanded = showThemeMenu, onDismissRequest = { showThemeMenu = false }) {
                     ThemeMode.entries.forEach { mode ->
@@ -279,7 +279,7 @@ fun HomeScreen(
                 }
             }
             IconButton(onClick = onHelp) {
-                Icon(Icons.AutoMirrored.Rounded.HelpOutline, contentDescription = "Help")
+                Icon(Icons.AutoMirrored.Rounded.HelpOutline, contentDescription = "ヘルプ")
             }
             IconButton(onClick = onAbout) {
                 Icon(Icons.Rounded.Info, contentDescription = stringResource(R.string.about_title))
@@ -324,10 +324,10 @@ fun HomeScreen(
 
             item {
                 TextButton(onClick = onLearn, modifier = Modifier.fillMaxWidth()) {
-                    Text("Teach the Snap Key again")
+                    Text("Snap Key をもう一度教える")
                 }
             }
-            item { SectionHeader("What the Snap Key does") }
+            item { SectionHeader("Snap Key の動作") }
             item {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
@@ -361,7 +361,7 @@ fun HomeScreen(
             if (config.action(Gesture.DOUBLE) != SnapAction.NoAction || config.action(Gesture.TAP_HOLD) != SnapAction.NoAction) {
                 item {
                     Text(
-                        "With a double press or tap, then hold set, a single press waits a split second to see if a second press follows.",
+                        "「2回押す」または「タップして長押し」を設定している場合、1 回押しは 2 回目の押下が続くかを見るため、ほんの少し待ってから実行されます。",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -376,9 +376,9 @@ fun HomeScreen(
                     ListItem(
                         modifier = Modifier.clickable { showTiming = true },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        headlineContent = { Text("Timing") },
+                        headlineContent = { Text("タイミング") },
                         leadingContent = { Icon(Icons.Rounded.AvTimer, contentDescription = null) },
-                        supportingContent = { Text("Double ${config.doublePressWindowMs} ms · Hold ${config.holdMs} ms", maxLines = 1) },
+                        supportingContent = { Text("2回押し ${config.doublePressWindowMs} ms · 長押し ${config.holdMs} ms", maxLines = 1) },
                         trailingContent = { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null) },
                     )
                     HorizontalDivider()
@@ -387,15 +387,15 @@ fun HomeScreen(
                             SnapEngine.store.update { it.copy(showConfirmations = !it.showConfirmations) }
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        headlineContent = { Text("Show confirmations") },
-                        supportingContent = { Text("Pop-ups such as Vibrate or Do Not Disturb on. Errors always show.") },
+                        headlineContent = { Text("確認を表示") },
+                        supportingContent = { Text("バイブやサイレントモード オンなどのポップアップです。エラーは常に表示されます。") },
                         trailingContent = { Switch(checked = config.showConfirmations, onCheckedChange = null) },
                     )
                     HorizontalDivider()
                     ListItem(
                         modifier = Modifier.clickable { showPausedApps = true },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        headlineContent = { Text("Pause in apps") },
+                        headlineContent = { Text("アプリ内で一時停止") },
                         leadingContent = { Icon(Icons.Rounded.Apps, contentDescription = null) },
                         supportingContent = { Text(pausedSummary, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                         trailingContent = { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null) },
@@ -404,14 +404,14 @@ fun HomeScreen(
                     ListItem(
                         modifier = Modifier.clickable { showDndDialog = true },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        headlineContent = { Text("Do Not Disturb access") },
+                        headlineContent = { Text("サイレントモード（Do Not Disturb）へのアクセス") },
                         leadingContent = { Icon(Icons.Rounded.Notifications, contentDescription = null) },
-                        supportingContent = { Text("For Do Not Disturb and Silent actions") },
+                        supportingContent = { Text("サイレントモードとサイレントのアクション用") },
                         trailingContent = { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null) },
                     )
                 }
             }
-            item { SectionHeader("Backup") }
+            item { SectionHeader("バックアップ") }
             item {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
@@ -420,7 +420,7 @@ fun HomeScreen(
                     ListItem(
                         modifier = Modifier.clickable { showBackupWarning = true },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        headlineContent = { Text("Back up settings") },
+                        headlineContent = { Text("設定をバックアップ") },
                         leadingContent = { Icon(Icons.Rounded.Save, contentDescription = null) },
                         trailingContent = { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null) },
                     )
@@ -430,34 +430,34 @@ fun HomeScreen(
                             try {
                                 restoreFile.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
                             } catch (_: ActivityNotFoundException) {
-                                Toast.makeText(context, "No file picker available", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, "ファイルピッカーを利用できません", Toast.LENGTH_SHORT).show()
                             }
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        headlineContent = { Text("Restore settings") },
+                        headlineContent = { Text("設定を復元") },
                         leadingContent = { Icon(Icons.Rounded.Restore, contentDescription = null) },
                         trailingContent = { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null) },
                     )
                 }
             }
-            item { SectionHeader("Tips") }
+            item { SectionHeader("ヒント") }
             item {
                 NoteCard(
                     icon = Icons.Rounded.Settings,
-                    title = "Set Oppo's own Snap Key action to None",
-                    body = "Settings › Snap Key. Otherwise Oppo's action runs as well as yours.",
+                    title = "Oppo 標準の Snap Key のアクションを「なし」にする",
+                    body = "設定 › Snap Key。そうしないと、Oppo 側のアクションも一緒に実行されます。",
                 ) {
-                    CardTextButton("Open phone settings") { context.openPhoneSettings() }
+                    CardTextButton("端末の設定を開く") { context.openPhoneSettings() }
                 }
             }
             if (!checks.notificationsAllowed) {
                 item {
                     NoteCard(
                         icon = Icons.Rounded.Notifications,
-                        title = "Allow notifications",
-                        body = "Only to tell you when detection pauses. Your actions work without them.",
+                        title = "通知を許可",
+                        body = "検出が一時停止したときにお知らせするためだけに使います。通知がなくてもアクションは動作します。",
                     ) {
-                        CardTextButton("Open settings") { context.openNotificationSettings() }
+                        CardTextButton("設定を開く") { context.openNotificationSettings() }
                     }
                 }
             }
@@ -465,15 +465,15 @@ fun HomeScreen(
                 item {
                     NoteCard(
                         icon = Icons.Rounded.BatteryChargingFull,
-                        title = "Let it run in the background",
-                        body = "Reduces the chance of ColorOS closing the app. If it still stops working, " +
-                            "open App info › Battery and allow background activity.",
+                        title = "バックグラウンドで動作させる",
+                        body = "ColorOS にアプリを終了されにくくなります。それでも動作しなくなる場合は、" +
+                            "アプリ情報 › バッテリー を開いてバックグラウンド動作を許可してください。",
                     ) {
                         @SuppressLint("BatteryLife")
                         val request = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
                             Uri.parse("package:${context.packageName}"))
-                        CardTextButton("Allow") { context.openSafely(request) }
-                        CardTextButton("App info") { context.openAppInfo() }
+                        CardTextButton("許可") { context.openSafely(request) }
+                        CardTextButton("アプリ情報") { context.openAppInfo() }
                     }
                 }
             }
@@ -485,34 +485,34 @@ fun HomeScreen(
     if (showBackupWarning) {
         AlertDialog(
             onDismissRequest = { showBackupWarning = false },
-            title = { Text("Back up settings") },
-            text = { Text("The file can contain contact numbers, links and app names. It is saved only where you choose.") },
+            title = { Text("設定をバックアップ") },
+            text = { Text("このファイルには、連絡先の番号、リンク、アプリ名が含まれることがあります。保存先はあなたが選んだ場所だけです。") },
             confirmButton = {
                 TextButton(onClick = {
                     showBackupWarning = false
                     try {
                         backupFile.launch("snapkeymap-backup-${LocalDate.now()}.json")
                     } catch (_: ActivityNotFoundException) {
-                        Toast.makeText(context, "No file picker available", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "ファイルピッカーを利用できません", Toast.LENGTH_SHORT).show()
                     }
-                }) { Text("Continue") }
+                }) { Text("続ける") }
             },
-            dismissButton = { TextButton(onClick = { showBackupWarning = false }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { showBackupWarning = false }) { Text("キャンセル") } },
         )
     }
     pendingRestore?.let { backup ->
         AlertDialog(
             onDismissRequest = { pendingRestore = null },
-            title = { Text("Restore settings?") },
-            text = { Text("This replaces your gesture actions, ringer presets, paused apps, timing, theme, confirmations and the learned key.") },
+            title = { Text("設定を復元しますか？") },
+            text = { Text("操作ごとのアクション、着信モードのプリセット、一時停止するアプリ、タイミング、テーマ、確認の表示、学習済みのキーが置き換えられます。") },
             confirmButton = {
                 TextButton(onClick = {
                     SnapEngine.store.update { backup.applyTo(it) }
                     pendingRestore = null
-                    Toast.makeText(context, "Settings restored", Toast.LENGTH_SHORT).show()
-                }) { Text("Restore") }
+                    Toast.makeText(context, "設定を復元しました", Toast.LENGTH_SHORT).show()
+                }) { Text("復元") }
             },
-            dismissButton = { TextButton(onClick = { pendingRestore = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { pendingRestore = null }) { Text("キャンセル") } },
         )
     }
     if (showUnlockHint) UnlockHintDialog(onDismiss = {
@@ -525,12 +525,12 @@ fun HomeScreen(
 internal fun UnlockHintDialog(onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Only when unlocked") },
+        title = { Text("ロック解除中のみ") },
         text = {
-            Text("With the lock on, this action won't run while your phone is locked, so presses in a pocket or bag do nothing. " +
-                "Tap the lock again to turn it off.")
+            Text("鍵をオンにすると、端末がロックされている間はこのアクションを実行しません。ポケットやバッグの中での誤押下では何も起きません。" +
+                "オフにするには、もう一度鍵をタップします。")
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("Got it") } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text("了解") } },
     )
 }
 
@@ -538,13 +538,13 @@ internal fun UnlockHintDialog(onDismiss: () -> Unit) {
 private fun TimingDialog(config: Config, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Timing") },
+        title = { Text("タイミング") },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Text("Double-press window: ${config.doublePressWindowMs} ms")
+                Text("2回押しの受付時間: ${config.doublePressWindowMs} ms")
                 Slider(
                     value = config.doublePressWindowMs.toFloat(),
                     onValueChange = { value ->
@@ -552,10 +552,10 @@ private fun TimingDialog(config: Config, onDismiss: () -> Unit) {
                     },
                     valueRange = 200f..600f,
                     steps = 15,
-                    modifier = Modifier.semantics { contentDescription = "Double-press window in milliseconds" },
+                    modifier = Modifier.semantics { contentDescription = "2回押しの受付時間（ミリ秒）" },
                 )
-                Text("How long a single press waits after release for another press.", style = MaterialTheme.typography.bodySmall)
-                Text("Press & hold: ${config.holdMs} ms")
+                Text("1 回押したあと、次の押下を待つ時間です。", style = MaterialTheme.typography.bodySmall)
+                Text("長押し: ${config.holdMs} ms")
                 Slider(
                     value = config.holdMs.toFloat(),
                     onValueChange = { value ->
@@ -563,15 +563,15 @@ private fun TimingDialog(config: Config, onDismiss: () -> Unit) {
                     },
                     valueRange = 300f..1200f,
                     steps = 35,
-                    modifier = Modifier.semantics { contentDescription = "Hold time in milliseconds" },
+                    modifier = Modifier.semantics { contentDescription = "長押し時間（ミリ秒）" },
                 )
-                Text("How long to keep the key down for a hold.", style = MaterialTheme.typography.bodySmall)
+                Text("長押しと判定するまでキーを押し続ける時間です。", style = MaterialTheme.typography.bodySmall)
                 TextButton(onClick = {
                     SnapEngine.store.update { it.copy(doublePressWindowMs = 350L, holdMs = 650L) }
-                }) { Text("Reset to defaults") }
+                }) { Text("初期値に戻す") }
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("Done") } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text("完了") } },
     )
 }
 
@@ -599,17 +599,17 @@ private fun StatusCard(
     val colors = MaterialTheme.colorScheme
     val ready = warning == null && enabled && listening
     val (title, body) = when {
-        warning != null -> "Needs attention" to warning
-        !enabled -> "Turned off" to "The Snap Key does what Oppo set it to."
-        !listening -> "Paused" to when (access) {
-            LogAccess.WAITING -> "Tap \"Allow\" on the pop-up."
-            LogAccess.LIMITED -> "Log access was declined. Wait a minute, then tap Connect and choose Allow."
-            else -> "Tap Connect to start listening for the Snap Key again."
+        warning != null -> "要確認" to warning
+        !enabled -> "オフ" to "Snap Key は Oppo で設定された動作をします。"
+        !listening -> "一時停止中" to when (access) {
+            LogAccess.WAITING -> "ポップアップで「許可」をタップしてください。"
+            LogAccess.LIMITED -> "ログへのアクセスが拒否されました。1 分ほど待ってから「接続」をタップし、「許可」を選んでください。"
+            else -> "「接続」をタップすると、Snap Key の待ち受けを再開します。"
         }
-        else -> "Ready" to (last?.let { detected ->
+        else -> "準備完了" to (last?.let { detected ->
             val seconds = (now - detected.atMs).coerceAtLeast(0) / 1000
-            "Last: ${detected.gesture.title.lowercase()} · " + if (seconds < 2) "just now" else "${seconds}s ago"
-        } ?: "Press the Snap Key to try it.")
+            "前回: ${detected.gesture.title} · " + if (seconds < 2) "たった今" else "${seconds} 秒前"
+        } ?: "Snap Key を押して試してください。")
     }
 
     Card(
@@ -625,9 +625,9 @@ private fun StatusCard(
                         modifier = Modifier.semantics {
                             liveRegion = LiveRegionMode.Polite
                             stateDescription = if (ready && last != null) {
-                                "Last: ${last.gesture.title.lowercase()} at " +
+                                "前回: ${last.gesture.title} " +
                                     java.text.DateFormat.getTimeInstance(java.text.DateFormat.MEDIUM).format(Date(last.atMs))
-                            } else if (ready) "Press the Snap Key to try it." else body
+                            } else if (ready) "Snap Key を押して試してください。" else body
                         })
                     Text(body, style = MaterialTheme.typography.bodyMedium)
                 }
@@ -635,7 +635,7 @@ private fun StatusCard(
                 Switch(checked = enabled, onCheckedChange = onEnabledChange)
             }
             CardTextButton(
-                text = if (showDetails) "Hide details" else "Details",
+                text = if (showDetails) "詳細を閉じる" else "詳細",
                 modifier = Modifier.heightIn(min = 48.dp),
                 onClick = { showDetails = !showDetails },
             )
@@ -643,15 +643,15 @@ private fun StatusCard(
                 Text(
                     listOfNotNull(
                         listeningSince?.let {
-                            "Listening since ${timeFormat.format(Date(it))}" +
+                            "${timeFormat.format(Date(it))} から待ち受け中" +
                                 when {
-                                    precise -> " · Precise input via Shizuku"
-                                    logSource == LogSource.SHIZUKU && access == LogAccess.FULL -> " · Logs via Shizuku"
-                                    config.needsLogAccess -> " · System logs"
+                                    precise -> " · Shizuku による高精度入力"
+                                    logSource == LogSource.SHIZUKU && access == LogAccess.FULL -> " · Shizuku 経由のログ"
+                                    config.needsLogAccess -> " · システムログ"
                                     else -> ""
                                 }
                         },
-                        lastKeySeenAt?.let { "Last key press ${timeFormat.format(Date(it))}" } ?: "No key press yet",
+                        lastKeySeenAt?.let { "最後のキー押下 ${timeFormat.format(Date(it))}" } ?: "キー押下はまだありません",
                     ).joinToString(" · "),
                     style = MaterialTheme.typography.bodySmall,
                     color = colors.onSurfaceVariant,
@@ -660,7 +660,7 @@ private fun StatusCard(
                     (inputLive || (logSource == LogSource.SHIZUKU && access == LogAccess.FULL))) ||
                     (config.logSignature?.hasExplicitKeyEdges == true && config.logKeyCode == null))) {
                     Text(
-                        "Teach the Snap Key again for more precise detection.",
+                        "より正確に検出するには、Snap Key をもう一度教えてください。",
                         style = MaterialTheme.typography.bodySmall,
                         color = colors.onSurfaceVariant,
                     )
@@ -675,8 +675,8 @@ private fun StatusCard(
                         }
                         context.getSystemService(ClipboardManager::class.java)
                             .setPrimaryClip(ClipData.newPlainText("SnapKey Map bug report", report))
-                        if (Build.VERSION.SDK_INT < 33) Toast.makeText(context, "Report copied", Toast.LENGTH_SHORT).show()
-                    }) { Text("Copy report") }
+                        if (Build.VERSION.SDK_INT < 33) Toast.makeText(context, "レポートをコピーしました", Toast.LENGTH_SHORT).show()
+                    }) { Text("レポートをコピー") }
                     TextButton(onClick = {
                         val info = gatherReportInfo(context, config, precise)
                         val wallOffset = System.currentTimeMillis() - SnapEngine.now()
@@ -686,24 +686,24 @@ private fun StatusCard(
                         try {
                             context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
                         } catch (_: ActivityNotFoundException) {
-                            Toast.makeText(context, "No browser available to open the bug form", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, "不具合報告フォームを開けるブラウザがありません", Toast.LENGTH_SHORT).show()
                         }
-                    }) { Text("Report a bug") }
+                    }) { Text("不具合を報告") }
                 }
             }
             if (warning != null) {
-                Button(onClick = onFix) { Text("Fix") }
+                Button(onClick = onFix) { Text("修正") }
             } else if (enabled && !listening && access != LogAccess.WAITING) {
-                Button(onClick = { SnapEngine.connect() }) { Text("Connect") }
+                Button(onClick = { SnapEngine.connect() }) { Text("接続") }
             }
             if (warning == null && enabled && canAskShizuku) {
                 Text(
-                    "Shizuku is running. Allow SnapKey Map in Shizuku and you won't be asked for log access after restarts.",
+                    "Shizuku が動作しています。Shizuku で SnapKey Map を許可すると、再起動後にログアクセスを求められなくなります。",
                     style = MaterialTheme.typography.bodySmall,
                     color = colors.onSurfaceVariant,
                 )
                 OutlinedButton(onClick = { runCatching { Shizuku.requestPermission(SHIZUKU_LOG_REQUEST) } }) {
-                    Text("Use Shizuku")
+                    Text("Shizuku を使う")
                 }
             }
         }
@@ -735,12 +735,12 @@ internal fun GestureRow(
             if (available) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Icon(actionIcon(action), contentDescription = null, modifier = Modifier.size(16.dp))
-                    Text(if (missingApp) "App not installed" else action.label, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                    Text(if (missingApp) "アプリがインストールされていません" else action.label, maxLines = 3, overflow = TextOverflow.Ellipsis)
                 }
             } else {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Icon(Icons.Rounded.Info, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Text("Your phone doesn't report holding the key, so this can't be detected.")
+                    Text("この端末はキーの長押しを通知しないため、検出できません。")
                 }
             }
         },
@@ -750,13 +750,13 @@ internal fun GestureRow(
                     if (action != SnapAction.NoAction) {
                         if (onTry != null) {
                             IconButton(onClick = onTry) {
-                                Icon(Icons.Rounded.PlayArrow, contentDescription = "Try ${gesture.title}")
+                                Icon(Icons.Rounded.PlayArrow, contentDescription = "${gesture.title} を試す")
                             }
                         }
                         IconToggleButton(checked = unlockedOnly, onCheckedChange = onUnlockedOnlyChange) {
                             Icon(
                                 if (unlockedOnly) Icons.Rounded.Lock else Icons.Rounded.LockOpen,
-                                contentDescription = if (unlockedOnly) "Only when unlocked, on" else "Only when unlocked, off",
+                                contentDescription = if (unlockedOnly) "ロック解除中のみ: オン" else "ロック解除中のみ: オフ",
                                 tint = if (unlockedOnly) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }

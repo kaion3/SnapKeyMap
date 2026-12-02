@@ -9,19 +9,19 @@ const scene = { torch: false, screen: 'home', music: false };
 const actions = {
   press() {
     scene.torch = !scene.torch;
-    return scene.torch ? 'Press once. The flashlight turns on.' : 'Press again. The flashlight turns off.';
+    return scene.torch ? '1 回押すと、ライトがつきます。' : 'もう一度押すと、ライトが消えます。';
   },
   double() {
     scene.screen = scene.screen === 'camera' ? 'home' : 'camera';
-    return scene.screen === 'camera' ? 'Double press. The camera opens.' : 'Double press again. The camera closes.';
+    return scene.screen === 'camera' ? '2 回押すと、カメラが開きます。' : 'もう一度 2 回押すと、カメラが閉じます。';
   },
   hold() {
     scene.music = !scene.music;
     scene.screen = 'music';
-    return scene.music ? 'Press and hold. Your music plays.' : 'Hold again. Your music pauses.';
+    return scene.music ? '長押しすると、音楽が再生されます。' : 'もう一度長押しすると、音楽が一時停止します。';
   },
 };
-const labels = { press: 'Press', double: 'Press, press', hold: 'Press & hold' };
+const labels = { press: '1回押す', double: '2回押す', hold: '長押し' };
 
 function renderScene() {
   stage.dataset.torch = scene.torch ? 'on' : 'off';
@@ -213,9 +213,9 @@ if (navigator.clipboard && window.isSecureContext) {
   copyButton.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(document.querySelector('#adb-command').textContent);
-      copyStatus.textContent = 'Command copied. Paste it into your computer’s terminal.';
+      copyStatus.textContent = 'コマンドをコピーしました。コンピューターのターミナルに貼り付けてください。';
     } catch {
-      copyStatus.textContent = 'Could not copy automatically. Select the command above and copy it manually.';
+      copyStatus.textContent = '自動でコピーできませんでした。上のコマンドを選択して、手動でコピーしてください。';
     }
   });
 }

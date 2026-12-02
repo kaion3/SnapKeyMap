@@ -78,7 +78,7 @@ fun LicensesScreen(onDone: () -> Unit) {
         }
     }
     val attributionEntry = remember(notices) {
-        NoticeEntry("attributions", "Complete attribution notices", notices.getString("attributions"))
+        NoticeEntry("attributions", "帰属表示（全文）", notices.getString("attributions"))
     }
     var selectedEntryId by rememberSaveable { mutableStateOf<String?>(null) }
     val selectedEntry = (dependencies + attributionEntry + licenseEntries).firstOrNull { it.id == selectedEntryId }
@@ -86,13 +86,13 @@ fun LicensesScreen(onDone: () -> Unit) {
     val onBack: () -> Unit = { if (selectedEntry != null) selectedEntryId = null else onDone() }
 
     BackHandler(onBack = onBack)
-    SnapScaffold(title = "Open-source licences", onBack = onBack) { padding ->
+    SnapScaffold(title = "オープンソースライセンス", onBack = onBack) { padding ->
         if (selectedEntry == null) {
             Column(
                 modifier = Modifier.fillMaxSize().padding(padding).verticalScroll(indexScroll).padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                Text("Libraries", style = MaterialTheme.typography.titleMedium,
+                Text("ライブラリ", style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.semantics { heading() })
                 Card(Modifier.fillMaxWidth()) {
                     dependencies.forEachIndexed { index, entry ->
@@ -103,7 +103,7 @@ fun LicensesScreen(onDone: () -> Unit) {
                 Card(Modifier.fillMaxWidth()) {
                     NoticeRow(attributionEntry) { selectedEntryId = attributionEntry.id }
                 }
-                Text("Licence texts", style = MaterialTheme.typography.titleMedium,
+                Text("ライセンス本文", style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.semantics { heading() })
                 Card(Modifier.fillMaxWidth()) {
                     licenseEntries.forEachIndexed { index, entry ->
@@ -126,10 +126,10 @@ fun LicensesScreen(onDone: () -> Unit) {
                         modifier = Modifier.semantics { heading() })
                     selectedEntry.versions?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
                     selectedEntry.projectUrl?.let { url ->
-                        CardTextButton("Project website") {
+                        CardTextButton("プロジェクトのウェブサイト") {
                             context.openSafely(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
                         }
-                        CardTextButton("Read complete attribution notices") {
+                        CardTextButton("帰属表示の全文を読む") {
                             selectedEntryId = attributionEntry.id
                         }
                     }

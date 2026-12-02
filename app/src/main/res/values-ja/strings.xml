@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SnapKey Map</string>
+    <string name="snap_tile_label">Snap Key</string>
+    <string name="snap_tile_on">オン</string>
+    <string name="snap_tile_off">オフ</string>
+    <string name="snap_tile_setup">アプリで設定</string>
+    <string name="about_title">このアプリについて</string>
+    <string name="back">戻る</string>
+    <string name="author_credit">作者: Krithik (heykay-47)</string>
+    <string name="author_photo_description">Krithik さんの GitHub プロフィール写真</string>
+    <string name="app_version">バージョン %1$s</string>
+    <string name="about_description">Snap Key を自分好みに。</string>
+    <string name="view_repository">ソースコード</string>
+    <string name="view_author_profile">作者の GitHub</string>
+    <string name="support_heading">開発を支援する</string>
+    <string name="support_description">SnapKey Map は無料のオープンソースです。役に立ったと思ったら、開発を支援していただけます。</string>
+    <string name="buy_me_a_tea">Buy Me a Tea</string>
+    <string name="github_sponsors">GitHub スポンサー</string>
+    <string name="service_description">Snap Key が押されたことを SnapKey Map が検知し、選んだアクション（アプリを開く、スクリーンショット、ホームに戻るなど）を実行できるようにします。Android が他のアプリにハードウェアキーイベントを渡す場合、それを受け取ることがあります。教えたキーにだけ反応し、それ以外のキーはそのまま通します。ウィンドウイベントに含まれるパッケージ名とクラス名を確認して、アプリのアクティビティを特定し、選んだアプリでは一時停止します。画面に表示されている内容は読み取りません。</string>
+</resources>

@@ -1,194 +1,194 @@
 <!doctype html>
-<html lang="en">
+<html lang="ja">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#e2eefc">
-  <meta name="description" content="Set up SnapKey Map for OPPO Snap Key and OnePlus Plus Key phones, grant log access, teach your key, and troubleshoot detection.">
+  <meta name="description" content="OPPO の Snap Key・OnePlus の Plus Key 搭載端末向けに、SnapKey Map のセットアップ、ログアクセスの許可、キーの学習、検出のトラブルシューティングを説明します。">
   <link rel="canonical" href="https://heykay-47.github.io/SnapKeyMap/help.html">
   <link rel="icon" href="snapkeymap-svg/snapkeymap-favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="snapkeymap-svg/apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="site.webmanifest">
   <link rel="stylesheet" href="styles.css">
-  <title>Help and FAQ | SnapKey Map</title>
+  <title>ヘルプと FAQ | SnapKey Map</title>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">本文へスキップ</a>
   <header class="site-header wrap">
-    <a class="brand" href="./" aria-label="SnapKey Map home">
+    <a class="brand" href="./" aria-label="SnapKey Map ホーム">
       <img class="brand-icon" src="snapkeymap-svg/snapkeymap-icon.svg" alt="" width="32" height="32">
       SnapKey Map
     </a>
-    <nav aria-label="Main navigation">
-      <a href="./#setup">Set up</a>
-      <a href="./#privacy">Privacy</a>
-      <a href="help.html" aria-current="page">Help</a>
+    <nav aria-label="メインナビゲーション">
+      <a href="./#setup">セットアップ</a>
+      <a href="./#privacy">プライバシー</a>
+      <a href="help.html" aria-current="page">ヘルプ</a>
       <a href="https://github.com/heykay-47/SnapKeyMap">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
 
   <main id="main" class="questions wrap help-guide">
-    <h1>Help and FAQ</h1>
-    <p class="intro">Set up your OPPO Snap Key or OnePlus Plus Key, fix detection problems, and understand what access the app needs.</p>
-    <nav class="help-contents" aria-label="On this page">
-      <a href="#getting-started">Getting started</a>
-      <a href="#computer">With a computer</a>
-      <a href="#shizuku">Without a computer</a>
-      <a href="#teaching">Teaching the key</a>
-      <a href="#actions">Choosing actions</a>
-      <a href="#troubleshooting">Troubleshooting</a>
-      <a href="#safety">Is it safe?</a>
-      <a href="#updating">Updating and uninstalling</a>
+    <h1>ヘルプと FAQ</h1>
+    <p class="intro">OPPO の Snap Key や OnePlus の Plus Key を設定し、検出の問題を解決し、アプリが必要とするアクセスについて理解するためのページです。</p>
+    <nav class="help-contents" aria-label="このページの内容">
+      <a href="#getting-started">はじめに</a>
+      <a href="#computer">コンピューターを使う</a>
+      <a href="#shizuku">コンピューターを使わない</a>
+      <a href="#teaching">キーを教える</a>
+      <a href="#actions">アクションを選ぶ</a>
+      <a href="#troubleshooting">トラブルシューティング</a>
+      <a href="#safety">安全ですか？</a>
+      <a href="#updating">更新とアンインストール</a>
     </nav>
 
     <section id="getting-started" aria-labelledby="getting-started-heading">
-      <h2 id="getting-started-heading">Getting started</h2>
-      <p>You need an OPPO phone with a Snap Key or a OnePlus phone with a Plus Key, and either Shizuku or a USB cable and computer. No root or paid tools are required. See <a href="./#compatibility">phone compatibility</a> for hardware examples and tested or user-reported models. Detection can vary with the model and ColorOS / OxygenOS version.</p>
-      <p>First, download <code>SnapKeyMap-*.apk</code> from the <a href="https://github.com/heykay-47/SnapKeyMap/releases/latest">latest release</a> and open it. Allow your browser or file manager to install apps when Android asks. No GitHub account is needed.</p>
-      <p>Open SnapKey Map to start the seven-step wizard. It saves your progress and resumes at the first unfinished step; optional skips are saved too.</p>
+      <h2 id="getting-started-heading">はじめに</h2>
+      <p>Snap Key を搭載した OPPO、または Plus Key を搭載した OnePlus と、Shizuku か USB ケーブルとコンピューターのどちらかが必要です。root や有料ツールは不要です。ハードウェアの例や、動作確認済み・ユーザー報告のある機種は<a href="./#compatibility">対応機種</a>を参照してください。検出は、機種や ColorOS / OxygenOS のバージョンによって異なる場合があります。</p>
+      <p>まず、<a href="https://github.com/heykay-47/SnapKeyMap/releases/latest">最新リリース</a>から <code>SnapKeyMap-*.apk</code> をダウンロードして開きます。Android から求められたら、ブラウザーやファイルマネージャーにアプリのインストールを許可してください。GitHub アカウントは不要です。</p>
+      <p>SnapKey Map を開くと、7 ステップのウィザードが始まります。進行状況は保存され、未完了の最初のステップから再開します。任意のステップのスキップも保存されます。</p>
       <ol class="steps">
-        <li><h3>Choose a method</h3><p>Choose <a href="#shizuku">Shizuku</a> for setup without a computer, or <a href="#computer">Computer (ADB)</a> for one command over USB.</p></li>
-        <li><h3>Give log access</h3><p>Follow the instructions for your chosen method. Keep Shizuku running and allow SnapKey Map in it for prompt-free reading. Otherwise, choose <strong>Allow</strong> when Android asks for device logs.</p></li>
-        <li><h3>Turn on accessibility</h3><p>Tap <strong>Open accessibility settings</strong> and turn on SnapKey Map. Even with ADB or Shizuku, the service runs accessibility actions, opens apps and the device-logs prompt from the background, receives supported key events, and helps keep the app running. It checks window-event package and class names to identify app activities, ignoring non-activity windows such as keyboards and status indicators. Only the latest activity's package name stays in memory and is used only to pause in the apps you choose. It cannot read screen content. If Android blocks the switch, open <strong>App info</strong>, tap the three-dot menu, choose <strong>Allow restricted settings</strong>, then retry.</p></li>
-        <li><h3>Background operation (optional)</h3><p>Allow the battery-optimisation exemption to reduce ColorOS / OxygenOS interruptions, or tap <strong>Skip</strong>. This does not guarantee background detection.</p></li>
-        <li><h3>Notifications (optional)</h3><p>Allow alerts when detection pauses, or tap <strong>Skip</strong>. Actions do not need notification permission.</p></li>
-        <li><h3>Teach the key</h3><p>Set your phone's built-in Snap Key or Plus Key action to <strong>None</strong> or <strong>No action</strong> in Settings. Start teaching, press three times when asked, then hold once.</p></li>
-        <li><h3>Choose actions</h3><p>Tap <strong>Press</strong>, <strong>Double press</strong>, or <strong>Press &amp; hold</strong> and keep at least one action assigned. Tap <strong>Finish</strong>, test each gesture, and check <strong>Last:</strong> on the home screen.</p></li>
+        <li><h3>方法を選ぶ</h3><p>コンピューターなしで設定するなら <a href="#shizuku">Shizuku</a>、USB 経由でコマンドを 1 つ実行するなら<a href="#computer">コンピューター（ADB）</a>を選びます。</p></li>
+        <li><h3>ログアクセスを許可する</h3><p>選んだ方法の手順に従います。確認なしで読み取るには、Shizuku を起動したままにして、Shizuku で SnapKey Map を許可してください。そうでない場合は、Android からデバイスログを求められたときに <strong>許可</strong> を選びます。</p></li>
+        <li><h3>ユーザー補助をオンにする</h3><p><strong>ユーザー補助の設定を開く</strong> をタップして SnapKey Map をオンにします。ADB や Shizuku を使う場合でも、このサービスはユーザー補助によるアクションを実行し、バックグラウンドからアプリやデバイスログの確認画面を開き、対応するキーイベントを受け取り、アプリの動作維持を助けます。ウィンドウイベントのパッケージ名とクラス名を確認してアプリのアクティビティを特定し、キーボードやステータス表示などアクティビティ以外のウィンドウは無視します。最新のアクティビティのパッケージ名だけをメモリ上に保持し、選んだアプリで一時停止するためだけに使います。画面の内容は読み取れません。Android がスイッチをブロックする場合は、<strong>アプリ情報</strong>を開いて 3 点メニューをタップし、<strong>制限付き設定を許可</strong> を選んでからやり直してください。</p></li>
+        <li><h3>バックグラウンド動作（任意）</h3><p>バッテリー最適化の除外を許可すると、ColorOS / OxygenOS による中断を減らせます。許可しない場合は <strong>スキップ</strong> をタップします。バックグラウンドでの検出を保証するものではありません。</p></li>
+        <li><h3>通知（任意）</h3><p>検出が一時停止したときの通知を許可します。許可しない場合は <strong>スキップ</strong> をタップします。アクションの実行に通知の権限は不要です。</p></li>
+        <li><h3>キーを教える</h3><p>設定で、端末標準の Snap Key または Plus Key のアクションを <strong>なし</strong>（<strong>No action</strong>）にします。学習を開始し、求められたら 3 回押し、続けて 1 回長押しします。</p></li>
+        <li><h3>アクションを選ぶ</h3><p><strong>1回押す</strong>、<strong>2回押す</strong>、<strong>長押し</strong> をタップして、少なくとも 1 つのアクションを割り当てたままにします。<strong>完了</strong> をタップし、各操作を試して、ホーム画面の <strong>前回:</strong> を確認してください。</p></li>
       </ol>
-      <p>Use <strong>Help &gt; Run setup again</strong> to revisit the wizard without clearing mappings. Existing installations with a taught key and granted log permission go straight to the home screen.</p>
+      <p>割り当てを消さずにウィザードをやり直すには、<strong>ヘルプ &gt; セットアップをやり直す</strong> を使います。キーを学習済みでログ権限も許可済みの既存のインストールは、そのままホーム画面に移ります。</p>
     </section>
 
     <section id="computer" aria-labelledby="computer-heading">
-      <h2 id="computer-heading">With a computer</h2>
-      <p>This grants log access once. Android can still ask for device-log consent when the reader reconnects.</p>
+      <h2 id="computer-heading">コンピューターを使う</h2>
+      <p>ログアクセスを一度だけ許可します。リーダーの再接続時に、Android がデバイスログの同意をもう一度求めることがあります。</p>
       <ol>
-        <li>Download Google's free <a href="https://developer.android.com/tools/releases/platform-tools">SDK Platform-Tools</a> and unzip them.</li>
-        <li>On the phone, open <strong>Settings > About device > Version</strong>. Tap the build or version number seven times to enable Developer options.</li>
-        <li>Turn on <strong>USB debugging</strong> in Developer options.</li>
-        <li>Connect the phone with a USB cable. Accept the debugging prompt on the phone.</li>
-        <li>Open a terminal in the unzipped <code>platform-tools</code> folder and run:</li>
+        <li>Google の無料の <a href="https://developer.android.com/tools/releases/platform-tools">SDK Platform-Tools</a> をダウンロードして展開します。</li>
+        <li>端末で <strong>設定 &gt; デバイス情報 &gt; バージョン</strong> を開き、ビルド番号（またはバージョン番号）を 7 回タップして開発者向けオプションを有効にします。</li>
+        <li>開発者向けオプションで <strong>USB デバッグ</strong> をオンにします。</li>
+        <li>端末を USB ケーブルで接続し、端末に表示されるデバッグの確認を許可します。</li>
+        <li>展開した <code>platform-tools</code> フォルダーでターミナルを開き、次のコマンドを実行します。</li>
       </ol>
       <div class="command-block"><pre><code>adb shell pm grant com.heykay.snapkeymap android.permission.READ_LOGS</code></pre></div>
-      <p>In Windows PowerShell, use <code>.\adb</code> instead of <code>adb</code> if it is not on your PATH. Success normally returns to the command prompt without a message.</p>
-      <p>Reopen SnapKey Map and allow device logs. The grant survives restarts and app updates. If the command reports <code>GRANT_RUNTIME_PERMISSIONS</code>, use the <a href="#grant-refused">ColorOS fix</a> below.</p>
+      <p>Windows PowerShell で <code>adb</code> が PATH にない場合は、<code>adb</code> の代わりに <code>.\adb</code> を使います。成功すると、通常はメッセージを出さずにコマンドプロンプトに戻ります。</p>
+      <p>SnapKey Map を開き直して、デバイスログを許可します。この許可は再起動やアプリの更新後も維持されます。コマンドが <code>GRANT_RUNTIME_PERMISSIONS</code> を報告した場合は、下の <a href="#grant-refused">ColorOS の対処</a>を行ってください。</p>
     </section>
 
     <section id="shizuku" aria-labelledby="shizuku-heading">
-      <h2 id="shizuku-heading">Without a computer</h2>
+      <h2 id="shizuku-heading">コンピューターを使わない</h2>
       <ol>
-        <li>Install <a href="https://shizuku.rikka.app/guide/setup/">Shizuku</a> and follow its Wireless debugging pairing and start instructions. Wireless debugging requires Android 11 or later.</li>
-        <li>In the wizard, choose Shizuku and continue to log access. Once Shizuku is running, tap <strong>Grant with Shizuku</strong> and allow the Shizuku permission request. The button is enabled only while Shizuku is running.</li>
-        <li>Keep Shizuku running. While SnapKey Map is allowed in it, the app reads logs through Shizuku without Android's device-logs prompt.</li>
+        <li><a href="https://shizuku.rikka.app/guide/setup/">Shizuku</a> をインストールし、ワイヤレスデバッグのペアリングと起動の手順に従います。ワイヤレスデバッグには Android 11 以降が必要です。</li>
+        <li>ウィザードで Shizuku を選んでログアクセスに進みます。Shizuku が動作したら、<strong>Shizuku で許可</strong> をタップし、Shizuku の権限の要求を許可します。このボタンは Shizuku が動作している間だけ有効です。</li>
+        <li>Shizuku を起動したままにしてください。SnapKey Map が許可されている間、アプリは Android のデバイスログの確認なしで、Shizuku 経由でログを読み取ります。</li>
       </ol>
-      <p>If ColorOS blocks the grant, follow the <a href="#grant-refused">permission monitoring fix</a>, restart the phone, start Shizuku again, and retry.</p>
-      <p>Shizuku must be running for prompt-free reading. Otherwise Android asks for one-time device-log access after each app or phone restart and may ask again when the reader reconnects. The accessibility service tries to show the prompt automatically. If ColorOS blocks it, reopen SnapKey Map and allow device logs.</p>
-      <h3>Manual fallback with aShell</h3>
-      <p>If needed, open <a href="https://github.com/DP-Hridayan/aShell">aShell</a> while Shizuku is running and allow aShell to use Shizuku. Run the same permission grant directly in its shell, without the <code>adb shell</code> prefix:</p>
+      <p>ColorOS が許可をブロックする場合は、<a href="#grant-refused">権限の監視に関する対処</a>に従い、端末を再起動して Shizuku をもう一度起動し、やり直してください。</p>
+      <p>確認なしで読み取るには、Shizuku が動作している必要があります。そうでない場合、Android はアプリや端末を再起動するたびに一度だけデバイスログへのアクセスを確認し、リーダーの再接続時にも確認することがあります。ユーザー補助サービスが、その確認画面を自動で表示しようとします。ColorOS がブロックする場合は、SnapKey Map を開き直してデバイスログを許可してください。</p>
+      <h3>aShell を使った手動の代替手順</h3>
+      <p>必要に応じて、Shizuku が動作している間に <a href="https://github.com/DP-Hridayan/aShell">aShell</a> を開き、aShell による Shizuku の使用を許可します。同じ権限の付与を、<code>adb shell</code> を付けずにそのシェルで直接実行します。</p>
       <div class="command-block"><pre><code>pm grant com.heykay.snapkeymap android.permission.READ_LOGS</code></pre></div>
-      <p>Return to SnapKey Map and allow device logs. aShell cannot bypass ColorOS permission monitoring either.</p>
+      <p>SnapKey Map に戻って、デバイスログを許可します。aShell でも、ColorOS の権限の監視を回避することはできません。</p>
     </section>
 
     <section id="teaching" aria-labelledby="teaching-heading">
-      <h2 id="teaching-heading">Teaching the key</h2>
-      <p>First find <strong>Snap Key</strong> (OPPO) or <strong>Plus Key</strong> (OnePlus) in phone Settings and set its action to <strong>None</strong> or <strong>No action</strong>. Otherwise the built-in action may run as well as yours. Menu names vary by model and firmware.</p>
-      <p>The app calls both buttons <strong>Snap Key</strong>. On OnePlus, use your Plus Key whenever a setup prompt asks for the Snap Key.</p>
-      <p>In SnapKey Map, start <strong>Teach the app your Snap Key</strong>. Follow the hands-off prompt, press the key three times when asked, then hold it once. Keep the app open throughout.</p>
-      <p>To repeat teaching, choose <strong>Teach the Snap Key again</strong> on the home screen; to revisit the full wizard, choose <strong>Run setup again</strong> in Help. Your action assignments stay unchanged. After updating from v1.0.3 or earlier, teach it again before testing. Older calibration can select a message that matches only key-down events and merges double presses. Current learning prefers the known Oppo press-and-release source when present.</p>
+      <h2 id="teaching-heading">キーを教える</h2>
+      <p>まず、端末の設定で <strong>Snap Key</strong>（OPPO）または <strong>Plus Key</strong>（OnePlus）を見つけ、そのアクションを <strong>なし</strong>（<strong>No action</strong>）にします。そうしないと、標準のアクションがあなたのアクションと一緒に実行されることがあります。メニュー名は機種やファームウェアによって異なります。</p>
+      <p>アプリでは、どちらのボタンも <strong>Snap Key</strong> と呼びます。OnePlus では、セットアップの画面で Snap Key と表示されたら、お使いの Plus Key に読み替えてください。</p>
+      <p>SnapKey Map で、<strong>Snap Key を教える</strong> を開始します。「手を離してください」の案内に従い、求められたらキーを 3 回押し、続けて 1 回長押しします。その間はアプリを開いたままにしてください。</p>
+      <p>学習をやり直すには、ホーム画面の <strong>Snap Key をもう一度教える</strong> を選びます。ウィザード全体をやり直すには、ヘルプの <strong>セットアップをやり直す</strong> を選びます。アクションの割り当ては変わりません。v1.0.3 以前から更新した場合は、試す前にもう一度教えてください。古い補正では、キーを押したイベントだけに一致するメッセージが選ばれ、2 回押しが 1 回にまとまってしまうことがあります。現在の学習では、既知の Oppo の押下と解放のソースがあればそれを優先します。</p>
     </section>
 
     <section id="actions" aria-labelledby="actions-heading">
-      <h2 id="actions-heading">Choosing actions</h2>
-      <p>Tap <strong>Press</strong>, <strong>Double press</strong>, <strong>Press &amp; hold</strong>, or <strong>Tap, then hold</strong> on the home screen. Choose an app, supported shortcut, link, or device action. Test it and check the <strong>Last:</strong> text in the Ready card.</p>
-      <p>Tap the lock next to a gesture to run it only when your phone is unlocked.</p>
-      <p>Use <strong>Pause in apps</strong> on the home screen to keep the key's normal behaviour in chosen apps, such as the camera. Turn off <strong>Show confirmations</strong> to hide ringer and Do Not Disturb pop-ups. Errors and permission reminders still show. Each ringer mode has its own vibration even when confirmations are hidden.</p>
+      <h2 id="actions-heading">アクションを選ぶ</h2>
+      <p>ホーム画面で <strong>1回押す</strong>、<strong>2回押す</strong>、<strong>長押し</strong>、<strong>タップして長押し</strong> をタップします。アプリ、対応するショートカット、リンク、端末のアクションから選びます。試して、準備完了カードの <strong>前回:</strong> の表示を確認してください。</p>
+      <p>操作の横にある鍵をタップすると、端末のロック解除中だけ実行されるようになります。</p>
+      <p>ホーム画面の <strong>アプリ内で一時停止</strong> を使うと、カメラなど選んだアプリの中でキーが通常どおりに動作します。<strong>確認を表示</strong> をオフにすると、着信モードやサイレントモード（Do Not Disturb）のポップアップを非表示にできます。エラーと権限のリマインダーは引き続き表示されます。確認を非表示にしても、着信モードごとのバイブは維持されます。</p>
       <ul>
-        <li>A double-press or tap-then-hold assignment adds a 350 ms wait after release before the single-press action runs.</li>
-        <li>For Tap, then hold, tap once, then hold the second press. When assigned, a quick double press runs on release instead of on the second press down.</li>
-        <li>The known Find X9 log reports press and release edges. Other learned log formats need repeated events while held to detect a hold.</li>
-        <li>The shortcut picker supports apps that offer <code>ACTION_CREATE_SHORTCUT</code>, not every pinned shortcut. Try a deep link instead. Direct-dial shortcuts are not supported because the app has no calling permission.</li>
-        <li>Do Not Disturb needs notification policy access. On Android 15 or later, Silent can work without this access when Shizuku is running, SnapKey Map is allowed in it, and the ringer command succeeds. Otherwise, Silent needs notification policy access and may turn on Do Not Disturb. Without that access, the fallback skips Silent. Open <strong>Home > Do Not Disturb access > Open settings</strong> to allow access. Settings may call this <strong>Modes access</strong>. If ColorOS hides the access switch, connect SnapKey Map to Shizuku and choose <strong>Allow with Shizuku</strong> in the dialog.</li>
-        <li>Android permissions, device support, and the lock screen still apply. The app cannot bypass the lock screen. Screen-off detection and background reliability depend on ColorOS / OxygenOS and your settings.</li>
+        <li>「2回押す」や「タップして長押し」を割り当てると、1 回押しのアクションは、離したあとに 350 ms の待ち時間が入ってから実行されます。</li>
+        <li>「タップして長押し」は、1 回タップしたあと、2 回目の押下を押したままにします。この操作を割り当てている場合、素早い 2 回押しは、2 回目を押した瞬間ではなく離した時点で実行されます。</li>
+        <li>既知の Find X9 のログには、押下と解放のエッジが記録されます。それ以外の学習済みログ形式では、長押しを検出するために、押している間イベントが繰り返される必要があります。</li>
+        <li>ショートカットの選択画面は、<code>ACTION_CREATE_SHORTCUT</code> を提供するアプリに対応しており、ピン留めされたショートカットのすべてには対応していません。代わりにディープリンクを試してください。アプリに発信の権限がないため、ダイレクト発信のショートカットには対応していません。</li>
+        <li>サイレントモード（Do Not Disturb）には、通知ポリシーへのアクセスが必要です。Android 15 以降では、Shizuku が動作していて SnapKey Map が許可され、着信モードのコマンドが成功すれば、サイレントはこのアクセスなしでも使えます。そうでない場合、サイレントには通知ポリシーへのアクセスが必要で、サイレントモードがオンになることがあります。そのアクセスがない場合、代替処理はサイレントをスキップします。アクセスを許可するには、<strong>ホーム &gt; サイレントモード（Do Not Disturb）へのアクセス &gt; 設定を開く</strong> を開きます。設定では <strong>モードへのアクセス</strong> と表示されることがあります。ColorOS がアクセスのスイッチを隠している場合は、SnapKey Map を Shizuku に接続し、ダイアログで <strong>Shizuku で許可</strong> を選んでください。</li>
+        <li>Android の権限、端末の対応状況、ロック画面の制約は引き続き適用されます。アプリはロック画面を回避できません。画面オフ時の検出やバックグラウンドでの安定動作は、ColorOS / OxygenOS とお使いの設定に左右されます。</li>
       </ul>
     </section>
 
     <section id="troubleshooting" aria-labelledby="troubleshooting-heading">
-      <h2 id="troubleshooting-heading">Troubleshooting</h2>
+      <h2 id="troubleshooting-heading">トラブルシューティング</h2>
       <details>
-        <summary>Paused after a restart</summary>
-        <p>Reopen SnapKey Map and allow device logs again. If it shows <strong>Paused</strong>, tap <strong>Connect</strong>. You do not need to repeat the ADB grant unless you uninstalled the app or revoked the permission.</p>
-        <p>If you declined the prompt, wait a minute before retrying. Check that accessibility remains enabled and ColorOS / OxygenOS allows background activity.</p>
+        <summary>再起動後に一時停止する</summary>
+        <p>SnapKey Map を開き直して、デバイスログをもう一度許可します。<strong>一時停止中</strong> と表示されている場合は、<strong>接続</strong> をタップします。アプリをアンインストールした場合や権限を取り消した場合を除き、ADB での許可を繰り返す必要はありません。</p>
+        <p>確認を拒否した場合は、1 分ほど待ってからやり直してください。ユーザー補助がオンのままであることと、ColorOS / OxygenOS がバックグラウンド動作を許可していることを確認してください。</p>
       </details>
       <details>
-        <summary>The key is not detected</summary>
-        <p>Set your phone's built-in Snap Key / Plus Key action to <strong>None</strong> or <strong>No action</strong>, then choose <strong>Teach the Snap Key again</strong>. Confirm that the service is enabled and device logs are allowed. Test with the app open and check <strong>Last:</strong>.</p>
+        <summary>キーが検出されない</summary>
+        <p>端末標準の Snap Key / Plus Key のアクションを <strong>なし</strong>（<strong>No action</strong>）にしてから、<strong>Snap Key をもう一度教える</strong> を選びます。サービスが有効で、デバイスログが許可されていることを確認してください。アプリを開いたまま試して、<strong>前回:</strong> を確認します。</p>
       </details>
       <details>
-        <summary>A double press is read as two singles</summary>
-        <p>Set your phone's built-in Snap Key / Plus Key action to <strong>None</strong> or <strong>No action</strong>. Update to the latest app and teach the key again. Older learning can miss the release events needed to separate gestures. v1.0.3 and later fix duplicate events in the recorded Find X9 format.</p>
-        <p>Keep SnapKey Map open and check <strong>Last:</strong> after double-pressing. If it says <code>press</code>, detection did not recognise the double press. If it says <code>double press</code>, check the assignment and that the chosen app is still installed.</p>
+        <summary>2 回押しが 1 回押し 2 回と判定される</summary>
+        <p>端末標準の Snap Key / Plus Key のアクションを <strong>なし</strong>（<strong>No action</strong>）にします。アプリを最新版に更新し、キーを教え直してください。古い学習では、操作を区別するために必要な解放イベントを見逃すことがあります。v1.0.3 以降では、記録済みの Find X9 の形式での重複イベントが修正されています。</p>
+        <p>SnapKey Map を開いたままにして、2 回押したあとの <strong>前回:</strong> を確認します。<code>1回押す</code> と表示される場合、検出が 2 回押しを認識できていません。<code>2回押す</code> と表示される場合は、割り当てと、選んだアプリがまだインストールされているかを確認してください。</p>
       </details>
       <details>
-        <summary>ColorOS / OxygenOS keeps closing the app</summary>
-        <p>Open <strong>App info > Battery</strong> and allow background activity. Turn off battery optimisation for SnapKey Map, or revisit the wizard's background operation step using <strong>Help > Run setup again</strong>. Allow notifications so you can see when detection pauses. These settings reduce interruptions, but do not guarantee background or screen-off detection.</p>
+        <summary>ColorOS / OxygenOS がアプリを終了させ続ける</summary>
+        <p><strong>アプリ情報 &gt; バッテリー</strong> を開いて、バックグラウンド動作を許可します。SnapKey Map のバッテリー最適化をオフにするか、<strong>ヘルプ &gt; セットアップをやり直す</strong> でウィザードのバックグラウンド動作のステップをもう一度行ってください。通知を許可すると、検出が一時停止したときに気づけます。これらの設定は中断を減らしますが、バックグラウンドや画面オフ時の検出を保証するものではありません。</p>
       </details>
       <details id="grant-refused">
-        <summary>The grant is refused with GRANT_RUNTIME_PERMISSIONS</summary>
-        <p>An error containing <code>Neither user 2000</code> and <code>GRANT_RUNTIME_PERMISSIONS</code> means ColorOS is blocking shell permission grants. This affects both ADB and Shizuku.</p>
+        <summary>GRANT_RUNTIME_PERMISSIONS で許可が拒否される</summary>
+        <p><code>Neither user 2000</code> と <code>GRANT_RUNTIME_PERMISSIONS</code> を含むエラーは、ColorOS がシェルによる権限の付与をブロックしていることを意味します。ADB と Shizuku のどちらにも影響します。</p>
         <ol>
-          <li>Open Developer options and turn on <strong>Disable permission monitoring</strong>. Newer firmware may call it <strong>Disable system optimization</strong>.</li>
-          <li>If neither appears, temporarily change the system language to <strong>English, United States</strong> and reopen Developer options.</li>
-          <li>Read the warning before accepting. This relaxes manufacturer restrictions and may increase background power use.</li>
-          <li><strong>RESTART the phone.</strong> On ColorOS 16 the change only takes effect after a restart. Reconnecting the cable is not enough.</li>
-          <li>Retry the grant command. For Shizuku, start it again first.</li>
+          <li>開発者向けオプションを開き、<strong>権限の監視を無効にする</strong>（Disable permission monitoring）をオンにします。新しいファームウェアでは <strong>システム最適化を無効にする</strong>（Disable system optimization）と表示されることがあります。</li>
+          <li>どちらも表示されない場合は、システムの言語を一時的に <strong>English, United States</strong> に変更してから、開発者向けオプションを開き直します。</li>
+          <li>承諾する前に警告を読んでください。メーカーによる制限を緩めるため、バックグラウンドでの電力消費が増えることがあります。</li>
+          <li><strong>端末を再起動してください。</strong> ColorOS 16 では、再起動後に初めて変更が有効になります。ケーブルを接続し直すだけでは足りません。</li>
+          <li>許可のコマンドをやり直します。Shizuku の場合は、先にもう一度起動してください。</li>
         </ol>
-        <p>Names and locations vary by firmware. These device notes were checked on a Find X9 running ColorOS 16, <code>CPH2797_16.0.10.600</code>. If the setting is missing, include your ColorOS version in a report.</p>
+        <p>名称や場所はファームウェアによって異なります。これらのデバイスノートは、ColorOS 16（<code>CPH2797_16.0.10.600</code>）を搭載した Find X9 で確認しました。項目が見つからない場合は、報告に ColorOS のバージョンを含めてください。</p>
       </details>
-      <p>Still stuck? <a href="https://github.com/heykay-47/SnapKeyMap/issues">Open an issue</a> with your phone model, app version, ColorOS / OxygenOS version, assignments, and <strong>Last:</strong> text. Do not share an unfiltered system log. It can contain sensitive information.</p>
+      <p>解決しませんか？ お使いの機種、アプリのバージョン、ColorOS / OxygenOS のバージョン、割り当て、<strong>前回:</strong> の表示を添えて、<a href="https://github.com/heykay-47/SnapKeyMap/issues">issue を作成</a>してください。フィルターしていないシステムログは共有しないでください。機密情報が含まれることがあります。</p>
     </section>
 
     <section id="safety" aria-labelledby="safety-heading">
-      <h2 id="safety-heading">Is it safe?</h2>
-      <p><strong>READ_LOGS granted over adb is a powerful permission. Give it only to apps you trust.</strong> It grants access to the whole live system log, not just the Snap Key.</p>
-      <h3>What stays on the phone</h3>
-      <p>The app declares no <code>INTERNET</code> permission. It does not send logs or settings off the phone. Apps and websites you open through an action handle their own data and have their own privacy policies.</p>
-      <p>The reader checks incoming log lines in memory. It does not save a log file. Outside teaching, matching lines drive key detection and other lines are discarded.</p>
-      <p>While Shizuku is running and SnapKey Map is allowed in it, the app can read logs with <code>logcat</code> and precise key input with <code>getevent</code> as the shell user. Log lines are still checked in memory and discarded, with the teaching exception below. The app also uses Shizuku for the log-access grant, the optional Do Not Disturb access grant, ringer changes on Android 15 or later, and Circle to Search when available.</p>
-      <p>During teaching, it temporarily keeps observations in memory: an arrival time, log tag, normalized message, and writer UID. Runs of message digits are replaced with <code>#</code>, and the message is trimmed and limited to 160 characters. This does not remove all sensitive text. Tags and UIDs are retained. Accessibility key-code observations can also be kept during teaching.</p>
-      <p>After learning, the app saves one selected log signature, not the collected log: the tag, normalized message, and writer UID, plus hold detection and release timing settings. If Android supplies a usable key event instead, it saves the key and scan codes rather than a log signature. The observation list is not written to storage and is released after learning finishes or is cancelled.</p>
-      <h3>How key lines are checked</h3>
-      <p>A learned key line must match the writer UID recorded during teaching, as well as the tag and normalized message. The known Oppo key line is accepted only from the system UID, 1000. Other apps cannot fake a Snap Key press just by writing the same line under their own UID.</p>
-      <h3>Accessibility and settings</h3>
-      <p>The accessibility service can receive supported key events and perform device actions. It checks window-event package and class names to identify app activities, ignoring non-activity windows such as keyboards and status indicators. It keeps only the latest activity's package name in memory and uses it only to pause in the apps you choose. Your chosen paused-app package names are saved in settings. Its configuration sets <code>canRetrieveWindowContent="false"</code>, so it cannot read screen content.</p>
-      <p>Settings use private app storage. Android backup is disabled with <code>allowBackup="false"</code>. Mappings and the learned key are not included in Android backups.</p>
-      <h3>Declared permissions</h3>
-      <p>The app's <a href="https://github.com/heykay-47/SnapKeyMap/blob/main/app/expected-permissions.txt">permission list</a> contains:</p>
+      <h2 id="safety-heading">安全ですか？</h2>
+      <p><strong>adb で許可した READ_LOGS は強力な権限です。信頼できるアプリにだけ与えてください。</strong> Snap Key だけでなく、システムログのリアルタイムの内容すべてにアクセスできます。</p>
+      <h3>端末の外に出ないもの</h3>
+      <p>このアプリは <code>INTERNET</code> 権限を宣言していません。ログや設定を端末の外に送信しません。アクションで開くアプリやウェブサイトは、それぞれ自身のデータを扱い、それぞれのプライバシーポリシーがあります。</p>
+      <p>リーダーは、受信したログの行をメモリ上で確認します。ログファイルは保存しません。教えている間を除き、一致した行はキーの検出に使われ、それ以外の行は破棄されます。</p>
+      <p>Shizuku が動作していて SnapKey Map が許可されている間、アプリは shell ユーザーとして <code>logcat</code> でログを、<code>getevent</code> で正確なキー入力を読み取れます。ログの行はこの場合もメモリ上で確認して破棄し、下記の教える間の例外があります。アプリは Shizuku を、ログアクセスの許可、任意のサイレントモード（Do Not Disturb）へのアクセスの許可、Android 15 以降での着信モードの変更、利用できる場合のかこって検索にも使います。</p>
+      <p>教えている間は、観測した内容を一時的にメモリ上に保持します。到着時刻、ログのタグ、正規化したメッセージ、書き込んだ UID です。メッセージ中の連続した数字は <code>#</code> に置き換えられ、メッセージは前後の空白を除いて 160 文字までに制限されます。これで機密性のあるテキストがすべて消えるわけではありません。タグと UID は保持されます。ユーザー補助によるキーコードの観測内容も、教えている間は保持されることがあります。</p>
+      <p>学習後に保存されるのは、収集したログではなく、選ばれた 1 件のログシグネチャ（タグ、正規化したメッセージ、書き込んだ UID）と、長押しの検出および解放のタイミングの設定です。Android が利用可能なキーイベントを代わりに渡す場合は、ログシグネチャではなく、キーコードとスキャンコードを保存します。観測内容の一覧はストレージに書き込まれず、学習が終わるかキャンセルされると解放されます。</p>
+      <h3>キーの行の確認方法</h3>
+      <p>学習済みのキーの行は、タグと正規化したメッセージに加えて、教えたときに記録した書き込み元の UID とも一致する必要があります。既知の Oppo のキーの行は、システム UID の 1000 からのものだけが受け付けられます。ほかのアプリが、自身の UID で同じ行を書き込んでも、Snap Key の押下を偽装することはできません。</p>
+      <h3>ユーザー補助と設定</h3>
+      <p>ユーザー補助サービスは、対応するキーイベントを受け取り、端末のアクションを実行できます。ウィンドウイベントのパッケージ名とクラス名を確認してアプリのアクティビティを特定し、キーボードやステータス表示などアクティビティ以外のウィンドウは無視します。最新のアクティビティのパッケージ名だけをメモリ上に保持し、選んだアプリで一時停止するためだけに使います。一時停止するアプリとして選んだパッケージ名は、設定に保存されます。構成では <code>canRetrieveWindowContent="false"</code> に設定されているため、画面の内容は読み取れません。</p>
+      <p>設定はアプリ専用のストレージに保存されます。Android のバックアップは <code>allowBackup="false"</code> で無効です。割り当てと学習済みのキーは、Android のバックアップに含まれません。</p>
+      <h3>宣言している権限</h3>
+      <p>アプリの<a href="https://github.com/heykay-47/SnapKeyMap/blob/main/app/expected-permissions.txt">権限リスト</a>には、次のものがあります。</p>
       <ul>
-        <li><strong>Read device logs</strong> (<code>READ_LOGS</code>): detect the Snap Key in the live system log.</li>
-        <li><strong>Vibrate</strong> (<code>VIBRATE</code>): give feedback when an assigned action runs.</li>
-        <li><strong>Show notifications</strong> (<code>POST_NOTIFICATIONS</code>): tell you when detection pauses.</li>
-        <li><strong>Access notification policy</strong> (<code>ACCESS_NOTIFICATION_POLICY</code>): use Do Not Disturb and silent-mode controls.</li>
-        <li><strong>Ask to ignore battery optimisation</strong> (<code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code>): request background operation.</li>
-        <li><strong>Shizuku API access</strong> (<code>moe.shizuku.manager.permission.API_V23</code>): lets the app request log access, read logs and key input as the shell user, grant Do Not Disturb access, change the ringer on Android 15 or later, and start Circle to Search when available. Shizuku must be running and SnapKey Map allowed in it. Reading logs through Shizuku avoids the device-logs prompt. Without that route, Android asks for one-time access after each app or phone restart and may ask again on reconnect.</li>
-        <li><strong>Internal receiver permission</strong> (<code>com.heykay.snapkeymap.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code>): added by the AndroidX library. Only this app holds it, and it keeps other apps from sending broadcasts to the app's private receivers.</li>
+        <li><strong>デバイスログの読み取り</strong>（<code>READ_LOGS</code>）: システムログのリアルタイムの内容から Snap Key を検出します。</li>
+        <li><strong>バイブレーション</strong>（<code>VIBRATE</code>）: 割り当てたアクションが実行されたときにフィードバックを返します。</li>
+        <li><strong>通知の表示</strong>（<code>POST_NOTIFICATIONS</code>）: 検出が一時停止したときにお知らせします。</li>
+        <li><strong>通知ポリシーへのアクセス</strong>（<code>ACCESS_NOTIFICATION_POLICY</code>）: サイレントモード（Do Not Disturb）とサイレントの制御に使います。</li>
+        <li><strong>バッテリー最適化の除外の要求</strong>（<code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code>）: バックグラウンド動作を要求します。</li>
+        <li><strong>Shizuku API へのアクセス</strong>（<code>moe.shizuku.manager.permission.API_V23</code>）: アプリがログアクセスの要求、shell ユーザーとしてのログとキー入力の読み取り、サイレントモード（Do Not Disturb）へのアクセスの許可、Android 15 以降での着信モードの変更、利用できる場合のかこって検索の起動を行えるようにします。Shizuku が動作していて、SnapKey Map が許可されている必要があります。Shizuku 経由でログを読み取ると、デバイスログの確認が出なくなります。この経路がない場合、Android はアプリや端末を再起動するたびに一度だけアクセスを確認し、再接続時にも確認することがあります。</li>
+        <li><strong>内部レシーバーの権限</strong>（<code>com.heykay.snapkeymap.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code>）: AndroidX ライブラリが追加するものです。このアプリだけが保持し、ほかのアプリがアプリ専用のレシーバーにブロードキャストを送るのを防ぎます。</li>
       </ul>
-      <p>The code is <a href="https://github.com/heykay-47/SnapKeyMap">open source</a>. You can inspect the implementation and build it yourself.</p>
-      <p><strong>Provided as is, without warranty.</strong></p>
+      <p>コードは<a href="https://github.com/heykay-47/SnapKeyMap">オープンソース</a>です。実装を確認したり、自分でビルドしたりできます。</p>
+      <p><strong>現状のまま提供され、いかなる保証もありません。</strong></p>
     </section>
 
     <section id="updating" aria-labelledby="updating-heading">
-      <h2 id="updating-heading">Updates and removal</h2>
-      <p>Install the new APK over the old app. Do not uninstall first. Updates signed with the same key keep settings and the granted log permission. Android may still ask for device-log consent when the reader reconnects.</p>
-      <p>Uninstalling removes the app's settings and log permission. If you reinstall, grant log access and teach the key again.</p>
+      <h2 id="updating-heading">更新と削除</h2>
+      <p>古いアプリに新しい APK を上書きインストールしてください。先にアンインストールしないでください。同じ鍵で署名された更新なら、設定と許可済みのログ権限は保たれます。リーダーの再接続時に、Android がデバイスログの同意をもう一度求めることがあります。</p>
+      <p>アンインストールすると、アプリの設定とログ権限が削除されます。再インストールした場合は、ログアクセスを許可し、キーをもう一度教えてください。</p>
     </section>
   </main>
 
   <footer class="site-footer wrap">
-    <div><a class="brand" href="./"><img class="brand-icon" src="snapkeymap-svg/snapkeymap-icon.svg" alt="" width="32" height="32">SnapKey Map</a><p>Made by <a href="https://github.com/heykay-47">Krithik</a> for a more useful button.</p></div>
+    <div><a class="brand" href="./"><img class="brand-icon" src="snapkeymap-svg/snapkeymap-icon.svg" alt="" width="32" height="32">SnapKey Map</a><p>より便利なボタンのために、<a href="https://github.com/heykay-47">Krithik</a> が作りました。</p></div>
     <div class="footer-actions">
-      <div class="footer-links"><a href="https://github.com/heykay-47/SnapKeyMap">Source code</a><a href="https://github.com/heykay-47/SnapKeyMap/issues">Get help</a><a href="https://github.com/heykay-47/SnapKeyMap#thanks">Credits</a></div>
+      <div class="footer-links"><a href="https://github.com/heykay-47/SnapKeyMap">ソースコード</a><a href="https://github.com/heykay-47/SnapKeyMap/issues">サポート</a><a href="https://github.com/heykay-47/SnapKeyMap#謝辞">クレジット</a></div>
       <div class="support-links">
         <a class="support-link" href="https://buymeatea.in/heykay47"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z"/><path d="M17 8h2a3 3 0 0 1 0 6h-2M3 22h15M7 2v3m4-3v3m4-3v3"/></svg>Buy Me a Tea</a>
-        <a class="support-link" href="https://github.com/sponsors/heykay-47"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 21-8.5-8.5a5.5 5.5 0 0 1 7.8-7.8l.7.7.7-.7a5.5 5.5 0 0 1 7.8 7.8Z"/></svg>Sponsor on GitHub</a>
+        <a class="support-link" href="https://github.com/sponsors/heykay-47"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 21-8.5-8.5a5.5 5.5 0 0 1 7.8-7.8l.7.7.7-.7a5.5 5.5 0 0 1 7.8 7.8Z"/></svg>GitHub で支援</a>
       </div>
     </div>
   </footer>

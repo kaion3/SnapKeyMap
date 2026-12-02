@@ -1,9 +1,9 @@
 # GSAP 3.15.0
 
-Unmodified browser distributions of GSAP core and ScrollTrigger, served locally so the site needs no third-party CDN requests.
+GSAP のコアと ScrollTrigger の、無改変のブラウザー向け配布ファイルです。サイトがサードパーティの CDN にリクエストしなくて済むよう、ローカルで配信しています。
 
-Source: https://registry.npmjs.org/gsap/-/gsap-3.15.0.tgz
+ソース: https://registry.npmjs.org/gsap/-/gsap-3.15.0.tgz
 
-Copyright 2026, GreenSock. All rights reserved. Distributed under the [GSAP Standard License](https://gsap.com/standard-license/). Original license headers are retained in both files.
+Copyright 2026, GreenSock. All rights reserved. [GSAP Standard License](https://gsap.com/standard-license/) の下で配布されています。元のライセンスヘッダーは両方のファイルに残しています。
 
-To update, download a pinned GSAP npm release and replace both files from its `dist` directory together. Test animations with either device motion preference, missing-library fallback, and gesture interactions before publishing. The site intentionally animates regardless of the device motion preference, as requested by the owner.
+更新するには、バージョンを固定した GSAP の npm リリースをダウンロードし、その `dist` ディレクトリにある 2 つのファイルを一緒に置き換えます。公開前に、端末のモーション設定がどちらの場合でも、ライブラリが読み込まれない場合のフォールバック、操作のインタラクションについて、アニメーションをテストしてください。このサイトは、オーナーの要望により、端末のモーション設定に関係なく意図的にアニメーションします。

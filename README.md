@@ -1,164 +1,164 @@
 <p align="center">
-  <a href="#support"><img width="720" alt="Find SnapKey Map useful? Please support its development." src="docs/snapkeymap-svg/support-banner.svg" /></a>
+  <a href="#サポート"><img width="720" alt="SnapKey Map が役に立ったら、開発を支援してください。" src="docs/snapkeymap-svg/support-banner.svg" /></a>
 </p>
 
 <p align="center">
-  <img width="128" alt="SnapKey Map icon" src="docs/snapkeymap-svg/snapkeymap-icon.svg" />
+  <img width="128" alt="SnapKey Map のアイコン" src="docs/snapkeymap-svg/snapkeymap-icon.svg" />
 </p>
 
 <h1 align="center">SnapKey Map</h1>
 
 <p align="center">
-  Map your OPPO Snap Key or OnePlus Plus Key to any app or action.<br>
-  A different action for a press, a double press, a press and hold, and a tap then hold. No root needed.
+  OPPO の Snap Key や OnePlus の Plus Key を、好きなアプリやアクションに割り当てられます。<br>
+  1 回押す・2 回押す・長押し・タップして長押しに、それぞれ別のアクションを設定できます。root 不要です。
 </p>
 
 <p align="center">
-  <a href="https://github.com/heykay-47/SnapKeyMap/releases/latest"><img alt="Downloads" src="https://img.shields.io/github/downloads/heykay-47/SnapKeyMap/total?style=for-the-badge&logo=android&logoColor=%23fff&labelColor=%230657EA&color=%230657EA"></a>
-  <a href="https://github.com/heykay-47/SnapKeyMap/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/heykay-47/SnapKeyMap?style=for-the-badge&logo=github&logoColor=%23fff&label=release&labelColor=%23072C86&color=%23072C86"></a>
-  <a href="https://github.com/heykay-47/SnapKeyMap/issues/new?template=bug_report.yml"><img alt="Report a bug" src="https://img.shields.io/github/issues/heykay-47/SnapKeyMap/bug?style=for-the-badge&logo=openbugbounty&logoColor=%23fff&label=bugs&labelColor=%23d73a4a&color=%23d73a4a"></a>
-  <a href="https://github.com/heykay-47/SnapKeyMap/issues/new?template=feature_request.yml"><img alt="Request a feature" src="https://img.shields.io/github/issues/heykay-47/SnapKeyMap/enhancement?style=for-the-badge&logo=apachespark&logoColor=%23fff&label=feature%20requests&labelColor=%231499F8&color=%231499F8"></a>
-  <a href="https://heykay-47.github.io/SnapKeyMap/"><img alt="Website" src="https://img.shields.io/badge/Website-38BCFB?style=for-the-badge&logo=googlechrome&logoColor=%23072C86"></a>
-  <a href="https://github.com/sponsors/heykay-47"><img alt="Sponsor on GitHub" src="https://img.shields.io/badge/Sponsor-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=%23fff&labelColor=%23EA4AAA&color=%23EA4AAA"></a>
+  <a href="https://github.com/heykay-47/SnapKeyMap/releases/latest"><img alt="ダウンロード数" src="https://img.shields.io/github/downloads/heykay-47/SnapKeyMap/total?style=for-the-badge&logo=android&logoColor=%23fff&labelColor=%230657EA&color=%230657EA"></a>
+  <a href="https://github.com/heykay-47/SnapKeyMap/releases/latest"><img alt="最新リリース" src="https://img.shields.io/github/v/release/heykay-47/SnapKeyMap?style=for-the-badge&logo=github&logoColor=%23fff&label=release&labelColor=%23072C86&color=%23072C86"></a>
+  <a href="https://github.com/heykay-47/SnapKeyMap/issues/new?template=bug_report.yml"><img alt="不具合を報告" src="https://img.shields.io/github/issues/heykay-47/SnapKeyMap/bug?style=for-the-badge&logo=openbugbounty&logoColor=%23fff&label=bugs&labelColor=%23d73a4a&color=%23d73a4a"></a>
+  <a href="https://github.com/heykay-47/SnapKeyMap/issues/new?template=feature_request.yml"><img alt="機能をリクエスト" src="https://img.shields.io/github/issues/heykay-47/SnapKeyMap/enhancement?style=for-the-badge&logo=apachespark&logoColor=%23fff&label=feature%20requests&labelColor=%231499F8&color=%231499F8"></a>
+  <a href="https://heykay-47.github.io/SnapKeyMap/"><img alt="ウェブサイト" src="https://img.shields.io/badge/Website-38BCFB?style=for-the-badge&logo=googlechrome&logoColor=%23072C86"></a>
+  <a href="https://github.com/sponsors/heykay-47"><img alt="GitHub で支援" src="https://img.shields.io/badge/Sponsor-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=%23fff&labelColor=%23EA4AAA&color=%23EA4AAA"></a>
   <a href="https://buymeatea.in/heykay47"><img alt="Buy Me a Tea" src="https://img.shields.io/badge/Buy%20Me%20a%20Tea-C8811E?style=for-the-badge&logo=buymeacoffee&logoColor=%23fff&labelColor=%23C8811E&color=%23C8811E"></a>
 </p>
 
 ---
 
-## Navigation
+## 目次
 
-- [Screenshots](#screenshots)
-- [Features](#features)
-- [Supported phones](#supported-phones)
-- [Requirements](#requirements)
-- [Get started](#get-started)
-- [Documentation](#documentation)
-- [Roadmap](#roadmap)
-- [Contributing](#contributing)
-- [License](#license)
-- [Support](#support)
+- [スクリーンショット](#スクリーンショット)
+- [機能](#機能)
+- [対応機種](#対応機種)
+- [必要なもの](#必要なもの)
+- [はじめに](#はじめに)
+- [ドキュメント](#ドキュメント)
+- [ロードマップ](#ロードマップ)
+- [コントリビュート](#コントリビュート)
+- [ライセンス](#ライセンス)
+- [サポート](#サポート)
 
-# Screenshots
+# スクリーンショット
 
 <p align="center">
-  <img width="32%" alt="Home screen with the Ready card and four gestures, including Circle to Search on Double press" src="docs/screenshots/snapkeymap_ss1.jpg" />
-  <img width="32%" alt="Lower home screen with Timing, Show confirmations, Pause in apps, and tips" src="docs/screenshots/snapkeymap_ss2.jpg" />
-  <img width="32%" alt="Action picker with Phone and Screen and navigation actions, including Circle to Search" src="docs/screenshots/snapkeymap_ss3.jpg" />
+  <img width="32%" alt="準備完了カードと 4 つの操作が並ぶホーム画面。2 回押しにはかこって検索が割り当てられている" src="docs/screenshots/snapkeymap_ss1.jpg" />
+  <img width="32%" alt="タイミング、確認を表示、アプリ内で一時停止、ヒントが並ぶホーム画面の下部" src="docs/screenshots/snapkeymap_ss2.jpg" />
+  <img width="32%" alt="端末や画面とナビゲーションのアクション（かこって検索を含む）が並ぶアクション選択画面" src="docs/screenshots/snapkeymap_ss3.jpg" />
 </p>
 <p align="center">
-  <img width="32%" alt="Action picker with Open actions and More actions such as Call a contact, Open a link, and App shortcut" src="docs/screenshots/snapkeymap_ss4.jpg" />
-  <img width="32%" alt="Timing dialog with the double-press window and press-and-hold sliders" src="docs/screenshots/snapkeymap_ss5.jpg" />
-  <img width="32%" alt="Help screen with Run setup again and Getting started" src="docs/screenshots/snapkeymap_ss6.jpg" />
+  <img width="32%" alt="開くアクションと、連絡先に発信・リンクを開く・アプリのショートカットなどの「その他」が並ぶアクション選択画面" src="docs/screenshots/snapkeymap_ss4.jpg" />
+  <img width="32%" alt="2 回押しの受付時間と長押しのスライダーがあるタイミングのダイアログ" src="docs/screenshots/snapkeymap_ss5.jpg" />
+  <img width="32%" alt="「セットアップをやり直す」と「はじめに」があるヘルプ画面" src="docs/screenshots/snapkeymap_ss6.jpg" />
 </p>
 
-# Features
+# 機能
 
-Assign one action each to **Press**, **Double press**, **Press & hold**, and **Tap, then hold**. For the last gesture, tap once, then hold the second press. When it is assigned, a quick double press runs on release instead of on the second press down.
+**1回押す**、**2回押す**、**長押し**、**タップして長押し**の各操作に、アクションを 1 つずつ割り当てられます。最後の「タップして長押し」は、1 回タップしたあと 2 回目の押下を押したままにする操作です。この操作を割り当てている場合、素早い 2 回押しは、2 回目を押した瞬間ではなく離した時点で実行されます。
 
-Tap the lock next to a gesture to run it only when your phone is unlocked.
+操作の横にある鍵をタップすると、端末のロック解除中だけ実行されるようになります。
 
-| Category | Actions |
+| カテゴリ | アクション |
 | --- | --- |
-| Phone | Flashlight, ringer presets you can create and edit (ring, vibrate, silent), a distinct vibration for each ringer mode, Do Not Disturb |
-| Screen & navigation | Screenshot, Circle to Search, lock screen, notifications, quick settings, recent apps, home, back, power menu |
-| Music & video | Play / pause, next and previous track, media volume up and down, mute / unmute media, volume slider |
-| Open | Camera, video camera, voice assistant, Wi-Fi panel, Bluetooth settings, NFC panel, internet and mobile data panel |
-| More | Call a contact (opens the dialer with their number), open a link (including `sms:` and `wa.me` links with a message filled in), run a supported app shortcut |
-| Open an app | Any installed app |
+| 端末 | ライト、作成・編集できる着信モードのプリセット（着信音・バイブ・サイレント）、着信モードごとに異なるバイブ、サイレントモード（Do Not Disturb） |
+| 画面とナビゲーション | スクリーンショット、かこって検索、画面ロック、通知、クイック設定、最近使ったアプリ、ホーム、戻る、電源メニュー |
+| 音楽と動画 | 再生 / 一時停止、次の曲・前の曲、メディア音量の上げ下げ、メディアのミュート / 解除、音量スライダー |
+| 開く | カメラ、ビデオカメラ、音声アシスタント、Wi-Fi パネル、Bluetooth 設定、NFC パネル、インターネットとモバイルデータのパネル |
+| その他 | 連絡先に発信（相手の番号を入力した状態で電話アプリを開きます）、リンクを開く（メッセージ入力済みの `sms:` や `wa.me` のリンクにも対応）、対応アプリのショートカットを実行 |
+| アプリを開く | インストール済みのあらゆるアプリ |
 
-On the home screen you can pause the key in chosen apps, such as the camera, and hide confirmation pop-ups. Errors still show.
+ホーム画面では、カメラなど選んだアプリの中でキーを一時停止したり、確認ポップアップを非表示にしたりできます。エラーは引き続き表示されます。
 
-Tap ▶ next to a gesture to try its action without pressing the key. Turn the mapping on or off from the **Snap Key** Quick Settings tile. Back up your settings, including the learned key, to a file and restore them after a reinstall. **Details** on the status card can copy a bug report or open a prefilled bug form.
+操作の横の ▶ をタップすると、キーを押さずにそのアクションを試せます。割り当てのオン / オフは、クイック設定の **Snap Key** タイルから切り替えられます。学習済みのキーを含む設定をファイルにバックアップし、再インストール後に復元できます。ステータスカードの**詳細**から、不具合レポートのコピーや、入力済みの不具合報告フォームを開くことができます。
 
-The app follows Material 3 with dynamic colour and a System, Light, or Dark theme. It declares no internet permission.
+アプリは Material 3 に準拠し、ダイナミックカラーと、システム / ライト / ダークのテーマに対応しています。インターネット権限は宣言していません。
 
-# Supported phones
+# 対応機種
 
-SnapKey Map supports **OPPO phones with a Snap Key** and **OnePlus phones with a Plus Key**. It is not limited to the Find X9. The app calls both buttons **Snap Key** during setup.
+SnapKey Map は **Snap Key を搭載した OPPO** と **Plus Key を搭載した OnePlus** に対応しています。Find X9 だけに限りません。アプリでは、どちらのボタンもセットアップ時に **Snap Key** と呼びます。
 
-**App compatibility:** the maintainer tests on an **OPPO Find X9**. Users have also reported it working on the **Find X9 Pro, Find X9 Ultra, Find X9s, Find X9s Pro, OnePlus 15R, and OnePlus 13s**. Detection, screen-off behaviour, and background reliability can vary with the model and ColorOS / OxygenOS version. Teach the key during setup and test each gesture on your phone.
+**アプリの動作確認:** メンテナーは **OPPO Find X9** で動作を確認しています。ユーザーからは、**Find X9 Pro、Find X9 Ultra、Find X9s、Find X9s Pro、OnePlus 15R、OnePlus 13s** での動作報告もあります。検出、画面オフ時の動作、バックグラウンドでの安定性は、機種や ColorOS / OxygenOS のバージョンによって異なる場合があります。セットアップ中にキーを教え、お使いの端末ですべての操作を試してください。
 
-**Phones with the hardware:** examples found in product pages and reviews include:
+**このボタンを搭載した機種:** 製品ページやレビューで確認できた例です。
 
-- **OPPO:** Find X9, Find X9 Pro, Find X9 Ultra, Find X9s, Find X9s Pro; Find X10 and Find X10 Pro Max. Earlier Find X8s, Find X8s+, and Find X8 Ultra models also have a customisable shortcut button.
-- **OnePlus:** OnePlus 15, OnePlus 15R, OnePlus 13s, OnePlus 13T, and OnePlus Nord 5.
+- **OPPO:** Find X9、Find X9 Pro、Find X9 Ultra、Find X9s、Find X9s Pro、Find X10、Find X10 Pro Max。以前の Find X8s、Find X8s+、Find X8 Ultra にも、カスタマイズできるショートカットボタンがあります。
+- **OnePlus:** OnePlus 15、OnePlus 15R、OnePlus 13s、OnePlus 13T、OnePlus Nord 5。
 
-This is not an exhaustive list or a claim that every listed model has been tested with SnapKey Map. Having the button alone does not guarantee detection on every firmware. Phones with only the older **Alert Slider**, or without a Snap / Plus Key, are not covered by this support claim. The separate camera **Quick Button** is not the Snap Key.
+これは網羅的な一覧ではなく、掲載した全機種で SnapKey Map の動作を確認したという意味でもありません。ボタンがあるだけでは、すべてのファームウェアで検出できる保証にはなりません。旧型の **アラートスライダー** だけの機種や、Snap Key / Plus Key のない機種は、この対応の対象外です。カメラ用の **クイックボタン** は Snap Key ではありません。
 
 <details>
-<summary>Sources for the phone hardware list (checked 11 November 2026)</summary>
+<summary>搭載機種一覧の出典（2026 年 11 月 11 日に確認）</summary>
 
-- OPPO product pages: [Find X9](https://www.oppo.com/en/smartphones/series-find-x/find-x9/), [Find X9 Pro](https://www.oppo.com/en/smartphones/series-find-x/find-x9-pro/), [Find X9 Ultra](https://www.oppo.com/en/smartphones/series-find-x/find-x9-ultra/), and [Find X9s](https://www.oppo.com/en/smartphones/series-find-x/find-x9s/) describe the Snap Key. [ZOL's Find X9s Pro review](https://mobile.zol.com.cn/1169/11693710.html) describes its customisable physical shortcut key.
-- Find X10 reviews: [Digital Trends — Find X10](https://www.digitaltrends.com/phones/the-oppo-find-x10-is-ridiculously-stacked-and-i-havent-even-got-to-the-cameras-yet/) and [The Hindu — Find X10 Pro Max](https://www.thehindu.com/sci-tech/technology/gadgets/oppo-find-x10-pro-max-review-one-of-this-seasons-best-android-flagships/article71656275.ece) describe the Snap Key on the left side.
-- OPPO's Chinese product pages: [Find X8s](https://www.oppo.com/cn/smartphones/series-find-x/find-x8s/), [Find X8s+](https://www.oppo.com/cn/smartphones/series-find-x/find-x8s-plus/), and [Find X8 Ultra](https://www.oppo.com/cn/smartphones/series-find-x/find-x8-ultra/) describe a customisable physical shortcut key.
-- OnePlus product pages: [OnePlus 15](https://www.oneplus.com/us/15), [OnePlus 15R](https://www.oneplus.com/global/15r), [OnePlus 13s](https://www.oneplus.in/13s), and [OnePlus Nord 5](https://www.oneplus.com/global/nord-5) describe the Plus Key. [The Verge's coverage of the 13s and 13T](https://www.theverge.com/news/674506/oneplus-13s-ai-plus-mind-key-button-india-availability) confirms the button on both models.
+- OPPO の製品ページ: [Find X9](https://www.oppo.com/en/smartphones/series-find-x/find-x9/)、[Find X9 Pro](https://www.oppo.com/en/smartphones/series-find-x/find-x9-pro/)、[Find X9 Ultra](https://www.oppo.com/en/smartphones/series-find-x/find-x9-ultra/)、[Find X9s](https://www.oppo.com/en/smartphones/series-find-x/find-x9s/) に Snap Key の説明があります。[ZOL の Find X9s Pro のレビュー](https://mobile.zol.com.cn/1169/11693710.html)には、カスタマイズできる物理ショートカットキーの説明があります。
+- Find X10 のレビュー: [Digital Trends — Find X10](https://www.digitaltrends.com/phones/the-oppo-find-x10-is-ridiculously-stacked-and-i-havent-even-got-to-the-cameras-yet/) と [The Hindu — Find X10 Pro Max](https://www.thehindu.com/sci-tech/technology/gadgets/oppo-find-x10-pro-max-review-one-of-this-seasons-best-android-flagships/article71656275.ece) に、左側面の Snap Key の説明があります。
+- OPPO の中国語の製品ページ: [Find X8s](https://www.oppo.com/cn/smartphones/series-find-x/find-x8s/)、[Find X8s+](https://www.oppo.com/cn/smartphones/series-find-x/find-x8s-plus/)、[Find X8 Ultra](https://www.oppo.com/cn/smartphones/series-find-x/find-x8-ultra/) に、カスタマイズできる物理ショートカットキーの説明があります。
+- OnePlus の製品ページ: [OnePlus 15](https://www.oneplus.com/us/15)、[OnePlus 15R](https://www.oneplus.com/global/15r)、[OnePlus 13s](https://www.oneplus.in/13s)、[OnePlus Nord 5](https://www.oneplus.com/global/nord-5) に Plus Key の説明があります。[The Verge の 13s と 13T の記事](https://www.theverge.com/news/674506/oneplus-13s-ai-plus-mind-key-button-india-availability)では、両機種にこのボタンがあることが確認できます。
 
-These sources establish the presence of the button, not app compatibility. Availability and naming vary by market.
+これらの出典が示すのはボタンの有無であり、アプリの対応状況ではありません。提供状況や名称は市場によって異なります。
 
 </details>
 
-# Requirements
+# 必要なもの
 
-- An OPPO phone with a Snap Key or a OnePlus phone with a Plus Key. See [supported phones](#supported-phones) for tested and user-reported models.
-- Android 10 or later.
-- One of these, for the one-time log permission:
-  - [Shizuku](https://shizuku.rikka.app/guide/setup/), running through wireless debugging. No computer needed.
-  - A USB cable and a computer with Google's [SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools).
+- Snap Key を搭載した OPPO、または Plus Key を搭載した OnePlus。動作確認済み・ユーザー報告のある機種は[対応機種](#対応機種)を参照してください。
+- Android 10 以降。
+- 一度きりのログ権限のために、次のいずれか:
+  - [Shizuku](https://shizuku.rikka.app/guide/setup/)（ワイヤレスデバッグで起動）。コンピューターは不要です。
+  - USB ケーブルと、Google の [SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools) を入れたコンピューター。
 
-# Get started
+# はじめに
 
-1. Download `SnapKeyMap-*.apk` from the [latest release](https://github.com/heykay-47/SnapKeyMap/releases/latest) on your phone and install it.
-2. Set your phone's built-in Snap Key / Plus Key action to **None** or **No action** in Settings. Open SnapKey Map and follow the setup wizard. It gives the app log access through Shizuku or ADB, turns on the accessibility service, and teaches it your key.
-3. Assign actions to the gestures and test each one. **Last:** in the Ready card shows what the app detected.
+1. 端末で[最新リリース](https://github.com/heykay-47/SnapKeyMap/releases/latest)から `SnapKeyMap-*.apk` をダウンロードしてインストールします。
+2. 端末の設定で、標準の Snap Key / Plus Key のアクションを **なし**（**No action**）にします。SnapKey Map を開き、セットアップウィザードに従います。ウィザードでは、Shizuku または ADB でのログアクセスの許可、ユーザー補助サービスのオン、キーの学習を行います。
+3. 各操作にアクションを割り当てて、それぞれ試します。準備完了カードの **前回:** に、アプリが検出した内容が表示されます。
 
-To update, install the new APK over the existing app. Do not uninstall first, or you lose your mappings and the log permission.
+更新するときは、既存のアプリに新しい APK を上書きインストールしてください。先にアンインストールすると、割り当てとログ権限が失われます。
 
-The [setup guide](docs/setup.md) explains each step, including the ADB command.
+[セットアップガイド](docs/setup.md)で、ADB コマンドを含む各手順を説明しています。
 
-# Documentation
+# ドキュメント
 
-- [Setup guide](docs/setup.md). Installing and updating, the setup wizard, log access with Shizuku or ADB, and the accessibility permission.
-- [Troubleshooting](docs/troubleshooting.md). Refused grants, the key stopping after a restart, and missed double presses.
-- [Privacy and limits](docs/privacy.md). What the app reads, what it keeps, and what it cannot do.
-- [Roadmap](ROADMAP.md). What comes next and what each release delivered.
-- [Help and FAQ](https://heykay-47.github.io/SnapKeyMap/help.html) on the website.
+- [セットアップガイド](docs/setup.md)。インストールと更新、セットアップウィザード、Shizuku や ADB によるログアクセス、ユーザー補助の権限。
+- [トラブルシューティング](docs/troubleshooting.md)。許可の拒否、再起動後にキーが効かなくなる問題、2 回押しの取りこぼし。
+- [プライバシーと制限事項](docs/privacy.md)。アプリが読み取るもの、保持するもの、できないこと。
+- [ロードマップ](ROADMAP.md)。今後の予定と、各リリースの内容。
+- ウェブサイトの[ヘルプと FAQ](https://heykay-47.github.io/SnapKeyMap/help.html)。
 
-# Roadmap
+# ロードマップ
 
-Next is the F-Droid release. The [roadmap](ROADMAP.md) lists every step and what each release delivered.
+次は F-Droid でのリリースです。[ロードマップ](ROADMAP.md)に、すべてのステップと各リリースの内容を載せています。
 
-Have an idea? [Request a feature](https://github.com/heykay-47/SnapKeyMap/issues/new?template=feature_request.yml).
+アイデアはありますか？ [機能をリクエスト](https://github.com/heykay-47/SnapKeyMap/issues/new?template=feature_request.yml)してください。
 
-# Contributing
+# コントリビュート
 
 <a href="https://github.com/heykay-47/SnapKeyMap/graphs/contributors">
-  <img alt="Contributors" src="https://contrib.rocks/image?repo=heykay-47/SnapKeyMap" />
+  <img alt="コントリビューター" src="https://contrib.rocks/image?repo=heykay-47/SnapKeyMap" />
 </a>
 
-Bug reports, fixes, and device notes from OPPO and OnePlus phones on different ColorOS / OxygenOS versions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the code layout, Find X9 device notes, and how to build, sign, and release the app.
+不具合報告、修正、さまざまな ColorOS / OxygenOS バージョンの OPPO・OnePlus 端末でのデバイスノートを歓迎します。コードの構成、Find X9 のデバイスノート、アプリのビルド・署名・リリースの方法は [CONTRIBUTING.md](CONTRIBUTING.md) を読んでください。
 
-# License
+# ライセンス
 
-SnapKey Map is free software under the [GNU General Public License v3.0 or later](LICENSE).
+SnapKey Map は、[GNU General Public License v3.0 or later](LICENSE) のフリーソフトウェアです。
 
-The third-party GSAP files in [`docs/vendor/gsap`](docs/vendor/gsap/README.md) retain their own license. They are used only by the website and are not part of the Android app.
+[`docs/vendor/gsap`](docs/vendor/gsap/README.md) にあるサードパーティの GSAP ファイルは、それぞれのライセンスに従います。ウェブサイトでのみ使用しており、Android アプリには含まれません。
 
-# Support
+# サポート
 
-SnapKey Map is free and has no ads. If it saves you a few taps, you can support its development.
+SnapKey Map は無料で、広告もありません。何回かのタップを節約できたなら、開発を支援していただけます。
 
 <p align="center">
-  <a href="https://github.com/sponsors/heykay-47"><img alt="Sponsor on GitHub" src="https://img.shields.io/badge/Sponsor-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=%23fff&labelColor=%23EA4AAA&color=%23EA4AAA"></a>
+  <a href="https://github.com/sponsors/heykay-47"><img alt="GitHub で支援" src="https://img.shields.io/badge/Sponsor-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=%23fff&labelColor=%23EA4AAA&color=%23EA4AAA"></a>
   <a href="https://buymeatea.in/heykay47"><img alt="Buy Me a Tea" src="https://img.shields.io/badge/Buy%20Me%20a%20Tea-C8811E?style=for-the-badge&logo=buymeacoffee&logoColor=%23fff&labelColor=%23C8811E&color=%23C8811E"></a>
 </p>
 
-# Thanks
+# 謝辞
 
-- [SelenStudio/plus-key-remapper](https://github.com/SelenStudio/plus-key-remapper). Its OnePlus 15 Plus Key approach informed the system-log detection.
-- [Shizuku](https://github.com/RikkaApps/Shizuku). Log access without a computer.
-- [GSAP](https://gsap.com/). Animations on the website.
+- [SelenStudio/plus-key-remapper](https://github.com/SelenStudio/plus-key-remapper)。OnePlus 15 の Plus Key に対するアプローチが、システムログでの検出の参考になりました。
+- [Shizuku](https://github.com/RikkaApps/Shizuku)。コンピューターなしでのログアクセス。
+- [GSAP](https://gsap.com/)。ウェブサイトのアニメーション。
 
-SnapKey Map is made by Krithik ([@heykay-47](https://github.com/heykay-47)). Tap the info button on the home screen for the About page.
+SnapKey Map は Krithik（[@heykay-47](https://github.com/heykay-47)）が作っています。ホーム画面の情報ボタンから「このアプリについて」を開けます。
 
 # Stars <3
 
@@ -166,6 +166,6 @@ SnapKey Map is made by Krithik ([@heykay-47](https://github.com/heykay-47)). Tap
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=heykay-47/SnapKeyMap&type=Date&theme=dark" />
     <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=heykay-47/SnapKeyMap&type=Date" />
-    <img alt="Star history chart" src="https://api.star-history.com/svg?repos=heykay-47/SnapKeyMap&type=Date" />
+    <img alt="スター数の推移グラフ" src="https://api.star-history.com/svg?repos=heykay-47/SnapKeyMap&type=Date" />
   </picture>
 </a>

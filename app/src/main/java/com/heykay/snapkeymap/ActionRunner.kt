@@ -48,7 +48,7 @@ object ActionRunner {
                 SnapAction.NoAction -> Unit
                 is SnapAction.OpenApp -> {
                     val intent = context.packageManager.getLaunchIntentForPackage(action.packageName)
-                    if (intent == null) toast(context, "${action.appName} isn't installed any more")
+                    if (intent == null) toast(context, "${action.appName} はインストールされていません")
                     else start(context, intent.addFlags(Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED))
                 }
                 is SnapAction.OpenShortcut -> {
@@ -60,7 +60,7 @@ object ActionRunner {
                         )
                     }
                     if (intent.action == Intent.ACTION_CALL) {
-                        toast(context, "Direct-dial shortcuts aren't supported. Use the dialer instead.")
+                        toast(context, "ダイレクト発信のショートカットには対応していません。代わりに電話アプリを使ってください。")
                     } else start(context, intent)
                 }
                 is SnapAction.OpenLink -> start(
@@ -75,9 +75,9 @@ object ActionRunner {
                 is SnapAction.Ringer -> cycleRinger(context, action, alwaysConfirm)
             }
         } catch (e: ActivityNotFoundException) {
-            toast(context, "No app can do that: ${action.label}")
+            toast(context, "この操作を実行できるアプリがありません: ${action.label}")
         } catch (e: Exception) {
-            toast(context, "Couldn't ${action.label.lowercase()}: ${e.message ?: e.javaClass.simpleName}")
+            toast(context, "${action.label}を実行できませんでした: ${e.message ?: e.javaClass.simpleName}")
         }
     }
 
@@ -87,7 +87,7 @@ object ActionRunner {
             DeviceAction.DO_NOT_DISTURB -> toggleDoNotDisturb(context, alwaysConfirm)
             DeviceAction.SCREENSHOT -> global(context, AccessibilityService.GLOBAL_ACTION_TAKE_SCREENSHOT)
             DeviceAction.CIRCLE_TO_SEARCH -> if (!CircleToSearch.start()) {
-                toast(context, "Circle to Search isn't available. Set Google as your digital assistant app.")
+                toast(context, "かこって検索を利用できません。Google をデジタルアシスタントアプリに設定してください。")
             }
             DeviceAction.LOCK_SCREEN -> global(context, AccessibilityService.GLOBAL_ACTION_LOCK_SCREEN)
             DeviceAction.NOTIFICATIONS -> global(context, AccessibilityService.GLOBAL_ACTION_NOTIFICATIONS)
@@ -136,7 +136,7 @@ object ActionRunner {
 
     private fun global(context: Context, id: Int) {
         val service = SnapAccessibilityService.instance
-        if (service == null) toast(context, "Turn on the SnapKey Map service first")
+        if (service == null) toast(context, "先に SnapKey Map のサービスをオンにしてください")
         else service.performGlobalAction(id)
     }
 
@@ -169,7 +169,7 @@ object ActionRunner {
                     if (cameraId != torchCameraId) return
                     torchUnavailable = true
                     torchOn = null
-                    if (pendingTorchToggle != null) toast(app, "Flashlight isn't available while the camera is in use")
+                    if (pendingTorchToggle != null) toast(app, "カメラの使用中はライトを使えません")
                     pendingTorchToggle = null
                 }
             }, Handler(Looper.getMainLooper()))
@@ -181,11 +181,11 @@ object ActionRunner {
     private fun toggleTorch(context: Context, alwaysConfirm: Boolean) {
         val id = watchTorch(context)
         if (id == null) {
-            toast(context, "This phone has no flashlight")
+            toast(context, "この端末にはライトがありません")
             return
         }
         if (torchUnavailable) {
-            toast(context, "Flashlight isn't available while the camera is in use")
+            toast(context, "カメラの使用中はライトを使えません")
             return
         }
         val current = torchOn
@@ -196,7 +196,7 @@ object ActionRunner {
         }
         context.getSystemService(CameraManager::class.java).setTorchMode(id, !current)
         torchOn = !current
-        if (alwaysConfirm) confirm(context, if (current) "Flashlight off" else "Flashlight on", alwaysConfirm)
+        if (alwaysConfirm) confirm(context, if (current) "ライトをオフにしました" else "ライトをオンにしました", alwaysConfirm)
     }
 
     private fun cycleRinger(context: Context, action: SnapAction.Ringer, alwaysConfirm: Boolean) {
@@ -208,7 +208,7 @@ object ActionRunner {
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
-                    toast(app, "Couldn't change ringer mode: ${e.message ?: e.javaClass.simpleName}")
+                    toast(app, "着信モードを変更できませんでした: ${e.message ?: e.javaClass.simpleName}")
                 }
             }
         }
@@ -243,7 +243,7 @@ object ActionRunner {
         val next = action.nextMode(current, allowSilent = canSilence)
         audio.ringerMode = next.audioMode
         vibrateRinger(context, next)
-        if (skippedSilent) toast(context, "Allow Do Not Disturb access to use Silent")
+        if (skippedSilent) toast(context, "サイレントを使うには、サイレントモード（Do Not Disturb）へのアクセスを許可してください")
         else confirm(context, next.label, alwaysConfirm)
     }
 
@@ -277,7 +277,7 @@ object ActionRunner {
     private fun toggleDoNotDisturb(context: Context, alwaysConfirm: Boolean) {
         val notifications = context.getSystemService(NotificationManager::class.java)
         if (!notifications.isNotificationPolicyAccessGranted) {
-            toast(context, "Allow SnapKey Map to change Do Not Disturb")
+            toast(context, "SnapKey Map によるサイレントモード（Do Not Disturb）の変更を許可してください")
             start(context, Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS))
             return
         }
@@ -285,7 +285,7 @@ object ActionRunner {
         notifications.setInterruptionFilter(
             if (turnOn) NotificationManager.INTERRUPTION_FILTER_PRIORITY else NotificationManager.INTERRUPTION_FILTER_ALL,
         )
-        confirm(context, if (turnOn) "Do Not Disturb on" else "Do Not Disturb off", alwaysConfirm)
+        confirm(context, if (turnOn) "サイレントモード（Do Not Disturb）をオンにしました" else "サイレントモード（Do Not Disturb）をオフにしました", alwaysConfirm)
     }
 
     private fun confirm(context: Context, text: String, alwaysConfirm: Boolean) {

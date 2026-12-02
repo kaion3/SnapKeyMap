@@ -33,7 +33,7 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun HelpScreen(onDone: () -> Unit, onRunSetup: () -> Unit) {
     val context = LocalContext.current
-    SnapScaffold(title = "Help", onBack = onDone) { padding ->
+    SnapScaffold(title = "ヘルプ", onBack = onDone) { padding ->
         Column(
             modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())
                 .padding(padding).padding(16.dp),
@@ -41,65 +41,65 @@ fun HelpScreen(onDone: () -> Unit, onRunSetup: () -> Unit) {
         ) {
             NoteCard(
                 icon = Icons.Rounded.RestartAlt,
-                title = "Run setup again",
-                body = "Go through the setup wizard again, for example after reinstalling Shizuku or teaching a new key. Your mappings stay.",
+                title = "セットアップをやり直す",
+                body = "Shizuku を入れ直したときや新しいキーを教えるときなどに、セットアップウィザードをもう一度行います。設定したアクションはそのまま残ります。",
                 container = MaterialTheme.colorScheme.primaryContainer,
             ) {
-                Button(onClick = onRunSetup) { Text("Run setup") }
+                Button(onClick = onRunSetup) { Text("セットアップを実行") }
             }
             HelpSection(
                 icon = Icons.Rounded.Settings,
-                title = "Getting started",
-                summary = "Grant access, teach the key and choose your actions.",
+                title = "はじめに",
+                summary = "アクセスを許可し、キーを教えて、アクションを選びます。",
                 initiallyExpanded = true,
-                body = "The setup wizard saves your progress and resumes at the first unfinished step.\n\n" +
-                    "1. Choose Shizuku or Computer (ADB).\n\n" +
-                    "2. Grant log access. Shizuku must be running and allowed for prompt-free reading; " +
-                    "otherwise allow device logs when Android asks.\n\n" +
-                    "3. Enable accessibility to run actions and open apps from the background. It cannot read screen content.\n\n" +
-                    "4. Optionally allow background operation to reduce ColorOS interruptions.\n\n" +
-                    "5. Optionally allow notifications for detection paused alerts.\n\n" +
-                    "6. Set Oppo's Snap Key action to None. Teach the key: press three times, hold once, then check a different key and save.\n\n" +
-                    "7. Choose Press, Double press, Press & hold and Tap, then hold actions, then tap Finish. Test them and check Last:.\n\n" +
-                    "Tap the lock next to a gesture to run it only when your phone is unlocked.",
+                body = "セットアップウィザードは進行状況を保存し、未完了の最初のステップから再開します。\n\n" +
+                    "1. Shizuku かコンピューター（ADB）を選びます。\n\n" +
+                    "2. ログへのアクセスを許可します。確認なしで読み取るには、Shizuku が動作していて許可されている必要があります。" +
+                    "そうでない場合は、Android から求められたときにデバイスログを許可します。\n\n" +
+                    "3. ユーザー補助をオンにすると、バックグラウンドでアクションの実行やアプリの起動ができます。画面の内容は読み取れません。\n\n" +
+                    "4. 必要に応じて、バックグラウンド動作を許可すると ColorOS による中断を減らせます。\n\n" +
+                    "5. 必要に応じて、通知を許可すると検出が一時停止したときに知らせます。\n\n" +
+                    "6. Oppo の Snap Key のアクションを「なし」にします。キーを教えます: 3 回押し、1 回長押しし、別のキーを確認してから保存します。\n\n" +
+                    "7. 「1回押す」「2回押す」「長押し」「タップして長押し」のアクションを選び、「完了」をタップします。試してみて、「前回:」を確認します。\n\n" +
+                    "操作の横にある鍵をタップすると、端末のロック解除中だけ実行されるようになります。",
             )
             HelpSection(
                 icon = Icons.AutoMirrored.Rounded.HelpOutline,
-                title = "Troubleshooting",
-                summary = "Fix paused detection, missed presses and background limits.",
-                body = "Paused after a restart? Reopen the app, tap Connect if needed and allow device logs. " +
-                    "The one-time grant does not need repeating. While Shizuku runs and SnapKey Map is " +
-                    "allowed in it, no device-logs prompt is needed. Otherwise Android asks for one-time " +
-                    "access after each app or phone restart and may ask again on reconnect.\n\n" +
-                    "Key not detected? Teach the Snap Key again and set Oppo's own action to None.\n\n" +
-                    "Double press read as two singles? Update the app, teach the key again and check Last:. " +
-                    "If it says double press, check the assigned action.\n\n" +
-                    "ColorOS closing the app? Allow background activity in App info > Battery and turn off " +
-                    "battery optimisation. Reliability still depends on ColorOS.\n\n" +
-                    "Grant refused with GRANT_RUNTIME_PERMISSIONS? In Developer options, turn on Disable " +
-                    "permission monitoring, read the warning and RESTART the phone. Then retry the grant.",
+                title = "トラブルシューティング",
+                summary = "検出の一時停止、押し逃し、バックグラウンド制限への対処です。",
+                body = "再起動後に一時停止した場合: アプリを開き直し、必要なら「接続」をタップしてデバイスログを許可します。" +
+                    "一度きりの許可を繰り返す必要はありません。Shizuku が動作していて SnapKey Map が許可されていれば、" +
+                    "デバイスログの確認は不要です。そうでない場合、Android はアプリや端末の再起動のたびに一度だけアクセスを確認し、" +
+                    "再接続時にも確認することがあります。\n\n" +
+                    "キーが検出されない場合: Snap Key をもう一度教え、Oppo 側のアクションを「なし」にしてください。\n\n" +
+                    "2回押しが 1 回押し 2 回と判定される場合: アプリを更新し、キーを教え直して「前回:」を確認してください。" +
+                    "「2回押す」と表示されるなら、割り当てたアクションを確認してください。\n\n" +
+                    "ColorOS がアプリを終了させる場合: アプリ情報 > バッテリー でバックグラウンド動作を許可し、" +
+                    "バッテリーの最適化をオフにしてください。動作の安定性は ColorOS に左右されます。\n\n" +
+                    "GRANT_RUNTIME_PERMISSIONS で許可が拒否される場合: 開発者向けオプションで「権限の監視を無効にする」をオンにし、" +
+                    "警告を読んだうえで端末を再起動してください。その後、もう一度許可を試します。",
             )
             HelpSection(
                 icon = Icons.Rounded.Info,
-                title = "Is it safe?",
-                summary = "Logs stay on your phone; learn what each permission does.",
-                body = "The app has no INTERNET permission. It does not send your logs or settings off the phone. " +
-                    "Apps and websites you open handle their own data.\n\n" +
-                    "Log access can see the whole live system log. Lines are checked in memory, not saved as a log. " +
-                    "While teaching, observations stay in memory with message digits replaced by #. " +
-                    "One learned signature is saved: tag, shortened message and source UID, plus hold timing. " +
-                    "Key lines must match that source UID, so other apps cannot fake presses by copying a line.\n\n" +
-                    "Accessibility cannot read window content. Settings are private to the app; Android backup is off.\n\n" +
-                    "If you allow SnapKey Map in Shizuku, the app also uses Shizuku to run logcat as the " +
-                    "shell user. Shizuku must be running for this. Lines are still checked in memory " +
-                    "and discarded, not saved as a log, with the teaching exception above. " +
-                    "Through Shizuku the app also reads key input events to detect the Snap Key precisely, " +
-                    "and switches the ringer mode so Silent doesn't turn on Do Not Disturb. " +
-                    "Other mapped actions don't use Shizuku.\n\n" +
-                    "Permissions: read device logs; vibrate; show notifications; access Do Not Disturb controls; " +
-                    "ask to ignore battery optimisation; ask Shizuku for the one-time log grant and shell log reading.\n\n" +
-                    "The code is open source. Provided as is, without warranty. READ_LOGS granted over adb is " +
-                    "powerful. Give it only to apps you trust.",
+                title = "安全ですか？",
+                summary = "ログは端末の外に出ません。各権限の役割も説明します。",
+                body = "このアプリには INTERNET 権限がありません。ログや設定が端末の外に送られることはありません。" +
+                    "開いたアプリやウェブサイトは、それぞれ自身のデータを扱います。\n\n" +
+                    "ログへのアクセスでは、システムログのリアルタイムの内容をすべて見ることができます。各行はメモリ上で確認するだけで、ログとして保存しません。" +
+                    "キーを教えている間は、観測した内容は数字を # に置き換えてメモリ上に保持されます。" +
+                    "保存されるのは、タグ、短縮したメッセージ、送信元 UID の学習済みシグネチャ 1 件と、長押しのタイミングだけです。" +
+                    "キーの行はその送信元 UID と一致する必要があるため、ほかのアプリが行をまねて押下を偽装することはできません。\n\n" +
+                    "ユーザー補助は画面の内容を読み取れません。設定はアプリ専用で、Android のバックアップはオフです。\n\n" +
+                    "Shizuku で SnapKey Map を許可すると、アプリは Shizuku を使って shell ユーザーとして logcat も実行します。" +
+                    "そのためには Shizuku が動作している必要があります。行はこの場合もメモリ上で確認して破棄し、" +
+                    "上記の教える間の例外を除いてログとして保存しません。" +
+                    "Shizuku 経由では、Snap Key を正確に検出するためにキー入力イベントも読み取り、" +
+                    "サイレントでサイレントモード（Do Not Disturb）がオンにならないよう着信モードも切り替えます。" +
+                    "そのほかのアクションでは Shizuku を使いません。\n\n" +
+                    "権限: デバイスログの読み取り、バイブレーション、通知の表示、サイレントモードの制御へのアクセス、" +
+                    "バッテリー最適化の除外の要求、Shizuku への一度きりのログ許可とシェルでのログ読み取りの要求。\n\n" +
+                    "コードはオープンソースです。現状のまま提供され、いかなる保証もありません。adb で許可した READ_LOGS は強力です。" +
+                    "信頼できるアプリにだけ与えてください。",
                 onSource = {
                     context.openSafely(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/heykay-47/SnapKeyMap")))
                 },
@@ -109,7 +109,7 @@ fun HelpScreen(onDone: () -> Unit, onRunSetup: () -> Unit) {
                     context.openSafely(Intent(Intent.ACTION_VIEW, Uri.parse("https://heykay-47.github.io/SnapKeyMap/help.html")))
                 },
                 modifier = Modifier.fillMaxWidth(),
-            ) { Text("Full help on the website") }
+            ) { Text("ウェブサイトの詳しいヘルプ") }
         }
     }
 }
@@ -130,11 +130,11 @@ private fun HelpSection(
         body = if (expanded) body else summary,
     ) {
         CardTextButton(
-            if (expanded) "Hide" else "Read",
-            modifier = Modifier.semantics { stateDescription = if (expanded) "Expanded" else "Collapsed" },
+            if (expanded) "閉じる" else "読む",
+            modifier = Modifier.semantics { stateDescription = if (expanded) "展開済み" else "折りたたみ" },
         ) { expanded = !expanded }
         if (expanded && onSource != null) {
-            CardTextButton("Source code", onClick = onSource)
+            CardTextButton("ソースコード", onClick = onSource)
         }
     }
 }

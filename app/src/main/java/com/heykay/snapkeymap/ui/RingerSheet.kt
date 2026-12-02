@@ -113,7 +113,7 @@ private fun PresetList(
     onEdit: (List<RingerMode>) -> Unit,
     onNew: () -> Unit,
 ) {
-    SheetTitle("Ringer mode", "Each press moves to the next mode, then starts over.")
+    SheetTitle("着信モード", "押すたびに次のモードに切り替わり、最後まで行くと最初に戻ります。")
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         presets.forEach { modes ->
             PresetCard(modes, selected = modes == selected, onClick = { onPick(modes) }, onEdit = { onEdit(modes) })
@@ -122,7 +122,7 @@ private fun PresetList(
     FilledTonalButton(onClick = onNew, modifier = Modifier.fillMaxWidth().height(48.dp)) {
         Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(8.dp))
-        Text("New preset")
+        Text("新しいプリセット")
     }
 }
 
@@ -132,10 +132,10 @@ private fun PresetCard(modes: List<RingerMode>, selected: Boolean, onClick: () -
     SelectableCard(selected = selected, onClick = onClick) {
         ModeSequence(modes, Modifier.weight(1f))
         if (selected) {
-            Icon(Icons.Rounded.CheckCircle, contentDescription = "Selected", tint = colors.primary)
+            Icon(Icons.Rounded.CheckCircle, contentDescription = "選択中", tint = colors.primary)
         }
         IconButton(onClick = onEdit) {
-            Icon(Icons.Rounded.Edit, contentDescription = "Edit ${SnapAction.Ringer(modes).label}")
+            Icon(Icons.Rounded.Edit, contentDescription = "${SnapAction.Ringer(modes).label} を編集")
         }
     }
 }
@@ -181,8 +181,8 @@ private fun PresetEditor(
     val colors = MaterialTheme.colorScheme
 
     SheetTitle(
-        if (initial == null) "New preset" else "Edit preset",
-        "Tap the modes in the order you want. Tap one again to remove it.",
+        if (initial == null) "新しいプリセット" else "プリセットを編集",
+        "切り替えたい順にモードをタップします。もう一度タップすると外せます。",
     )
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         RingerMode.entries.forEach { mode ->
@@ -198,17 +198,17 @@ private fun PresetEditor(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text("Preview", style = MaterialTheme.typography.labelLarge, color = colors.onSurfaceVariant)
+            Text("プレビュー", style = MaterialTheme.typography.labelLarge, color = colors.onSurfaceVariant)
             if (modes.isEmpty()) {
-                Text("No modes yet", style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
+                Text("モードがまだありません", style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
             } else {
                 ModeSequence(modes, Modifier.fillMaxWidth(), Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally))
             }
         }
     }
     val problem = when {
-        modes.size == 1 -> "Add at least one more mode."
-        duplicate -> "You already have this preset."
+        modes.size == 1 -> "あと 1 つ以上モードを追加してください。"
+        duplicate -> "このプリセットはすでにあります。"
         else -> null
     }
     if (problem != null) {
@@ -219,13 +219,13 @@ private fun PresetEditor(
             TextButton(onClick = onDelete, colors = ButtonDefaults.textButtonColors(contentColor = colors.error)) {
                 Icon(Icons.Rounded.Delete, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
-                Text("Delete")
+                Text("削除")
             }
         }
         Spacer(Modifier.weight(1f))
-        TextButton(onClick = onCancel) { Text("Cancel") }
+        TextButton(onClick = onCancel) { Text("キャンセル") }
         Spacer(Modifier.width(8.dp))
-        Button(onClick = { onSave(modes) }, enabled = modes.size in 2..3 && !duplicate) { Text("Save") }
+        Button(onClick = { onSave(modes) }, enabled = modes.size in 2..3 && !duplicate) { Text("保存") }
     }
 }
 

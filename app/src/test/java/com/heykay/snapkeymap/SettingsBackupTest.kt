@@ -89,7 +89,7 @@ class SettingsBackupTest {
     @Test
     fun newerVersionHasAnActionableError() {
         assertEquals(
-            BackupResult.Error("This backup is from a newer SnapKey Map. Update the app first."),
+            BackupResult.Error("このバックアップは新しい SnapKey Map のものです。先にアプリを更新してください。"),
             parseBackup("""{"format":2}"""),
         )
     }

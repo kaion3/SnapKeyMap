@@ -56,30 +56,30 @@ internal fun DndAccessDialog(onDone: () -> Unit, forSilent: Boolean = false) {
 
     AlertDialog(
         onDismissRequest = onDone,
-        title = { Text("Allow Do Not Disturb access") },
+        title = { Text("サイレントモード（Do Not Disturb）へのアクセスを許可") },
         text = {
             Column(
                 Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Text(if (forSilent) {
-                    "On Android 15 or later, Silent can work without Do Not Disturb access when Shizuku is running, " +
-                        "SnapKey Map is allowed in it, and the ringer command succeeds. " +
-                        "Otherwise, Silent needs this access and may turn on Do Not Disturb."
+                    "Android 15 以降では、Shizuku が動作していて " +
+                        "SnapKey Map が Shizuku で許可され、着信モードのコマンドが成功すれば、サイレントはサイレントモードへのアクセスなしでも使えます。" +
+                        "それ以外の場合、サイレントにはこのアクセスが必要で、サイレントモードがオンになることがあります。"
                 } else {
-                    "Do Not Disturb needs this access. On Android 15 or later, Silent can work without it when Shizuku is running, " +
-                        "SnapKey Map is allowed in it, and the ringer command succeeds. " +
-                        "Otherwise, Silent needs this access and may turn on Do Not Disturb. " +
-                        "Allow access in Settings, or use Shizuku if your phone blocks the switch."
+                    "サイレントモード（Do Not Disturb）にはこのアクセスが必要です。Android 15 以降では、Shizuku が動作していて " +
+                        "SnapKey Map が Shizuku で許可され、着信モードのコマンドが成功すれば、サイレントはサイレントモードへのアクセスなしでも使えます。" +
+                        "それ以外の場合、サイレントにはこのアクセスが必要で、サイレントモードがオンになることがあります。" +
+                        "設定でアクセスを許可してください。端末がスイッチをブロックする場合は Shizuku を使ってください。"
                 })
-                Text("Settings may call this Modes access.")
+                Text("設定では「モード」へのアクセスと表示されることがあります。")
                 if (granted) {
-                    Text("Do Not Disturb access granted.")
+                    Text("サイレントモード（Do Not Disturb）へのアクセスを許可しました。")
                 }
                 TextButton(
                     enabled = !busy,
                     onClick = { context.openSafely(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)) },
-                ) { Text("Open settings") }
+                ) { Text("設定を開く") }
                 if (!granted) {
                     if (shizukuAvailable) {
                         TextButton(
@@ -91,27 +91,27 @@ internal fun DndAccessDialog(onDone: () -> Unit, forSilent: Boolean = false) {
                                     try {
                                         val result = grantDndAccessWithShizuku(context)
                                         message = if (notifications.isNotificationPolicyAccessGranted) {
-                                            "Do Not Disturb access granted."
+                                            "サイレントモード（Do Not Disturb）へのアクセスを許可しました。"
                                         } else {
                                             result.output.trim().ifEmpty {
-                                                "Access wasn't granted (exit ${result.exitCode}). Try Open settings."
+                                                "アクセスを許可できませんでした（終了コード ${result.exitCode}）。「設定を開く」を試してください。"
                                             }
                                         }
                                     } catch (e: CancellationException) {
                                         throw e
                                     } catch (e: Exception) {
-                                        message = e.message ?: "Couldn't allow access. Try Open settings."
+                                        message = e.message ?: "アクセスを許可できませんでした。「設定を開く」を試してください。"
                                     } finally {
                                         busy = false
                                     }
                                 }
                             },
-                        ) { Text(if (busy) "Waiting for Shizuku…" else "Allow with Shizuku") }
+                        ) { Text(if (busy) "Shizuku を待っています…" else "Shizuku で許可") }
                     }
                     message?.let { Text(it) }
                 }
             }
         },
-        confirmButton = { TextButton(onClick = onDone) { Text("Done") } },
+        confirmButton = { TextButton(onClick = onDone) { Text("完了") } },
     )
 }

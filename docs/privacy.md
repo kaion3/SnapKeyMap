@@ -1,22 +1,22 @@
-# Privacy and limits
+# プライバシーと制限事項
 
-SnapKey Map reads the system log on the phone to detect the Snap Key. The log permission covers more than key events. Lines are checked in memory and discarded, never saved or uploaded. Teaching keeps observations in memory and saves a learned log signature and, when available, an input key code. The app accepts a key log line only from the app that wrote it while you taught the key, which on the Find X9 is the system, so other apps can't fake a press.
+SnapKey Map は、Snap Key を検出するために端末のシステムログを読み取ります。ログ権限で見られるのはキーイベントだけではありません。各行はメモリ上で確認して破棄し、保存もアップロードもしません。キーを教えている間は、観測した内容をメモリ上に保持し、学習済みのログシグネチャと、利用できる場合は入力キーコードを保存します。アプリは、キーを教えたときにログを書き込んだアプリ（Find X9 ではシステム）からのキーのログ行だけを受け付けるため、ほかのアプリが押下を偽装することはできません。
 
-With Shizuku allowed, the app runs `logcat` and also reads raw key input events using `getevent` as the shell user through Shizuku. The shell service drops non-key events before passing input to the app. Input events are filtered in memory, never stored or uploaded. A learned input key uses explicit press and release events while the input stream is live; otherwise detection falls back to the system log. The log stream stays open as a fallback, but key parsing pauses while precise input is active. Ringer actions also use Shizuku to switch modes with `cmd audio set-ringer-mode`, including true Silent on Android 15 or later. You can also use it to allow Do Not Disturb access.
+Shizuku を許可すると、アプリは Shizuku 経由で shell ユーザーとして `logcat` を実行し、`getevent` で生のキー入力イベントも読み取ります。shell サービスは、キー以外のイベントを破棄してからアプリに入力を渡します。入力イベントはメモリ上でフィルターされ、保存もアップロードもされません。学習済みの入力キーは、入力ストリームが有効な間は明示的な押下と解放のイベントを使い、そうでない場合は検出がシステムログに切り替わります。ログのストリームは代替として開いたままですが、正確な入力が有効な間はキーの解析を一時停止します。着信モードのアクションも、Shizuku を使って `cmd audio set-ringer-mode` でモードを切り替えます。Android 15 以降の本当のサイレントも含みます。サイレントモード（Do Not Disturb）へのアクセス許可にも使えます。
 
-Circle to Search uses Shizuku when available, then tries the system service directly if necessary. It opens Google's search interface over the current screen. Google handles that search under its own privacy policy. SnapKey Map does not capture or store the screen for this action. Other mapped actions do not use Shizuku. Apps and websites you open through an action have their own privacy policies.
+かこって検索は、利用できる場合は Shizuku を使い、必要に応じてシステムサービスを直接試します。現在の画面の上に Google の検索画面を開きます。この検索は Google が自社のプライバシーポリシーに従って扱います。SnapKey Map は、このアクションのために画面をキャプチャしたり保存したりしません。そのほかの割り当てアクションは Shizuku を使いません。アクションで開くアプリやウェブサイトには、それぞれのプライバシーポリシーがあります。
 
-The accessibility service can receive hardware key events from other apps when Android delivers them. The app acts only on the key you taught it and passes other keys on unchanged. While you teach the key, it keeps key codes, scan codes, and arrival times from eligible key-down events in memory. On success, it saves only the learned key identity, not those observations. The service also checks window-event package and class names to identify app activities, ignoring non-activity windows such as keyboards and status indicators. It keeps a cache of up to 64 package-and-class resolution results and the latest resolved activity package name in memory. Both are cleared when the service disconnects. It uses the latest package name only to pause in the apps you choose. It cannot read screen content. Your chosen paused-app package names are saved in settings.
+ユーザー補助サービスは、Android が渡す場合に、ほかのアプリ宛てのハードウェアキーイベントを受け取ることがあります。アプリが反応するのは教えられたキーだけで、ほかのキーはそのまま通します。キーを教えている間は、対象となるキーを押したイベントのキーコード、スキャンコード、到着時刻をメモリ上に保持します。成功すると、それらの観測内容ではなく、学習済みのキーの識別情報だけを保存します。また、このサービスはウィンドウイベントのパッケージ名とクラス名を確認してアプリのアクティビティを特定し、キーボードやステータス表示などアクティビティ以外のウィンドウは無視します。パッケージとクラスの解決結果を最大 64 件までのキャッシュと、最後に解決したアクティビティのパッケージ名をメモリ上に保持し、どちらもサービスが切断されると消去されます。最新のパッケージ名は、選んだアプリで一時停止するためだけに使います。画面の内容は読み取れません。一時停止するアプリとして選んだパッケージ名は、設定に保存されます。
 
-**Copy report** and **Report a bug**, under **Details** on the status card, build a report on the phone. It lists the app, phone, ColorOS and Android versions, the setup method, the learned key, timing, the kind of each gesture's action, and the last 20 detections, which are kept only in memory. It never includes contact numbers, links, app names or log lines. The app does not send it anywhere. Copy report puts it on the clipboard, and Report a bug opens the GitHub form in your browser so you can review it before you submit.
+ステータスカードの **詳細** にある **レポートをコピー** と **不具合を報告** は、端末上でレポートを作成します。レポートには、アプリ、端末、ColorOS、Android のバージョン、セットアップの方法、学習済みのキー、タイミング、各操作のアクションの種類、直近 20 件の検出（メモリ上にだけ保持）が含まれます。連絡先の番号、リンク、アプリ名、ログの行は含まれません。アプリがレポートをどこかに送信することはありません。「レポートをコピー」はクリップボードにコピーし、「不具合を報告」はブラウザーで GitHub のフォームを開くので、送信前に内容を確認できます。
 
-Keep these limits in mind:
+次の制限事項に注意してください。
 
-- A double-press or tap-then-hold assignment adds a wait after release before the single-press action runs: 350 ms by default, adjustable from 200 to 600 ms in **Timing**. The hold threshold defaults to 650 ms and can be set from 300 to 1200 ms.
-- With a learned input key and a live Shizuku input stream, press and hold uses explicit key edges. Log fallback on the Find X9 infers press and release from known key lines. Other learned log formats need the line to repeat while the key is held.
-- Screen-off detection and background reliability depend on ColorOS and are not guaranteed.
-- The shortcut picker lists apps that provide `ACTION_CREATE_SHORTCUT`. It cannot list every pinned shortcut. A deep link may work instead.
-- Calls are not placed directly, because the app has no calling permission. Call a contact opens the dialer, and direct-dial shortcuts show a message instead.
-- With Shizuku running and allowed on Android 15 or later, ringer presets use true Silent without turning on Do Not Disturb. On older Android versions, without Shizuku, or if the shell command fails, Silent uses the public Android API, needs Do Not Disturb access, and may turn on Do Not Disturb. Without that access, the fallback skips Silent and shows a reminder. The Do Not Disturb toggle always needs notification policy access; the app asks when you assign it, or when assigning Silent without Shizuku.
-- Backups are written only to a file you choose and can contain contact numbers, links and app names; Android cloud backup stays off.
-- The app cannot bypass the lock screen or control every function in every app.
+- 「2回押す」や「タップして長押し」を割り当てると、1 回押しのアクションは、離したあとに待ち時間が入ってから実行されます。既定は 350 ms で、**タイミング** で 200〜600 ms の範囲で調整できます。長押しのしきい値の既定は 650 ms で、300〜1200 ms の範囲で設定できます。
+- 学習済みの入力キーがあり、Shizuku の入力ストリームが有効な場合、長押しは明示的なキーの押下と解放のイベントを使います。Find X9 でのログによる代替では、既知のキーの行から押下と解放を推測します。それ以外の学習済みログ形式では、キーを押している間その行が繰り返されている必要があります。
+- 画面オフ時の検出やバックグラウンドでの安定動作は ColorOS に依存し、保証されません。
+- ショートカットの選択画面には、`ACTION_CREATE_SHORTCUT` を提供するアプリが表示されます。ピン留めされたショートカットをすべて一覧表示することはできません。代わりにディープリンクが使えることがあります。
+- アプリには発信の権限がないため、直接発信はしません。「連絡先に発信」は電話アプリを開き、ダイレクト発信のショートカットではメッセージが表示されます。
+- Android 15 以降で Shizuku が動作していて許可されている場合、着信モードのプリセットはサイレントモードをオンにせずに本当のサイレントを使います。古い Android、Shizuku がない場合、またはシェルコマンドが失敗した場合は、サイレントは Android の公開 API を使い、サイレントモード（Do Not Disturb）へのアクセスが必要で、サイレントモードがオンになることがあります。そのアクセスがない場合、代替処理はサイレントをスキップしてリマインダーを表示します。サイレントモードの切り替えには常に通知ポリシーへのアクセスが必要です。割り当てるとき、または Shizuku なしでサイレントを割り当てるときに、アプリが許可を求めます。
+- バックアップは、あなたが選んだファイルにだけ書き込まれ、連絡先の番号、リンク、アプリ名が含まれることがあります。Android のクラウドバックアップはオフのままです。
+- アプリはロック画面を回避できず、すべてのアプリのすべての機能を操作できるわけでもありません。

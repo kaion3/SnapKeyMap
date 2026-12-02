@@ -28,15 +28,15 @@ class LogGrantService : Binder() {
             ).redirectErrorStream(true).start()
             try {
                 when {
-                    !process.waitFor(10, TimeUnit.SECONDS) -> "The grant command timed out."
-                    process.exitValue() != 0 -> "pm grant failed (exit ${process.exitValue()})."
+                    !process.waitFor(10, TimeUnit.SECONDS) -> "許可コマンドがタイムアウトしました。"
+                    process.exitValue() != 0 -> "pm grant に失敗しました（終了コード ${process.exitValue()}）。"
                     else -> null
                 }
             } finally {
                 process.destroy()
             }
         } catch (_: Exception) {
-            "Shizuku couldn't run the grant command."
+            "Shizuku で許可コマンドを実行できませんでした。"
         }
         reply?.writeNoException()
         reply?.writeString(error)
@@ -63,7 +63,7 @@ internal suspend fun grantLogAccessWithShizuku(context: Context) {
 
                     override fun onServiceDisconnected(name: ComponentName) {
                         if (continuation.isActive) {
-                            continuation.resumeWithException(IllegalStateException("Shizuku disconnected."))
+                            continuation.resumeWithException(IllegalStateException("Shizuku の接続が切れました。"))
                         }
                     }
                 }
@@ -74,14 +74,14 @@ internal suspend fun grantLogAccessWithShizuku(context: Context) {
                     if (continuation.isActive) continuation.resumeWithException(e)
                 }
             }
-        } ?: error("Shizuku's grant service didn't start.")
+        } ?: error("Shizuku の許可サービスを開始できませんでした。")
         withContext(Dispatchers.IO) {
             val data = Parcel.obtain()
             val reply = Parcel.obtain()
             try {
                 data.writeInterfaceToken(LogGrantService.DESCRIPTOR)
                 check(binder.transact(IBinder.FIRST_CALL_TRANSACTION, data, reply, 0)) {
-                    "Shizuku couldn't run the grant command."
+                    "Shizuku で許可コマンドを実行できませんでした。"
                 }
                 reply.readException()
                 reply.readString()?.let { error(it) }

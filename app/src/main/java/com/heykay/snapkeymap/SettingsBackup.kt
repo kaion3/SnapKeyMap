@@ -76,18 +76,18 @@ fun backupToJson(config: Config): String = JSONObject().apply {
 fun parseBackup(text: String): BackupResult = try {
     val tokener = JSONTokener(text)
     val json = JSONObject(tokener)
-    require(tokener.nextClean() == '\u0000') { "The backup has unexpected text after the JSON." }
+    require(tokener.nextClean() == '\u0000') { "バックアップの JSON の後ろに予期しないテキストがあります。" }
     val format = json.opt("format")
-    require(format is Int || format is Long) { "The backup must have an integer format version." }
+    require(format is Int || format is Long) { "バックアップには整数の形式バージョンが必要です。" }
     val version = (format as Number).toLong()
-    require(version <= BACKUP_FORMAT) { "This backup is from a newer SnapKey Map. Update the app first." }
-    require(version == BACKUP_FORMAT.toLong()) { "This backup format is not supported." }
+    require(version <= BACKUP_FORMAT) { "このバックアップは新しい SnapKey Map のものです。先にアプリを更新してください。" }
+    require(version == BACKUP_FORMAT.toLong()) { "このバックアップ形式には対応していません。" }
 
     val actionJson = json.getJSONObject("actions")
     val actions = actionJson.keys().asSequence().associate { name ->
-        val gesture = backupEnum<Gesture>(name, "gesture")
+        val gesture = backupEnum<Gesture>(name, "操作")
         val action = actionJson.getJSONObject(name)
-        gesture to requireNotNull(SnapAction.fromJson(action.toString())) { "Invalid action for $name." }
+        gesture to requireNotNull(SnapAction.fromJson(action.toString())) { "$name のアクションが正しくありません。" }
     }
     val presetsJson = json.getJSONArray("ringerPresets")
     val presets = List(presetsJson.length()) { backupRingerModes(presetsJson.getJSONArray(it)) }
@@ -105,11 +105,11 @@ fun parseBackup(text: String): BackupResult = try {
     BackupResult.Ok(SettingsBackup(
         actions = actions,
         ringerPresets = loadRingerPresets(ringerPresetsToJson(presets), actions.values),
-        unlockedOnly = json.getJSONArray("unlockedOnly").backupStrings().map { backupEnum<Gesture>(it, "gesture") }.toSet(),
+        unlockedOnly = json.getJSONArray("unlockedOnly").backupStrings().map { backupEnum<Gesture>(it, "操作") }.toSet(),
         pausedApps = json.getJSONArray("pausedApps").backupStrings().toSet(),
         doublePressWindowMs = json.backupLong("doublePressWindowMs"),
         holdMs = json.backupLong("holdMs"),
-        theme = backupEnum<ThemeMode>(json.backupString("theme"), "theme"),
+        theme = backupEnum<ThemeMode>(json.backupString("theme"), "テーマ"),
         showConfirmations = json.backupBoolean("showConfirmations"),
         keyEvent = keyEvent,
         inputKey = key.backupNullableString("inputKey")?.let(::InputKey),
@@ -119,28 +119,28 @@ fun parseBackup(text: String): BackupResult = try {
         releaseGapMs = key.backupLong("releaseGapMs"),
     ))
 } catch (_: JSONException) {
-    BackupResult.Error("This file isn't a valid SnapKey Map backup. A required field is missing or malformed.")
+    BackupResult.Error("このファイルは有効な SnapKey Map のバックアップではありません。必須項目が欠けているか、形式が正しくありません。")
 } catch (error: IllegalArgumentException) {
-    BackupResult.Error(error.message ?: "This file isn't a valid SnapKey Map backup.")
+    BackupResult.Error(error.message ?: "このファイルは有効な SnapKey Map のバックアップではありません。")
 }
 
 private inline fun <reified T : Enum<T>> backupEnum(name: String, field: String): T =
     enumValues<T>().firstOrNull { it.name == name }
-        ?: throw IllegalArgumentException("Unknown $field: $name.")
+        ?: throw IllegalArgumentException("不明な$field: $name。")
 
 private fun backupRingerModes(array: JSONArray): List<RingerMode> {
-    val modes = array.backupStrings().map { backupEnum<RingerMode>(it, "ringer mode") }
+    val modes = array.backupStrings().map { backupEnum<RingerMode>(it, "着信モード") }
     return requireNotNull(runCatching { SnapAction.Ringer(modes) }.getOrNull()) {
-        "A ringer preset must contain two or three different ringer modes."
+        "着信モードのプリセットには、異なる着信モードを 2 つまたは 3 つ含める必要があります。"
     }.modes
 }
 
 private fun JSONArray.backupStrings(): List<String> = List(length()) {
-    requireNotNull(get(it) as? String) { "The backup contains a list entry that is not text." }
+    requireNotNull(get(it) as? String) { "バックアップに、テキストではないリスト項目が含まれています。" }
 }
 
 private fun JSONObject.backupString(name: String): String =
-    requireNotNull(get(name) as? String) { "The backup field $name must be text." }
+    requireNotNull(get(name) as? String) { "バックアップの項目 $name はテキストである必要があります。" }
 
 private fun JSONObject.backupNullableString(name: String): String? =
     if (get(name) == JSONObject.NULL) null else backupString(name)
@@ -149,16 +149,16 @@ private fun JSONObject.backupNullableObject(name: String): JSONObject? =
     if (get(name) == JSONObject.NULL) null else getJSONObject(name)
 
 private fun JSONObject.backupBoolean(name: String): Boolean =
-    requireNotNull(get(name) as? Boolean) { "The backup field $name must be true or false." }
+    requireNotNull(get(name) as? Boolean) { "バックアップの項目 $name は true か false である必要があります。" }
 
 private fun JSONObject.backupLong(name: String): Long {
     val value = get(name)
-    require(value is Int || value is Long) { "The backup field $name must be an integer." }
+    require(value is Int || value is Long) { "バックアップの項目 $name は整数である必要があります。" }
     return (value as Number).toLong()
 }
 
 private fun JSONObject.backupInt(name: String): Int {
     val value = backupLong(name)
-    require(value in Int.MIN_VALUE.toLong()..Int.MAX_VALUE.toLong()) { "The backup field $name is out of range." }
+    require(value in Int.MIN_VALUE.toLong()..Int.MAX_VALUE.toLong()) { "バックアップの項目 $name が範囲外です。" }
     return value.toInt()
 }

@@ -1,12 +1,12 @@
-# SnapKey Map artwork
+# SnapKey Map のアートワーク
 
-These SVGs and PNGs are the supplied brand assets. The website uses the icon in its header and footer, the favicon variants in browser tabs, the Apple touch icon, and the 192px and 512px icons in its web manifest.
+これらの SVG と PNG は、提供されたブランド素材です。ウェブサイトでは、ヘッダーとフッターにアイコン、ブラウザーのタブに各種ファビコン、Apple タッチアイコン、ウェブマニフェストに 192px と 512px のアイコンを使っています。
 
-Android resources in `app/src/main/res/drawable/` are vector adaptations of the same artwork:
+`app/src/main/res/drawable/` にある Android のリソースは、同じアートワークをベクターに置き換えたものです。
 
-- `ic_launcher_background.xml` uses the blue background gradient, with Android providing the launcher mask.
-- `ic_launcher_foreground.xml` uses the main icon's colored symbol, scaled around its center to stay in the adaptive-icon safe area.
-- `ic_launcher_monochrome.xml` uses the monochrome symbol with transparent cutouts instead of white fills for themed icons.
-- `ic_stat_snap.xml` uses the monochrome symbol at notification-icon size.
+- `ic_launcher_background.xml` は青の背景グラデーションを使い、ランチャーのマスクは Android が適用します。
+- `ic_launcher_foreground.xml` はメインのアイコンの色付きシンボルを使い、アダプティブアイコンのセーフゾーンに収まるよう中心を基準に縮小しています。
+- `ic_launcher_monochrome.xml` はモノクロのシンボルを使い、テーマアイコン向けに白の塗りつぶしの代わりに透明の切り抜きにしています。
+- `ic_stat_snap.xml` はモノクロのシンボルを、通知アイコンのサイズで使っています。
 
-When changing the SVG artwork, update the Android vectors and PNG variants together. Keep the Android foreground and monochrome layers aligned. Windows `Zone.Identifier` metadata is not part of the artwork and must not be published.
+SVG のアートワークを変更するときは、Android のベクターと PNG のバリエーションも一緒に更新してください。Android の前景レイヤーとモノクロレイヤーは位置をそろえたままにします。Windows の `Zone.Identifier` メタデータはアートワークの一部ではないため、公開してはいけません。

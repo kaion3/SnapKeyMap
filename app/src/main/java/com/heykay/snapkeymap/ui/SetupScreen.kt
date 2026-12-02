@@ -141,13 +141,13 @@ fun SetupScreen(
     BackHandler(enabled = page != SetupPage.METHOD, onBack = back)
     val optional = page == SetupPage.BATTERY || page == SetupPage.NOTIFICATIONS
     fun title(step: SetupPage) = when (step) {
-        SetupPage.METHOD -> "How do you want to give log access?"
-        SetupPage.LOG_ACCESS -> "Give log access"
-        SetupPage.ACCESSIBILITY -> "Turn on accessibility"
-        SetupPage.BATTERY -> "Let detection run in the background"
-        SetupPage.NOTIFICATIONS -> "Know when detection pauses"
-        SetupPage.TEACH -> "Teach your Snap Key"
-        SetupPage.ACTIONS -> "Choose your actions"
+        SetupPage.METHOD -> "ログへのアクセスをどの方法で許可しますか？"
+        SetupPage.LOG_ACCESS -> "ログへのアクセスを許可"
+        SetupPage.ACCESSIBILITY -> "ユーザー補助をオンにする"
+        SetupPage.BATTERY -> "検出をバックグラウンドで動作させる"
+        SetupPage.NOTIFICATIONS -> "検出の一時停止を知る"
+        SetupPage.TEACH -> "Snap Key を教える"
+        SetupPage.ACTIONS -> "アクションを選ぶ"
     }
     fun next() {
         if (page == SetupPage.METHOD) {
@@ -156,7 +156,7 @@ fun SetupScreen(
         onPageChange(SetupPage.entries[page.ordinal + 1].name)
     }
 
-    SnapScaffold(title = "Set up SnapKey Map", onBack = if (page != SetupPage.METHOD) back else null) { padding ->
+    SnapScaffold(title = "SnapKey Map のセットアップ", onBack = if (page != SetupPage.METHOD) back else null) { padding ->
         Column(
             modifier = Modifier.fillMaxSize().verticalScroll(scrollState).padding(padding),
         ) {
@@ -170,14 +170,14 @@ fun SetupScreen(
                             (slideOutHorizontally(tween(140)) { -direction * it / 12 } + fadeOut(tween(140)))
                     }
                 },
-                label = "Setup step",
+                label = "セットアップのステップ",
             ) { step ->
             Column(
                 modifier = Modifier.fillMaxWidth().padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                Text("Step ${step.ordinal + 1} of ${SetupPage.entries.size}" +
-                    if (step == SetupPage.BATTERY || step == SetupPage.NOTIFICATIONS) " · Optional" else "")
+                Text("ステップ ${step.ordinal + 1} / ${SetupPage.entries.size}" +
+                    if (step == SetupPage.BATTERY || step == SetupPage.NOTIFICATIONS) " · 任意" else "")
                 LinearProgressIndicator(
                     progress = { (step.ordinal + 1) / SetupPage.entries.size.toFloat() },
                     modifier = Modifier.fillMaxWidth(),
@@ -186,53 +186,53 @@ fun SetupScreen(
                     modifier = Modifier.semantics { heading() })
                 when (step) {
                     SetupPage.METHOD -> {
-                        Text("Assign your own actions to a press, double press, hold or tap then hold. Oppo keeps the key private, " +
-                            "so SnapKey Map needs system logs to detect it. Logs stay on your phone.")
+                        Text("1回押す・2回押す・長押し・タップして長押しに、好きなアクションを割り当てます。Oppo はキーを非公開にしているため、" +
+                            "SnapKey Map は検出にシステムログを使います。ログは端末の外に出ません。")
                         MethodOption(
                             title = "Shizuku",
-                            body = "No computer. No device-logs prompt after restarts while Shizuku runs and " +
-                                "SnapKey Map is allowed in it. Install Shizuku and start it with Wireless debugging " +
-                                "(Android 11+). Shizuku may need starting again after a phone restart.",
+                            body = "コンピューターは不要です。Shizuku が動作していて " +
+                                "SnapKey Map が許可されていれば、再起動後もデバイスログの確認は出ません。Shizuku をインストールし、ワイヤレスデバッグで起動します" +
+                                "（Android 11 以降）。端末の再起動後は、Shizuku をもう一度起動する必要がある場合があります。",
                             selected = selectedMethod == GrantMethod.SHIZUKU,
                             onSelect = { selectedMethod = GrantMethod.SHIZUKU },
                         )
                         TextButton(onClick = {
                             context.openSafely(Intent(Intent.ACTION_VIEW, Uri.parse("https://shizuku.rikka.app/guide/setup/")))
-                        }) { Text("Shizuku setup guide") }
+                        }) { Text("Shizuku のセットアップガイド") }
                         MethodOption(
-                            title = "Computer (ADB)",
-                            body = "One command over USB. The grant stays after restarts, but Android asks for " +
-                                "one-time device-log access after each app or phone restart and may ask on reconnect.",
+                            title = "コンピューター（ADB）",
+                            body = "USB 経由でコマンドを 1 つ実行します。許可は再起動後も維持されますが、Android はアプリや端末の再起動のたびに" +
+                                "一度きりのデバイスログへのアクセスを確認し、再接続時にも確認することがあります。",
                             selected = selectedMethod == GrantMethod.ADB,
                             onSelect = { selectedMethod = GrantMethod.ADB },
                         )
-                        Text("Your progress is saved. You can close the app and continue later.",
+                        Text("進行状況は保存されます。アプリを閉じて、あとで続けられます。",
                             style = MaterialTheme.typography.bodySmall)
                     }
                     SetupPage.LOG_ACCESS -> LogAccessInstructions(method = config.grantMethod)
                     SetupPage.ACCESSIBILITY -> {
-                        Text("Even with ADB or Shizuku, accessibility runs actions: screenshot, lock, home, back, " +
-                            "recents and notification shade. It lets SnapKey Map open apps and the device-logs " +
-                            "prompt from the background, catches the key directly on devices that send it, " +
-                            "and helps keep the app running. It cannot read screen content.")
-                        Button(onClick = { context.openAccessibilitySettings() }) { Text("Open accessibility settings") }
-                        Text("Find SnapKey Map and switch it on. If Android blocks the switch, open App info, " +
-                            "tap the three-dot menu, choose Allow restricted settings, then try again.")
-                        OutlinedButton(onClick = { context.openAppInfo() }) { Text("App info") }
+                        Text("ADB や Shizuku を使う場合でも、スクリーンショット、ロック、ホーム、戻る、" +
+                            "最近使ったアプリ、通知シェードなどのアクションはユーザー補助で実行します。これにより、SnapKey Map はバックグラウンドからアプリやデバイスログの" +
+                            "確認画面を開いたり、キーを直接通知する端末でキーを受け取ったりでき、" +
+                            "アプリの動作維持にも役立ちます。画面の内容は読み取れません。")
+                        Button(onClick = { context.openAccessibilitySettings() }) { Text("ユーザー補助の設定を開く") }
+                        Text("SnapKey Map を見つけてオンにします。Android がスイッチをブロックする場合は、アプリ情報を開き、" +
+                            "3 点メニューをタップして「制限付き設定を許可」を選び、もう一度試してください。")
+                        OutlinedButton(onClick = { context.openAppInfo() }) { Text("アプリ情報") }
                     }
                     SetupPage.BATTERY -> {
-                        Text("ColorOS can stop background apps and pause key detection. Ignoring battery " +
-                            "optimisation can reduce interruptions, but does not guarantee background detection. " +
-                            "You can skip this and change it later in App info › Battery.")
+                        Text("ColorOS はバックグラウンドのアプリを停止し、キーの検出を止めることがあります。バッテリー最適化を" +
+                            "無視すると中断を減らせますが、バックグラウンドでの検出を保証するものではありません。" +
+                            "スキップして、あとからアプリ情報 › バッテリー で変更することもできます。")
                         @SuppressLint("BatteryLife")
                         val request = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
                             Uri.parse("package:${context.packageName}"))
-                        Button(onClick = { context.openSafely(request) }) { Text("Allow background operation") }
-                        OutlinedButton(onClick = { context.openAppInfo() }) { Text("App info") }
+                        Button(onClick = { context.openSafely(request) }) { Text("バックグラウンド動作を許可") }
+                        OutlinedButton(onClick = { context.openAppInfo() }) { Text("アプリ情報") }
                     }
                     SetupPage.NOTIFICATIONS -> {
-                        Text("Notifications are only for telling you when detection is paused. They are optional; " +
-                            "your key actions still work without them.")
+                        Text("通知は、検出が一時停止したときにお知らせするためだけに使います。任意の設定で、" +
+                            "通知がなくてもキーのアクションは動作します。")
                         val prefs = remember { context.getSharedPreferences("setup_ui", Context.MODE_PRIVATE) }
                         var asked by remember { mutableStateOf(prefs.getBoolean("notifications_asked", false)) }
                         val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
@@ -246,20 +246,20 @@ fun SetupScreen(
                             else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                                 launcher.launch(Manifest.permission.POST_NOTIFICATIONS)
                             }
-                        }) { Text(if (useSettings) "Open notification settings" else "Allow notifications") }
+                        }) { Text(if (useSettings) "通知の設定を開く" else "通知を許可") }
                         if (!useSettings) {
-                            TextButton(onClick = { context.openNotificationSettings() }) { Text("Notification settings") }
+                            TextButton(onClick = { context.openNotificationSettings() }) { Text("通知の設定") }
                         }
                     }
                     SetupPage.TEACH -> {
-                        Text("First set Settings › Snap Key › Oppo's own action to None, so both actions don't run. " +
-                            "Then teach SnapKey Map: press three times, hold once, and check a different key before saving. It takes about 30 seconds.")
-                        OutlinedButton(onClick = { context.openPhoneSettings() }) { Text("Open phone settings") }
-                        Button(onClick = onLearn) { Text(if (config.isTaught) "Teach again" else "Teach the Snap Key") }
+                        Text("まず、設定 › Snap Key › Oppo 標準のアクションを「なし」にして、両方のアクションが実行されないようにします。" +
+                            "次に SnapKey Map に教えます: 3 回押し、1 回長押しし、保存する前に別のキーを確認します。所要時間は約 30 秒です。")
+                        OutlinedButton(onClick = { context.openPhoneSettings() }) { Text("端末の設定を開く") }
+                        Button(onClick = onLearn) { Text(if (config.isTaught) "もう一度教える" else "Snap Key を教える") }
                     }
                     SetupPage.ACTIONS -> {
-                        Text("Tap a gesture to choose what it does. At least one action is needed. " +
-                            "After finishing, try the key and check Last: on the home screen.")
+                        Text("操作をタップして、実行する内容を選びます。少なくとも 1 つのアクションが必要です。" +
+                            "完了したら、キーを押して試し、ホーム画面の「前回:」を確認してください。")
                         Card(modifier = Modifier.fillMaxWidth()) {
                             Gesture.entries.forEach { gesture ->
                                 GestureRow(
@@ -278,12 +278,12 @@ fun SetupScreen(
                             }
                         }
                         if (!config.canDetectHold) {
-                            Text("Your phone doesn't report holding the key, so Press & hold and Tap, then hold cannot be detected.")
+                            Text("この端末はキーの長押しを通知しないため、「長押し」と「タップして長押し」は検出できません。")
                         }
                     }
                 }
                 if (step != SetupPage.METHOD && isDone(step)) {
-                    Text("Done", color = MaterialTheme.colorScheme.primary,
+                    Text("完了", color = MaterialTheme.colorScheme.primary,
                         style = MaterialTheme.typography.titleMedium)
                 }
             }
@@ -292,14 +292,14 @@ fun SetupScreen(
                 Text(
                     when (page) {
                         SetupPage.LOG_ACCESS -> if (checks.logs && config.grantMethod == GrantMethod.SHIZUKU) {
-                            "Start Shizuku and allow SnapKey Map to continue."
-                        } else "Grant log access to continue."
-                        SetupPage.ACCESSIBILITY -> "Turn on accessibility to continue."
-                        SetupPage.BATTERY -> "Allow background operation to continue, or skip this step."
-                        SetupPage.NOTIFICATIONS -> "Allow notifications to continue, or skip this step."
-                        SetupPage.TEACH -> "Teach your Snap Key to continue."
-                        SetupPage.ACTIONS -> "Choose at least one action to finish."
-                        SetupPage.METHOD -> "Choose an access method to continue."
+                            "続けるには、Shizuku を起動して SnapKey Map を許可してください。"
+                        } else "続けるには、ログへのアクセスを許可してください。"
+                        SetupPage.ACCESSIBILITY -> "続けるには、ユーザー補助をオンにしてください。"
+                        SetupPage.BATTERY -> "続けるには、バックグラウンド動作を許可するか、このステップをスキップしてください。"
+                        SetupPage.NOTIFICATIONS -> "続けるには、通知を許可するか、このステップをスキップしてください。"
+                        SetupPage.TEACH -> "続けるには、Snap Key を教えてください。"
+                        SetupPage.ACTIONS -> "完了するには、少なくとも 1 つのアクションを選んでください。"
+                        SetupPage.METHOD -> "続けるには、アクセス方法を選んでください。"
                     },
                     modifier = Modifier.padding(horizontal = 16.dp),
                     style = MaterialTheme.typography.bodySmall,
@@ -311,11 +311,11 @@ fun SetupScreen(
                 horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                if (page != SetupPage.METHOD) OutlinedButton(onClick = back) { Text("Back") }
+                if (page != SetupPage.METHOD) OutlinedButton(onClick = back) { Text("戻る") }
                 if (optional) TextButton(onClick = {
                     SnapEngine.store.update { it.copy(setupSkipped = it.setupSkipped + page) }
                     next()
-                }) { Text("Skip") }
+                }) { Text("スキップ") }
                 Button(
                     enabled = page == SetupPage.METHOD || isDone(page),
                     onClick = {
@@ -324,7 +324,7 @@ fun SetupScreen(
                             onFinish()
                         } else next()
                     },
-                ) { Text(if (page == SetupPage.ACTIONS) "Finish" else "Next") }
+                ) { Text(if (page == SetupPage.ACTIONS) "完了" else "次へ") }
             }
         }
     }
