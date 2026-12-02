@@ -110,12 +110,14 @@ object SnapEngine {
     private val uiVisible get() = mainUiVisible || consentVisible
     private var consentAttempted = false
     private var waitingForShizuku = false
+    private var shizukuLostAtMs: Long? = null
     private val retryBackgroundLogs = Runnable { startBackgroundLogs() }
     private var wantsLog = false
     private var watchingShizuku = false
     private val binderReceived = Shizuku.OnBinderReceivedListener { main.post { connectShizukuIfNeeded() } }
     private val binderDead = Shizuku.OnBinderDeadListener {
         main.post {
+            shizukuLostAtMs = SystemClock.elapsedRealtime()
             inputReader.stop()
             if (wantsLog && sourceState.value == LogSource.SHIZUKU) {
                 reader.stop()
@@ -288,6 +290,12 @@ object SnapEngine {
         if (!uiVisible) notifyIfPaused()
     }
 
+    /** 端末の起動、または Shizuku が止まってからの、短いほうの経過時間。 */
+    private fun msSinceBootOrShizukuLost(): Long {
+        val now = SystemClock.elapsedRealtime()
+        return minOf(now, shizukuLostAtMs?.let { now - it } ?: Long.MAX_VALUE)
+    }
+
     private fun startBackgroundLogs() {
         val config = store.config.value
         if (!config.enabled || !config.needsLogAccess || !config.isTaught || !hasLogPermission() ||
@@ -299,7 +307,7 @@ object SnapEngine {
             return
         }
         // 再起動の直後は、Shizuku が自動で起動するのを待つ。先に自分で読むと、システムの確認画面が出る。
-        if (shouldWaitForShizuku(config.grantMethod, canUseShizuku(), SystemClock.elapsedRealtime())) {
+        if (shouldWaitForShizuku(config.grantMethod, canUseShizuku(), msSinceBootOrShizukuLost())) {
             waitingForShizuku = true
             main.removeCallbacks(retryBackgroundLogs)
             main.postDelayed(retryBackgroundLogs, 5_000L)
