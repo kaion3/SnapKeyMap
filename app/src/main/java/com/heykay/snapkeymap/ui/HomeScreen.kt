@@ -136,6 +136,7 @@ private data class HomeChecks(
 @Composable
 fun HomeScreen(
     onPick: (Gesture) -> Unit,
+    onPickApp: (packageName: String, gesture: Gesture) -> Unit,
     onLearn: () -> Unit,
     onLogAccess: () -> Unit,
     onAbout: () -> Unit,
@@ -157,6 +158,7 @@ fun HomeScreen(
     var showThemeMenu by rememberSaveable { mutableStateOf(false) }
     var showTiming by rememberSaveable { mutableStateOf(false) }
     var showPausedApps by rememberSaveable { mutableStateOf(false) }
+    var showAppActions by rememberSaveable { mutableStateOf(false) }
     var showDndDialog by rememberSaveable { mutableStateOf(false) }
     var showUnlockHint by rememberSaveable { mutableStateOf(false) }
     var showBackupWarning by rememberSaveable { mutableStateOf(false) }
@@ -393,6 +395,21 @@ fun HomeScreen(
                     )
                     HorizontalDivider()
                     ListItem(
+                        modifier = Modifier.clickable { showAppActions = true },
+                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                        headlineContent = { Text("アプリ別の設定") },
+                        leadingContent = { Icon(Icons.Rounded.Apps, contentDescription = null) },
+                        supportingContent = {
+                            Text(
+                                if (config.appActions.isEmpty()) "なし" else "${config.appActions.size} 個のアプリで変更中",
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        },
+                        trailingContent = { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null) },
+                    )
+                    HorizontalDivider()
+                    ListItem(
                         modifier = Modifier.clickable { showPausedApps = true },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                         headlineContent = { Text("アプリ内で一時停止") },
@@ -481,6 +498,10 @@ fun HomeScreen(
     }
     if (showTiming) TimingDialog(config = config, onDismiss = { showTiming = false })
     if (showPausedApps) PausedAppsSheet(onDismiss = { showPausedApps = false })
+    if (showAppActions) AppActionsSheet(
+        onDismiss = { showAppActions = false },
+        onPick = { packageName, gesture -> showAppActions = false; onPickApp(packageName, gesture) },
+    )
     if (showDndDialog) DndAccessDialog(onDone = { showDndDialog = false })
     if (showBackupWarning) {
         AlertDialog(

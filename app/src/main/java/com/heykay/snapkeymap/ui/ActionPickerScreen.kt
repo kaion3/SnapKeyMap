@@ -67,6 +67,7 @@ import com.heykay.snapkeymap.RingerMode
 import com.heykay.snapkeymap.Section
 import com.heykay.snapkeymap.SnapAction
 import com.heykay.snapkeymap.SnapEngine
+import com.heykay.snapkeymap.withAppAction
 import com.heykay.snapkeymap.canUseShizuku
 import com.heykay.snapkeymap.editRingerPreset
 import kotlinx.coroutines.Dispatchers
@@ -87,11 +88,15 @@ internal fun loadLauncherApps(pm: PackageManager, exclude: String): List<AppEntr
         .distinctBy { it.packageName }
 
 @Composable
-fun ActionPickerScreen(gesture: Gesture, onDone: () -> Unit) {
+/** [packageName] が null ならデフォルトの設定、あれば、そのアプリだけの上書きを選ぶ。 */
+fun ActionPickerScreen(gesture: Gesture, onDone: () -> Unit, packageName: String? = null) {
     val context = LocalContext.current
     val pm = context.packageManager
     val config by SnapEngine.store.config.collectAsStateWithLifecycle()
-    val current = config.action(gesture)
+    val override = packageName?.let { config.appActions[it]?.get(gesture) }
+    val isDefault = packageName != null && override == null
+    val current = override ?: if (packageName == null) config.action(gesture) else SnapAction.NoAction
+    val appLabel = packageName?.let { runCatching { pm.getApplicationInfo(it, 0).loadLabel(pm).toString() }.getOrDefault(it) }
     var query by rememberSaveable { mutableStateOf("") }
     var showLinkDialog by rememberSaveable { mutableStateOf(false) }
     var showShortcuts by rememberSaveable { mutableStateOf(false) }
@@ -110,7 +115,10 @@ fun ActionPickerScreen(gesture: Gesture, onDone: () -> Unit) {
     }
 
     fun choose(action: SnapAction) {
-        SnapEngine.store.update { it.copy(actions = it.actions + (gesture to action)) }
+        SnapEngine.store.update {
+            if (packageName == null) it.copy(actions = it.actions + (gesture to action))
+            else it.withAppAction(packageName, gesture, action)
+        }
         val needsDnd = action is SnapAction.Ringer && RingerMode.SILENT in action.modes && !canUseShizuku() ||
             action == SnapAction.Device(DeviceAction.DO_NOT_DISTURB)
         if (needsDnd && !context.getSystemService(NotificationManager::class.java).isNotificationPolicyAccessGranted) {
@@ -161,11 +169,24 @@ fun ActionPickerScreen(gesture: Gesture, onDone: () -> Unit) {
         }
     }
 
-    SnapScaffold(title = gesture.title, onBack = onDone) { padding ->
+    SnapScaffold(title = if (appLabel != null) "$appLabel · ${gesture.title}" else gesture.title, onBack = onDone) { padding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize().consumeWindowInsets(padding).imePadding(),
             contentPadding = padding,
         ) {
+            if (packageName != null) {
+                item(key = "default") {
+                    PickRow(
+                        icon = { Icon(Icons.Rounded.Check, contentDescription = null) },
+                        title = "デフォルトのまま",
+                        subtitle = config.action(gesture).let { if (it == SnapAction.NoAction) "何もしない" else it.label },
+                        selected = isDefault,
+                    ) {
+                        SnapEngine.store.update { it.withAppAction(packageName, gesture, null) }
+                        onDone()
+                    }
+                }
+            }
             if (current != SnapAction.NoAction) {
                 item(key = "current") {
                     PickRow(
@@ -191,7 +212,7 @@ fun ActionPickerScreen(gesture: Gesture, onDone: () -> Unit) {
                     PickRow(
                         icon = { Icon(Icons.Rounded.Block, contentDescription = null) },
                         title = "何もしない",
-                        selected = current == SnapAction.NoAction,
+                        selected = current == SnapAction.NoAction && !isDefault,
                     ) { choose(SnapAction.NoAction) }
                 }
             }
@@ -213,6 +234,7 @@ fun ActionPickerScreen(gesture: Gesture, onDone: () -> Unit) {
                         PickRow(
                             icon = { VectorIcon(actionIcon(action)) },
                             title = device.label,
+                            subtitle = if (device == DeviceAction.SHUTTER) "実験的です。Shizuku が必要です" else null,
                             selected = current == action,
                         ) { choose(action) }
                     }

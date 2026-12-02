@@ -73,10 +73,13 @@ private fun SnapKeyMapApp() {
         route == "licenses" -> LicensesScreen(onDone = { route = "about" })
         route == "learn" -> LearnScreen(onDone = goHome)
         route == "log-access" -> LogAccessScreen(onDone = goHome)
-        route.startsWith("pick:") -> ActionPickerScreen(
-            gesture = Gesture.valueOf(route.removePrefix("pick:")),
-            onDone = goHome,
-        )
+        route.startsWith("pick:") -> route.removePrefix("pick:").split(":", limit = 2).let { parts ->
+            ActionPickerScreen(
+                gesture = Gesture.valueOf(parts[0]),
+                onDone = goHome,
+                packageName = parts.getOrNull(1),
+            )
+        }
         !config.setupComplete -> SetupScreen(
             pageName = setupPage,
             onPageChange = { setupPage = it },
@@ -86,6 +89,7 @@ private fun SnapKeyMapApp() {
         )
         else -> HomeScreen(
             onPick = { route = "pick:${it.name}" },
+            onPickApp = { packageName, gesture -> route = "pick:${gesture.name}:$packageName" },
             onLearn = { route = "learn" },
             onLogAccess = { route = "log-access" },
             onAbout = { route = "about" },
