@@ -159,6 +159,7 @@ fun HomeScreen(
     var showTiming by rememberSaveable { mutableStateOf(false) }
     var showPausedApps by rememberSaveable { mutableStateOf(false) }
     var showAppActions by rememberSaveable { mutableStateOf(false) }
+    var showA11yGuard by rememberSaveable { mutableStateOf(false) }
     var showDndDialog by rememberSaveable { mutableStateOf(false) }
     var showUnlockHint by rememberSaveable { mutableStateOf(false) }
     var showBackupWarning by rememberSaveable { mutableStateOf(false) }
@@ -419,6 +420,22 @@ fun HomeScreen(
                     )
                     HorizontalDivider()
                     ListItem(
+                        modifier = Modifier.clickable { showA11yGuard = true },
+                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                        headlineContent = { Text("アプリを開く間、ユーザー補助を止める") },
+                        leadingContent = { Icon(Icons.Rounded.Apps, contentDescription = null) },
+                        supportingContent = {
+                            Text(
+                                if (config.a11yGuardApps.isEmpty() || config.a11yGuardServices.isEmpty()) "オフ"
+                                else "${config.a11yGuardApps.size} 個のアプリ・${config.a11yGuardServices.size} 個のサービス",
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        },
+                        trailingContent = { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null) },
+                    )
+                    HorizontalDivider()
+                    ListItem(
                         modifier = Modifier.clickable { showDndDialog = true },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                         headlineContent = { Text("サイレントモード（Do Not Disturb）へのアクセス") },
@@ -498,6 +515,7 @@ fun HomeScreen(
     }
     if (showTiming) TimingDialog(config = config, onDismiss = { showTiming = false })
     if (showPausedApps) PausedAppsSheet(onDismiss = { showPausedApps = false })
+    if (showA11yGuard) A11yGuardSheet(onDismiss = { showA11yGuard = false })
     if (showAppActions) AppActionsSheet(
         onDismiss = { showAppActions = false },
         onPick = { packageName, gesture -> showAppActions = false; onPickApp(packageName, gesture) },

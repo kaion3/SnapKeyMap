@@ -13,6 +13,8 @@ data class SettingsBackup(
     val ringerPresets: List<List<RingerMode>>,
     val unlockedOnly: Set<Gesture>,
     val pausedApps: Set<String>,
+    val a11yGuardApps: Set<String>,
+    val a11yGuardServices: Set<String>,
     val doublePressWindowMs: Long,
     val holdMs: Long,
     val theme: ThemeMode,
@@ -30,6 +32,8 @@ data class SettingsBackup(
         ringerPresets = ringerPresets,
         unlockedOnly = unlockedOnly,
         pausedApps = pausedApps,
+        a11yGuardApps = a11yGuardApps,
+        a11yGuardServices = a11yGuardServices,
         doublePressWindowMs = doublePressWindowMs,
         holdMs = holdMs,
         theme = theme,
@@ -57,6 +61,8 @@ fun backupToJson(config: Config): String = JSONObject().apply {
     put("ringerPresets", JSONArray(ringerPresetsToJson(config.ringerPresets)))
     put("unlockedOnly", JSONArray(config.unlockedOnly.map { it.name }))
     put("pausedApps", JSONArray(config.pausedApps.toList()))
+    put("a11yGuardApps", JSONArray(config.a11yGuardApps.toList()))
+    put("a11yGuardServices", JSONArray(config.a11yGuardServices.toList()))
     put("doublePressWindowMs", config.doublePressWindowMs)
     put("holdMs", config.holdMs)
     put("theme", config.theme.name)
@@ -124,6 +130,9 @@ fun parseBackup(text: String): BackupResult = try {
         ),
         unlockedOnly = json.getJSONArray("unlockedOnly").backupStrings().map { backupEnum<Gesture>(it, "操作") }.toSet(),
         pausedApps = json.getJSONArray("pausedApps").backupStrings().toSet(),
+        // 古いバックアップにはない。そのときは初期値にする。
+        a11yGuardApps = json.optJSONArray("a11yGuardApps")?.backupStrings()?.toSet() ?: Config().a11yGuardApps,
+        a11yGuardServices = json.optJSONArray("a11yGuardServices")?.backupStrings()?.toSet() ?: Config().a11yGuardServices,
         doublePressWindowMs = json.backupLong("doublePressWindowMs"),
         holdMs = json.backupLong("holdMs"),
         theme = backupEnum<ThemeMode>(json.backupString("theme"), "テーマ"),

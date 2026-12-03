@@ -42,9 +42,14 @@ class ShizukuLogService : Binder() {
             exitProcess(0)
         }
         if (code == GRANT_DND_TRANSACTION || code == SET_RINGER_TRANSACTION || code == SEND_KEY_TRANSACTION ||
-            code == SET_ROTATION_TRANSACTION) {
+            code == SET_ROTATION_TRANSACTION || code == SET_ACCESSIBILITY_TRANSACTION) {
             data.enforceInterface(DESCRIPTOR)
-            val command = if (code == SET_ROTATION_TRANSACTION) {
+            val command = if (code == SET_ACCESSIBILITY_TRANSACTION) {
+                val value = data.readString().orEmpty()
+                require(isAllowedServicesValue(value)) { "Accessibility services not allowed" }
+                if (value.isEmpty()) listOf("settings", "delete", "secure", ACCESSIBILITY_SETTING)
+                else listOf("settings", "put", "secure", ACCESSIBILITY_SETTING, value)
+            } else if (code == SET_ROTATION_TRANSACTION) {
                 val rotation = data.readInt()
                 require(isAllowedRotation(rotation)) { "Rotation not allowed" }
                 if (rotation == ROTATION_FREE) listOf("cmd", "window", "user-rotation", "free")
@@ -78,13 +83,17 @@ class ShizukuLogService : Binder() {
             reply?.writeString(result.output)
             return true
         }
-        if (code != LOGCAT && code != INPUT) return super.onTransact(code, data, reply, flags)
+        if (code != LOGCAT && code != INPUT && code != EVENTS) return super.onTransact(code, data, reply, flags)
         data.enforceInterface(DESCRIPTOR)
         processes.remove(code)?.destroy()
         val pipe = ParcelFileDescriptor.createPipe()
         try {
-            val command = if (code == INPUT) listOf("getevent", "-lt")
-                else listOf("logcat", "-v", "threadtime,uid", "-T", "1")
+            val command = when (code) {
+                INPUT -> listOf("getevent", "-lt")
+                // 前面のアプリが変わった行だけを読む。
+                EVENTS -> listOf("logcat", "-b", "events", "-v", "brief", "-T", "1", "wm_set_resumed_activity:I", "*:S")
+                else -> listOf("logcat", "-v", "threadtime,uid", "-T", "1")
+            }
             val proc = ProcessBuilder(command)
                 .redirectErrorStream(true).start()
             processes[code] = proc
@@ -93,6 +102,7 @@ class ShizukuLogService : Binder() {
                     ParcelFileDescriptor.AutoCloseOutputStream(pipe[1]).use { output ->
                         proc.inputStream.use { input ->
                             if (code == INPUT) copyInputKeyEvents(input, output)
+                            else if (code == EVENTS) copyLinesFlushing(input, output)
                             else input.copyTo(output)
                         }
                     }
@@ -124,6 +134,9 @@ class ShizukuLogService : Binder() {
         const val SET_RINGER_TRANSACTION = IBinder.FIRST_CALL_TRANSACTION + 3
         const val SEND_KEY_TRANSACTION = IBinder.FIRST_CALL_TRANSACTION + 4
         const val SET_ROTATION_TRANSACTION = IBinder.FIRST_CALL_TRANSACTION + 5
+        const val EVENTS = IBinder.FIRST_CALL_TRANSACTION + 6
+        const val SET_ACCESSIBILITY_TRANSACTION = IBinder.FIRST_CALL_TRANSACTION + 7
+        const val ACCESSIBILITY_SETTING = "enabled_accessibility_services"
     }
 }
 
@@ -144,6 +157,10 @@ internal const val SHUTTER_KEY_CODE = KeyEvent.KEYCODE_VOLUME_DOWN
 internal fun isAllowedInjectedKey(keyCode: Int): Boolean =
     keyCode == KeyEvent.KEYCODE_VOLUME_DOWN || keyCode == KeyEvent.KEYCODE_CAMERA
 
+/** 有効なユーザー補助サービスの一覧を、まるごと置き換える。空なら設定を消す。 */
+internal suspend fun setAccessibilityServicesWithShizuku(context: Context, value: String): ShizukuGrantResult =
+    ShizukuCommands.run(context, ShizukuLogService.SET_ACCESSIBILITY_TRANSACTION, text = value)
+
 internal suspend fun setRotationWithShizuku(context: Context, rotation: Int): ShizukuGrantResult =
     ShizukuCommands.run(context, ShizukuLogService.SET_ROTATION_TRANSACTION, rotation)
 
@@ -163,7 +180,7 @@ private object ShizukuCommands {
         val args = Shizuku.UserServiceArgs(ComponentName(context, ShizukuLogService::class.java))
             .tag("commands")
             .processNameSuffix("commands")
-            .version(5)
+            .version(6)
             .daemon(false)
         val connected = CompletableDeferred<IBinder>()
         var binder: IBinder? = null
@@ -194,7 +211,7 @@ private object ShizukuCommands {
         runCatching { Shizuku.unbindUserService(old.args, old, false) }
     }
 
-    suspend fun run(context: Context, transaction: Int, mode: Int? = null): ShizukuGrantResult = mutex.withLock {
+    suspend fun run(context: Context, transaction: Int, mode: Int? = null, text: String? = null): ShizukuGrantResult = mutex.withLock {
         withContext(Dispatchers.Main) {
             check(canUseShizuku()) { "Shizuku isn't running or SnapKey Map isn't allowed in it" }
             val active = connection ?: Connection(context.applicationContext).also {
@@ -215,6 +232,7 @@ private object ShizukuCommands {
                     try {
                         data.writeInterfaceToken(ShizukuLogService.DESCRIPTOR)
                         if (mode != null) data.writeInt(mode)
+                        if (text != null) data.writeString(text)
                         if (!service.transact(transaction, data, reply, 0)) throw IOException("Shizuku command unavailable")
                         reply.readException()
                         ShizukuGrantResult(reply.readInt(), reply.readString().orEmpty())
@@ -238,10 +256,15 @@ internal class ShizukuLogStream(
     private val transaction: Int = ShizukuLogService.LOGCAT,
 ) : Closeable {
     private val main = Handler(Looper.getMainLooper())
+    private val readerName = when (transaction) {
+        ShizukuLogService.INPUT -> "input-reader"
+        ShizukuLogService.EVENTS -> "event-reader"
+        else -> "log-reader"
+    }
     private val args = Shizuku.UserServiceArgs(ComponentName(context, ShizukuLogService::class.java))
         // Removing one user service must not kill the other reader.
-        .tag(if (transaction == ShizukuLogService.INPUT) "input-reader" else "log-reader")
-        .processNameSuffix(if (transaction == ShizukuLogService.INPUT) "input-reader" else "log-reader")
+        .tag(readerName)
+        .processNameSuffix(readerName)
         .version(3)
         .daemon(false)
     private val connected = CountDownLatch(1)
@@ -316,5 +339,18 @@ internal class ShizukuLogStream(
         runCatching { input?.close() }
         input = null
         binder = null
+    }
+}
+
+/** 1 行ごとに書き出す。前面アプリの変化を、次の行を待たずにアプリへ届けるため。 */
+internal fun copyLinesFlushing(input: InputStream, output: java.io.OutputStream) {
+    val writer = output.bufferedWriter()
+    input.bufferedReader().use { reader ->
+        while (true) {
+            val line = reader.readLine() ?: break
+            writer.write(line)
+            writer.newLine()
+            writer.flush()
+        }
     }
 }
