@@ -174,7 +174,6 @@ object SnapEngine {
             main.post { task() }; Unit
         }
         Notifications.createChannel(app)
-        A11yGuard.start(app, store.config)
         scope.launch {
             store.config.collect { updateInputSource() }
         }

@@ -19,10 +19,6 @@ data class Config(
     val enabled: Boolean = true,
     val showConfirmations: Boolean = true,
     val pausedApps: Set<String> = emptySet(),
-    /** 前面にあるあいだ、ユーザー補助を止めるアプリ（PayPay など、ユーザー補助がオンだと起動できないアプリ）。 */
-    val a11yGuardApps: Set<String> = setOf(PAYPAY_PACKAGE),
-    /** 上のアプリが前面にあるあいだ止めるユーザー補助サービス（`パッケージ名/クラス名`）。 */
-    val a11yGuardServices: Set<String> = setOf(OWN_SERVICE),
     val unlockedOnly: Set<Gesture> = emptySet(),
     val unlockHintShown: Boolean = false,
     val actions: Map<Gesture, SnapAction> = mapOf(Gesture.SINGLE to SnapAction.Device(DeviceAction.FLASHLIGHT)),
@@ -196,8 +192,6 @@ class ConfigStore internal constructor(
             enabled = prefs.getBoolean("enabled", true),
             showConfirmations = prefs.getBoolean("show_confirmations", true),
             pausedApps = prefs.getStringSet("paused_apps", emptySet()).orEmpty().toSet(),
-            a11yGuardApps = prefs.getStringSet("a11y_guard_apps", defaults.a11yGuardApps).orEmpty().toSet(),
-            a11yGuardServices = prefs.getStringSet("a11y_guard_services", defaults.a11yGuardServices).orEmpty().toSet(),
             unlockedOnly = Gesture.entries.filter {
                 it.name in prefs.getStringSet("unlocked_only", emptySet()).orEmpty()
             }.toSet(),
@@ -250,8 +244,6 @@ class ConfigStore internal constructor(
             putBoolean("enabled", config.enabled)
             putBoolean("show_confirmations", config.showConfirmations)
             putStringSet("paused_apps", config.pausedApps)
-            putStringSet("a11y_guard_apps", config.a11yGuardApps)
-            putStringSet("a11y_guard_services", config.a11yGuardServices)
             putStringSet("unlocked_only", config.unlockedOnly.map { it.name }.toSet())
             putBoolean("unlock_hint_shown", config.unlockHintShown)
             putString("theme", config.theme.name)
